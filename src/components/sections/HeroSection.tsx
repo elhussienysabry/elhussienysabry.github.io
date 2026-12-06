@@ -5,7 +5,7 @@ import { PipelineArchitectureCard } from '@/components/ui/PipelineArchitectureCa
 import {
   Github, Linkedin, Download, ArrowDown, Server,
   ExternalLink, FileText, MapPin,
-  GitPullRequest, Pause, Play,
+  Pause, Play,
 } from 'lucide-react';
 
 type StackItem = { name: string; mark: string; color: string; note?: 'learning' | 'planned' };
@@ -43,22 +43,6 @@ function PipelinePreview() {
       >
         <p className="font-mono text-[9px] uppercase tracking-wider text-ink/60">Currently reading</p>
         <p className="mt-1 text-xs font-bold leading-snug text-ink">Designing Data-Intensive Applications</p>
-      </motion.div>
-
-      <motion.div
-        aria-hidden="true"
-        initial={reduced ? false : { opacity: 0, scale: 0.85, rotate: 4 }}
-        animate={{ opacity: 1, scale: 1, rotate: 3 }}
-        transition={{ delay: 1.05, type: 'spring', stiffness: 170, damping: 16 }}
-        className="absolute -bottom-9 -right-2 hidden items-center gap-2 rounded-xl border border-line bg-cream px-3 py-2.5 shadow-lift sm:flex lg:-right-6 z-20"
-      >
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent-purple/10 text-accent-purple">
-          <GitPullRequest size={16} />
-        </span>
-        <span>
-          <span className="block text-[10px] font-bold text-ink">Apache Airflow + pandas</span>
-          <span className="block font-mono text-[9px] uppercase tracking-wider text-muted">2 open PRs</span>
-        </span>
       </motion.div>
 
       <motion.div
