@@ -6,7 +6,7 @@ export const siteConfig = {
   title: 'Data Engineer',
   tagline: 'Building reliable data systems — from ingestion to insight.',
   description:
-    'I design and build data pipelines, explore database internals, and contribute to open-source data infrastructure. Focused on understanding how data systems work under the hood.',
+    'I design and build data pipelines, explore database internals, and study how modern data systems work under the hood.',
   email: 'elhussienysabry@gmail.com',
   location: 'Menoufia, Egypt',
   social: {
@@ -303,45 +303,6 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export interface Contribution {
-  id: string;
-  repository: string;
-  prTitle: string;
-  prNumber?: number;
-  contributionType: string;
-  description: string;
-  status: 'merged' | 'open' | 'closed' | 'unverified';
-  url?: string;
-  date?: string;
-}
-
-export const contributions: Contribution[] = [
-  {
-    id: 'airflow-pr',
-    repository: 'apache/airflow',
-    prTitle: 'Document custom OTel metrics endpoint paths',
-    prNumber: 75453,
-    contributionType: 'Docs + regression test',
-    description:
-      'Documented how to configure custom OpenTelemetry metrics endpoint paths on non-default OTLP backends, and added an HTTP regression test verifying the path is preserved.',
-    status: 'open',
-    url: 'https://github.com/apache/airflow/pull/75453',
-    date: 'Oct 2026',
-  },
-  {
-    id: 'pandas-pr',
-    repository: 'pandas-dev/pandas',
-    prTitle: 'Fix parsing of UTC offsets without a colon or with seconds',
-    prNumber: 71490,
-    contributionType: 'Bug fix + tests',
-    description:
-      'Submitted a fix for parsing fixed UTC offsets without a colon or with seconds in timezones.pyx, with regression coverage across tslibs and dtype parsing.',
-    status: 'open',
-    url: 'https://github.com/pandas-dev/pandas/pull/71490',
-    date: 'Oct 2026',
-  },
-];
-
 export interface Certification {
   id: string;
   title: string;
@@ -454,7 +415,7 @@ export const skillEcosystemRoles: Record<string, { role: string; layer: string; 
   Plotly: { role: 'Interactive charting engine for multi-dimensional business KPI exploratory dashboards', layer: 'Visualization', relatedProject: 'salespulse' },
   Docker: { role: 'Containerized environments for isolated reproducible local clusters and microservices', layer: 'Infrastructure', relatedProject: 'spark-docker' },
   Git: { role: 'Distributed version control and collaboration for infrastructure and pipeline code', layer: 'Developer Tooling' },
-  GitHub: { role: 'CI/CD pipeline automation, automated testing, and open-source contribution', layer: 'Developer Tooling' },
+  GitHub: { role: 'CI/CD pipeline automation, automated testing, and version control workflows', layer: 'Developer Tooling' },
   Linux: { role: 'Kernel-level process management, cron jobs, file systems, and bash scripting', layer: 'Operating System' },
   'Database Internals': { role: 'Deep study of storage pages, write-ahead logs (WAL), and query planner execution', layer: 'Core Systems' },
   'Distributed Systems': { role: 'Consensus protocols (Raft/Paxos), partition tolerance, and network fault models', layer: 'Core Systems' },
@@ -598,7 +559,7 @@ export const roadmapMilestones: RoadmapMilestone[] = [
     icon: 'workflow',
     color: '#e8478c',
     status: 'explored',
-    evidence: 'Studied scheduler and executor architecture, and contributed a docs + regression test to Apache Airflow (PR #75453).',
+    evidence: 'Studied scheduler and executor architecture, including scheduler heartbeats, executor queues, and task lifecycle states.',
     learningObjectives: [
       'DAG design and dependency modeling',
       'Scheduler internals and heartbeat loops',
@@ -770,7 +731,6 @@ export const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'Case Studies', href: '#case-studies' },
   { label: 'Certifications', href: '#certifications' },
-  { label: 'Open Source', href: '#open-source' },
   { label: 'Roadmap', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ] as const;

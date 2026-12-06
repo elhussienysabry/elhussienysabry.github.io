@@ -1,8 +1,8 @@
 # Elhussieny Sabry — Data Engineer Portfolio
 
 A light editorial portfolio for a data engineer: warm paper tones, electric accents, a live
-pipeline preview, in-depth project case studies, verified credentials, open-source work, and a
-small grid-restoration puzzle.
+pipeline preview, in-depth project case studies, verified credentials, and a small
+grid-restoration puzzle.
 
 Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Framer Motion**, and
 **Lucide** icons. Fonts are self-hosted; there is no backend and no tracking.
@@ -14,7 +14,6 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 - **Bento project gallery** with category filters and accessible detail dialogs.
 - **Case studies** covering schema drift, idempotent loads, data quality gates, and observability.
 - **Certifications** with real certificate previews and a keyboard-friendly lightbox.
-- **Open-source section** featuring verified Apache Airflow and pandas pull requests.
 - **Interactive engineering roadmap** from Python fundamentals to database internals, with a
   scroll-linked path, chapter jump rail, expandable milestone details, evidence notes, and a
   distinct future horizon for Apache Kafka and Cloud Storage.
@@ -69,7 +68,7 @@ portfolio/
 │   ├── components/
 │   │   ├── layout/Layout.tsx          # Navbar, mobile menu, footer, scroll-to-top
 │   │   ├── sections/                  # Hero, About, Skills, Projects, Case Studies,
-│   │   │                              # Certifications, Open Source, Journey, Game, Contact
+│   │   │                              # Certifications, Journey, Contact
 │   │   └── ui/Components.tsx          # Section, FadeInView, Card, Badge, dividers
 │   ├── data/portfolio.ts              # Single source of truth for content
 │   ├── docs/                          # Spark Learning Lab: pages, content, styles, diagrams

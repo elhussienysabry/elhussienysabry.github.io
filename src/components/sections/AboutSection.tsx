@@ -9,7 +9,7 @@ import {
 const stats = [
   { value: '03', label: 'Year of study', note: 'BIS · Menoufia University', color: '#2f55ff', tint: 'bg-accent-blue/[0.07]' },
   { value: '05', label: 'End-to-end projects', note: 'from source to insight', color: '#e8478c', tint: 'bg-accent-pink/[0.07]' },
-  { value: '02', label: 'Open-source PRs', note: 'Airflow & pandas', color: '#0b9e73', tint: 'bg-accent-green/[0.08]' },
+  { value: '81', label: 'Lab notebooks', note: 'Spark-Docker', color: '#0b9e73', tint: 'bg-accent-green/[0.08]' },
   { value: '11', label: 'Pipeline steps', note: 'in RetailFlow ELT', color: '#7357ff', tint: 'bg-accent-purple/[0.07]' },
 ];
 
@@ -43,14 +43,14 @@ export function AboutSection() {
               <p>
                 I build end-to-end projects with schema validation, idempotent loading and data quality
                 gates — not because a tutorial said so, but because I have seen how quietly pipelines break
-                without them. I also contribute to the tools I use, including Apache Airflow and pandas,
-                because reading production code is the fastest way to level up.
+                without them. I read the source of the tools I use, including Apache Airflow and pandas,
+                because production code is the fastest way to understand how systems actually behave.
               </p>
             </div>
             <div className="relative mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
               <span className="inline-flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-cream">
                 <Sparkles size={12} className="text-accent-yellow" />
-                Learning in public
+                Learning by building
               </span>
               <span className="text-xs text-muted">Python · SQL · Airflow · Spark</span>
             </div>
@@ -124,7 +124,7 @@ export function AboutSection() {
                 { Icon: MapPin, label: 'Based in', value: siteConfig.location, color: '#ff7a2f' },
                 { Icon: GraduationCap, label: 'Studying', value: 'BIS · Menoufia University', color: '#7357ff' },
                 { Icon: Code2, label: 'Core stack', value: 'Python, SQL, Spark, dbt, Docker', color: '#2f55ff' },
-                { Icon: GitFork, label: 'Open source', value: 'Apache Airflow & pandas', color: '#0b9e73' },
+                { Icon: GitFork, label: 'Featured lab', value: 'Spark-Docker', color: '#0b9e73' },
                 { Icon: Database, label: 'Deep interest', value: 'Database internals', color: '#00a6c4' },
               ].map(({ Icon, label, value, color }) => (
                 <div key={label} className="flex items-start gap-3">

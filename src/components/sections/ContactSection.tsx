@@ -10,13 +10,13 @@ export function ContactSection() {
   return (
     <Section
       id="contact"
-      label="08 — Contact"
+      label="07 — Contact"
       title={
         <>
           Have a problem worth <span className="font-serif italic font-normal text-gradient">solving?</span>
         </>
       }
-      subtitle="I'm open to data engineering internships, junior roles and thoughtful open-source collaboration."
+      subtitle="I'm open to data engineering internships, junior roles and thoughtful collaboration."
     >
       <FadeInView>
         <div className="relative overflow-hidden rounded-[2.2rem] bg-ink text-cream shadow-lift">
@@ -41,7 +41,7 @@ export function ContactSection() {
               </h3>
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/60 sm:text-base">
                 Whether it&rsquo;s a pipeline that keeps failing, a role you think I&rsquo;d be good at, or a
-                project we could build in public — my inbox is open.
+                project we could build together — my inbox is open.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">

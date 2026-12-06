@@ -484,7 +484,7 @@ export const docPages: DocPage[] = [
         id: 'repository',
         title: 'Repository',
         summary:
-          'Source code, notebooks, issues, contributing guide, license, code of conduct, and security policy.',
+          'Source code, notebooks, issues, license, and security policy.',
         keywords: ['github', 'source', 'issues', 'license'],
       },
     ],
@@ -864,9 +864,7 @@ export const resourceGroups: { id: string; title: string; description: string; r
     resources: [
       { title: 'Spark-Docker repository', description: 'Source code, notebooks, Docker configuration, and datasets.', url: REPO_URL },
       { title: 'Issues', description: 'Report a problem or follow repository work.', url: `${REPO_URL}/issues` },
-      { title: 'Contributing guide', description: 'How to propose changes and run the validation suite.', url: `${REPO_BLOB}/CONTRIBUTING.md` },
       { title: 'License', description: 'MIT License.', url: `${REPO_BLOB}/LICENSE` },
-      { title: 'Code of conduct', description: 'Community expectations for contributions.', url: `${REPO_BLOB}/CODE_OF_CONDUCT.md` },
       { title: 'Security policy', description: 'How to report security issues.', url: `${REPO_BLOB}/SECURITY.md` },
     ],
   },

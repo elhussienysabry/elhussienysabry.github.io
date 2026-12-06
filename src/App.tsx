@@ -8,7 +8,6 @@ import { SkillsSection } from '@/components/sections/SkillsSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
-import { OpenSourceSection } from '@/components/sections/OpenSourceSection';
 import { JourneySection } from '@/components/sections/JourneySection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { SectionDivider } from '@/components/ui/Components';
@@ -40,10 +39,8 @@ export default function App() {
         <ProjectsSection />
         <SectionDivider />
         <CaseStudiesSection />
-        <SectionDivider insight="Theory meets practice through open-source contribution." />
+        <SectionDivider insight="Credentials that back the engineering work." />
         <CertificationsSection />
-        <SectionDivider />
-        <OpenSourceSection />
         <SectionDivider insight="Every technology learned opens the path to the next." />
         <JourneySection />
         <SectionDivider insight="Have a data system challenge or an opportunity to discuss?" />

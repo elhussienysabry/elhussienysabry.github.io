@@ -1033,7 +1033,7 @@ export function JourneySection() {
   return (
     <Section
       id="journey"
-      label="07 — Engineering roadmap"
+      label="06 — Engineering roadmap"
       title={
         <>
           The long way <span className="font-serif italic font-normal text-gradient-cool">to the internals.</span>
