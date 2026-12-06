@@ -33,6 +33,7 @@ export interface Project {
   features: string[];
   githubUrl: string;
   demoUrl?: string;
+  docsUrl?: string;
   category: 'data-engineering' | 'analytics' | 'tools' | 'learning';
   featured: boolean;
 }
@@ -72,24 +73,27 @@ export const projects: Project[] = [
     title: 'Spark-Docker Lab',
     subtitle: 'Apache Spark Learning & Engineering Lab',
     description:
-      'A hands-on distributed Spark environment using Docker Compose, featuring deep-dive notebooks on execution internals, shuffle optimization, and data engineering patterns.',
+      'A self-contained Apache Spark 4.2.1 lab in Docker Compose: a standalone master, two workers, JupyterLab, and a History Server, plus 81 curriculum notebooks.',
     longDescription:
-      'Spark-Docker provides a complete local Apache Spark cluster using Docker Compose (Master and Worker architecture), designed for deep learning of Spark internals. It includes structured notebooks covering topics from basic RDD operations to advanced execution plan analysis, shuffle partition tuning, Catalyst optimization, and data skew mitigation. The project reflects a learning-by-building approach to understanding distributed data processing.',
-    tech: ['Apache Spark', 'PySpark', 'Docker', 'Docker Compose', 'Jupyter', 'Python', 'Delta Lake'],
+      'Spark-Docker is a local Apache Spark 4.2.1 environment built for learning distributed data processing by operating it. Docker Compose starts a standalone master, two workers, a History Server, and JupyterLab on one bridge network. The curriculum spans 14 modules and 81 notebooks — 77 core topics plus four end-to-end business case studies — with controlled experiments for shuffles, joins, caching, memory, adaptive query execution, streaming, and data skew. Event logs are shared with the History Server, datasets are deterministic, and every notebook is validated for structure and Python syntax. It is a teaching lab, not a production benchmark.',
+    tech: ['Apache Spark', 'PySpark', 'Docker Compose', 'JupyterLab', 'Python', 'Parquet'],
     highlights: [
-      'Multi-node standalone Spark cluster via Docker Compose (Master + Workers)',
-      'Comprehensive notebooks covering Spark execution internals and DAG stages',
-      'Performance optimization labs for shuffles, partitioning, and caching',
-      'Hands-on exercises simulating real-world big data engineering workloads',
+      'Five-service standalone cluster: master, two workers, History Server, and JupyterLab',
+      '81 curriculum notebooks: 77 core topics plus 4 end-to-end business case studies',
+      '734 code cells validated for JSON structure and Python syntax, with zero broken local doc links',
+      'Controlled experiments for shuffles, joins, caching, memory, AQE, and data skew',
+      'Deterministic synthetic datasets, seeded case-study inputs, and partitioned Parquet outputs',
     ],
     features: [
-      'One-command cluster setup with Docker Compose',
-      'Spark Master and Worker Web UIs accessible locally',
-      'Pre-configured Jupyter notebook environment',
-      'Structured learning path from basics to execution internals',
-      'Performance tuning and execution plan analysis labs',
+      'One-command startup with Docker Compose and a Makefile',
+      'Spark Master, Worker, Driver, and History Server UIs',
+      'JupyterLab with PySpark 4.2.1 and Python 3.13',
+      '14-module path from cluster fundamentals to production patterns',
+      'Shared event logs that survive container recreation',
+      'Repository validation for notebook JSON, Python syntax, and documentation links',
     ],
     githubUrl: 'https://github.com/elhussienysabry/Spark-Docker',
+    docsUrl: '/spark',
     category: 'learning',
     featured: true,
   },

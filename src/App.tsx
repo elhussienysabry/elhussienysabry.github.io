@@ -1,5 +1,7 @@
 import React from 'react';
 import { Navbar, Footer, ScrollToTop } from '@/components/layout/Layout';
+import { SparkDocsApp } from '@/docs/DocApp';
+import { useLocation } from '@/lib/router';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { SkillsSection } from '@/components/sections/SkillsSection';
@@ -12,6 +14,18 @@ import { ContactSection } from '@/components/sections/ContactSection';
 import { SectionDivider } from '@/components/ui/Components';
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isDocs = pathname === '/spark' || pathname.startsWith('/spark/');
+
+  React.useEffect(() => {
+    if (isDocs) return;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [isDocs, pathname]);
+
+  if (isDocs) {
+    return <SparkDocsApp />;
+  }
+
   return (
     <div className="min-h-screen bg-paper text-ink selection:bg-accent-blue/20 selection:text-ink">
       <Navbar />

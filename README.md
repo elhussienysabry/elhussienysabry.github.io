@@ -72,13 +72,16 @@ portfolio/
 │   │   │                              # Certifications, Open Source, Journey, Game, Contact
 │   │   └── ui/Components.tsx          # Section, FadeInView, Card, Badge, dividers
 │   ├── data/portfolio.ts              # Single source of truth for content
+│   ├── docs/                          # Spark Learning Lab: pages, content, styles, diagrams
 │   ├── hooks/usePortfolio.ts          # Active section, scroll progress, motion helpers
+│   ├── lib/router.tsx                 # History-API router shared by portfolio and docs
 │   ├── styles/globals.css             # Tokens, font faces, utilities, reduced-motion rules
 │   ├── App.tsx
 │   └── main.tsx
+├── scripts/postbuild.mjs              # GitHub Pages 404 + docs route entry points
 ├── index.html
 ├── vite.config.ts
-├── vercel.json                        # Vercel build/output, headers, caching
+├── vercel.json                        # Vercel build/output, rewrites, headers, caching
 └── package.json
 ```
 
@@ -100,6 +103,21 @@ Content lives in [`src/data/portfolio.ts`](src/data/portfolio.ts); section compo
 presentational. Roadmap milestones, statuses, objectives, evidence, and cross-technology
 connections all live in `roadmapMilestones`. Update the CV by replacing `public/CV.pdf` with the
 latest PDF (keep the filename).
+
+### Spark Learning Lab (docs)
+
+The Apache Spark Learning Lab lives at **/spark** and is rendered by the same React application.
+
+- Eight routes: overview, getting started, architecture, learning roadmap, practical labs,
+  real-world use cases, business case studies, and resources.
+- Page metadata, search entries, case studies, and use cases live in `src/docs/content.ts`;
+  the 77-lab catalog and 14 modules live in `src/docs/labsData.ts`.
+- Docs have their own scoped light-first dark/light theme and typography in `src/docs/docs.css`;
+  the choice is stored under `spark-docs-theme` and does not affect the portfolio.
+- Search is client-side (`Ctrl/Cmd+K`), code blocks support copying, and lab deep links open the
+  targeted entry automatically.
+- `scripts/postbuild.mjs` copies `dist/index.html` to `dist/404.html` and to each docs route
+  directory so GitHub Pages serves direct loads and refreshes without a server rewrite.
 
 ### Roadmap statuses
 
@@ -148,12 +166,15 @@ The site deploys automatically to **https://elhussieny.site/** (custom domain ba
 - Pages uses **Settings → Pages → Source: GitHub Actions** with custom domain `elhussieny.site`.
 - The `public/CNAME` file ensures the custom domain configuration persists across workflow runs.
 - `import.meta.env.BASE_URL` resolves the CV, avatar, certificate image, and social preview image.
+- `scripts/postbuild.mjs` adds `dist/404.html` plus an `index.html` entry point for every docs
+  route, so `/spark` and its nested pages survive direct loads and refreshes.
 - To deploy manually: **Actions → Deploy to GitHub Pages → Run workflow**.
 
 ### Vercel
 
 `vercel.json` configures the Vite build, output directory, long-lived asset caching, security
-headers, and inline PDF delivery for the CV.
+headers, and inline PDF delivery for the CV. Rewrites map `/spark` and `/spark/*` to `index.html`
+so the client router handles nested docs routes.
 
 1. Import the GitHub repository at [vercel.com/new](https://vercel.com/new).
 2. Vercel detects Vite; the config supplies `npm run build` and `dist`.
@@ -169,6 +190,7 @@ The resulting URL is temporary until claimed in Vercel. A logged-in `vercel depl
 a persistent production deployment.
 
 `netlify.toml` is intentionally omitted; Netlify can use `npm run build` and `dist` directly.
+`public/_redirects` supplies the `/spark` SPA fallback for Netlify-style hosting.
 
 ---
 
@@ -189,6 +211,9 @@ a persistent production deployment.
 - Roadmap QA covers every status label, all 11 Kafka objectives, all 12 Cloud Storage objectives,
   expandable cards, chapter jump links, architecture node focus/click states, the horizontal mobile
   chapter rail, reduced-motion behavior, and overflow at 390 px.
+- Spark docs QA covers all eight routes, direct refresh and 404 fallback, sidebar/breadcrumbs/
+  previous-next links, Ctrl/Cmd+K search and lab deep links, the 77-lab filters, code copying,
+  dark/light persistence, mobile drawer and collapsible TOC, and overflow at 390/820/1440 px.
 
 ---
 

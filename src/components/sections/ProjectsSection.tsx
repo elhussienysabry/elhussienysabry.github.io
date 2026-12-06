@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Section, FadeInView, Badge } from '@/components/ui/Components';
 import { projects, type Project } from '@/data/portfolio';
+import { Link } from '@/lib/router';
 import {
   Github, ExternalLink, X, ChevronRight, Layers, Zap, Sparkles,
-  ArrowUpRight, CheckCircle2,
+  ArrowUpRight, CheckCircle2, BookOpen,
 } from 'lucide-react';
 
 const categoryColors: Record<string, string> = {
@@ -205,16 +206,28 @@ function ProjectCard({ project, index, large, onClick }: { project: Project; ind
             <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
             View case study
           </span>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-20 inline-flex items-center gap-1.5 rounded-lg border border-line bg-cream px-2.5 py-1.5 text-[11px] font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
-            aria-label={`${project.title} source code on GitHub`}
-          >
-            <Github size={13} />
-            Source
-          </a>
+          <div className="relative z-20 flex items-center gap-1.5">
+            {project.docsUrl && (
+              <Link
+                href={project.docsUrl}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-blue/30 bg-accent-blue/[0.06] px-2.5 py-1.5 text-[11px] font-semibold text-accent-blue transition-colors hover:border-accent-blue hover:bg-accent-blue/10"
+                aria-label={`Open ${project.title} documentation`}
+              >
+                <BookOpen size={13} />
+                Docs
+              </Link>
+            )}
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-cream px-2.5 py-1.5 text-[11px] font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
+              aria-label={`${project.title} source code on GitHub`}
+            >
+              <Github size={13} />
+              Source
+            </a>
+          </div>
         </div>
       </div>
     </motion.article>
@@ -364,6 +377,15 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               <Github size={16} />
               View on GitHub
             </a>
+            {project.docsUrl && (
+              <Link
+                href={project.docsUrl}
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-purple"
+              >
+                <BookOpen size={16} />
+                Documentation
+              </Link>
+            )}
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
