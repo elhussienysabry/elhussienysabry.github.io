@@ -1,56 +1,76 @@
 import React from 'react';
+import { useTheme } from '@/lib/theme';
 
 type MermaidApi = typeof import('mermaid').default;
 
 let mermaidPromise: Promise<MermaidApi> | null = null;
 let renderQueue: Promise<unknown> = Promise.resolve();
 
+const palettes = {
+  light: {
+    background: '#fffdf8',
+    primaryColor: '#fffdf8',
+    primaryTextColor: '#15161f',
+    primaryBorderColor: '#c8c1b2',
+    secondaryColor: '#eef1ff',
+    secondaryTextColor: '#15161f',
+    secondaryBorderColor: '#c8d0f5',
+    tertiaryColor: '#f7f4ec',
+    tertiaryTextColor: '#15161f',
+    tertiaryBorderColor: '#e3ded2',
+    lineColor: '#6b6b77',
+    textColor: '#15161f',
+    clusterBkg: '#f7f4ec',
+    clusterBorder: '#e3ded2',
+    edgeLabelBackground: '#fffdf8',
+    nodeBorder: '#c8c1b2',
+    mainBkg: '#fffdf8',
+  },
+  dark: {
+    background: '#171923',
+    primaryColor: '#171923',
+    primaryTextColor: '#f2efe6',
+    primaryBorderColor: '#3c3f4f',
+    secondaryColor: '#1b1f33',
+    secondaryTextColor: '#f2efe6',
+    secondaryBorderColor: '#33406b',
+    tertiaryColor: '#101116',
+    tertiaryTextColor: '#f2efe6',
+    tertiaryBorderColor: '#2a2c38',
+    lineColor: '#a09e97',
+    textColor: '#f2efe6',
+    clusterBkg: '#101116',
+    clusterBorder: '#2a2c38',
+    edgeLabelBackground: '#171923',
+    nodeBorder: '#3c3f4f',
+    mainBkg: '#171923',
+  },
+} as const;
+
 function loadMermaid(): Promise<MermaidApi> {
   if (!mermaidPromise) {
-    mermaidPromise = import('mermaid').then((module) => {
-      const mermaid = module.default;
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'strict',
-        theme: 'base',
-        fontFamily: '"DM Sans", system-ui, -apple-system, sans-serif',
-        themeVariables: {
-          background: '#fffdf8',
-          primaryColor: '#fffdf8',
-          primaryTextColor: '#15161f',
-          primaryBorderColor: '#c8c1b2',
-          secondaryColor: '#eef1ff',
-          secondaryTextColor: '#15161f',
-          secondaryBorderColor: '#c8d0f5',
-          tertiaryColor: '#f7f4ec',
-          tertiaryTextColor: '#15161f',
-          tertiaryBorderColor: '#e3ded2',
-          lineColor: '#6b6b77',
-          textColor: '#15161f',
-          clusterBkg: '#f7f4ec',
-          clusterBorder: '#e3ded2',
-          edgeLabelBackground: '#fffdf8',
-          nodeBorder: '#c8c1b2',
-          mainBkg: '#fffdf8',
-          fontSize: '13px',
-        },
-        flowchart: {
-          curve: 'basis',
-          padding: 14,
-          nodeSpacing: 28,
-          rankSpacing: 34,
-          useMaxWidth: true,
-          htmlLabels: true,
-        },
-      });
-      return mermaid;
-    });
+    mermaidPromise = import('mermaid').then((module) => module.default);
   }
   return mermaidPromise;
 }
 
-function renderChart(mermaid: MermaidApi, id: string, chart: string): Promise<string> {
+function renderChart(mermaid: MermaidApi, id: string, chart: string, theme: 'light' | 'dark'): Promise<string> {
   const task = renderQueue.then(async () => {
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      fontFamily: '"DM Sans", system-ui, -apple-system, sans-serif',
+      themeVariables: { ...palettes[theme], fontSize: '13px' },
+      flowchart: {
+        curve: 'basis',
+        padding: 14,
+        nodeSpacing: 28,
+        rankSpacing: 34,
+        useMaxWidth: true,
+        htmlLabels: true,
+      },
+    });
     const { svg } = await mermaid.render(id, chart);
     return svg;
   });
@@ -70,6 +90,7 @@ export function MermaidDiagram({
   const [svg, setSvg] = React.useState('');
   const [error, setError] = React.useState('');
   const [visible, setVisible] = React.useState(false);
+  const { resolved } = useTheme();
   const hostRef = React.useRef<HTMLDivElement>(null);
   const reactId = React.useId();
   const renderId = `mermaid-${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -100,7 +121,7 @@ export function MermaidDiagram({
     (async () => {
       try {
         const mermaid = await loadMermaid();
-        const markup = await renderChart(mermaid, renderId, chart);
+        const markup = await renderChart(mermaid, renderId, chart, resolved);
         if (!cancelled) setSvg(markup);
       } catch (cause) {
         if (!cancelled) {
@@ -111,7 +132,7 @@ export function MermaidDiagram({
     return () => {
       cancelled = true;
     };
-  }, [chart, renderId, visible]);
+  }, [chart, renderId, resolved, visible]);
 
   return (
     <div className="blog-mermaid" ref={hostRef}>

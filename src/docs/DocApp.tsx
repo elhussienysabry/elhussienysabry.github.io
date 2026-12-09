@@ -51,10 +51,13 @@ const pageComponents: Record<string, React.ComponentType> = {
 function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = React.useState<Theme>(() => {
     try {
-      return localStorage.getItem('spark-docs-theme') === 'dark' ? 'dark' : 'light';
+      const stored = localStorage.getItem('spark-docs-theme');
+      if (stored === 'dark' || stored === 'light') return stored;
     } catch {
-      return 'light';
+      // Storage can be unavailable in private modes.
     }
+    // No docs preference yet: follow the portfolio theme chosen on this visit.
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   });
 
   React.useEffect(() => {
@@ -63,15 +66,6 @@ function useTheme(): [Theme, () => void] {
     } catch {
       // Storage can be unavailable in private modes.
     }
-  }, [theme]);
-
-  React.useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.style.colorScheme;
-    root.style.colorScheme = theme;
-    return () => {
-      root.style.colorScheme = previous;
-    };
   }, [theme]);
 
   return [theme, () => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))];
