@@ -40,15 +40,8 @@ function readInitialMode(): ThemeMode {
   return readSystemTheme();
 }
 
-let transitionTimer: number | undefined;
-
-function applyTheme(mode: ThemeMode, animate: boolean): void {
+function applyTheme(mode: ThemeMode): void {
   const root = document.documentElement;
-  if (animate) {
-    root.classList.add('theme-switching');
-    window.clearTimeout(transitionTimer);
-    transitionTimer = window.setTimeout(() => root.classList.remove('theme-switching'), 260);
-  }
   root.dataset.theme = mode;
   root.style.colorScheme = mode;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -59,12 +52,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = React.useState<ThemeMode>(readInitialMode);
   const resolved: ThemeMode = mode;
 
-  const firstApply = React.useRef(true);
-
   React.useEffect(() => {
-    // The inline script in index.html already painted this theme: do not animate it.
-    applyTheme(resolved, !firstApply.current);
-    firstApply.current = false;
+    // The inline script in index.html already painted this theme on first load.
+    applyTheme(resolved);
   }, [resolved]);
 
   const setMode = React.useCallback((next: ThemeMode) => {

@@ -281,6 +281,9 @@
 
   .animate-blob {
     animation: blob 20s ease-in-out infinite;
+    /* Keep the large blurred glow on its own compositor layer, so a theme
+       repaint does not re-raster it together with the whole page. */
+    will-change: transform;
   }
 
   .animate-marquee {
@@ -483,22 +486,9 @@ html[data-theme='dark'] .marker-blue {
   );
 }
 
-/* Short, colour-only transition while the theme changes */
-@media (prefers-reduced-motion: no-preference) {
-  html.theme-switching,
-  html.theme-switching *,
-  html.theme-switching *::before,
-  html.theme-switching *::after {
-    transition:
-      background-color 220ms ease,
-      border-color 220ms ease,
-      color 220ms ease,
-      box-shadow 220ms ease,
-      fill 220ms ease,
-      stroke 220ms ease !important;
-    transition-delay: 0s !important;
-  }
-}
+/* No global theme fade: transitioning colour on every element (thousands of
+   nodes, plus blur and backdrop layers) makes the switch feel frozen. Theme
+   colours change in one paint instead. */
 
 @keyframes confetti-fall {
   0% {
