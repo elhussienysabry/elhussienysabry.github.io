@@ -47,7 +47,7 @@ export const meta: ArticleMeta = {
   publishedAt: '2026-12-08',
   displayDate: 'December 8, 2026',
   updatedAt: '2026-12-08',
-  readingTime: '36 min read',
+  readingTime: '20 min read',
   categories: ['AI & Machine Learning', 'Data Engineering', 'Data Infrastructure', 'Engineering Research'],
   tags: [
     'synthetic data',
