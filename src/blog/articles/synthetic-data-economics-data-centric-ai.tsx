@@ -47,7 +47,7 @@ export const meta: ArticleMeta = {
   publishedAt: '2026-12-08',
   displayDate: 'December 8, 2026',
   updatedAt: '2026-12-08',
-  readingTime: '31 min read',
+  readingTime: '36 min read',
   categories: ['AI & Machine Learning', 'Data Engineering', 'Data Infrastructure', 'Engineering Research'],
   tags: [
     'synthetic data',
@@ -214,7 +214,7 @@ export const meta: ArticleMeta = {
       url: 'https://www.datologyai.com/compute-multiplier',
       date: 'Accessed December 2026',
       type: 'company',
-      note: 'Company-reported claims about compute reductions across multilingual, CLIP, and vision-language experiments.',
+      note: 'Company-reported claims about compute reductions across multilingual, CLIP, and vision-language experiments, including 4–10× fewer FLOPs for ÜberWeb, up to 8× for CLIP, and up to 100–150× for vision-language models.',
     },
     {
       id: 'datology_about',
@@ -238,10 +238,10 @@ export const meta: ArticleMeta = {
       id: 'nvidia_sdg',
       title: 'Synthetic Data Generation for Agentic AI',
       publisher: 'NVIDIA',
-      url: 'https://www.nvidia.com/en-us/use-cases/synthetic-data-generation/',
+      url: 'https://www.nvidia.com/en-us/use-cases/synthetic-data-generation-for-agentic-ai/',
       date: 'Accessed December 2026',
       type: 'verified',
-      note: 'NVIDIA documentation describing synthetic data workflows and NeMo Data Designer.',
+      note: 'NVIDIA documentation describing synthetic data workflows for agentic AI, including NeMo Data Designer.',
     },
     {
       id: 'gretel_nvidia',
@@ -259,7 +259,7 @@ export const meta: ArticleMeta = {
       url: 'https://www.mostly.ai/',
       date: 'Accessed December 2026',
       type: 'company',
-      note: 'Describes privacy-safe synthetic data, mock data, simulated data, and the open-source mostlyai SDK.',
+      note: 'Describes privacy-safe synthetic data, mock data, simulated data, and the open-source mostlyai SDK. The site now presents the brand as “MOSTLY AI powered by Syntho” (accessed December 2026); the corporate structure was not verified here.',
     },
     {
       id: 'tonic',
@@ -343,11 +343,76 @@ export function Content() {
         The article is organized around the parts of that claim that a data engineer can actually
         build: the shift in the bottleneck, the operating model of data-centric AI, the taxonomy and
         pipeline of synthetic data, the engineering of curation, the infrastructure required to feed
-        training, the unit economics, the vendor landscape, a sourced case study of DatologyAI, and
-        the future of the data engineering role. Claims are labeled. Company-reported results are
+        training, the unit economics, the vendor landscape, a company-by-company comparison, an
+        investment decision framework, a sourced case study of DatologyAI, and the future of the data
+        engineering role. Claims are labeled. Company-reported results are
         treated as company-reported, not as independent replication. Each technical section also
         connects the mechanism to the business problem it solves and the cost it changes.
       </p>
+
+      <H2 id="executive-summary" kicker="Executive summary">
+        The short version
+      </H2>
+
+      <DefinitionGrid
+        items={[
+          {
+            term: 'The technology',
+            definition: (
+              <>
+                The binding constraint is shifting from raw compute to <strong>useful learning
+                signal</strong>. Deduplication, quality filtering, decontamination, mixture design,
+                and verified synthetic data raise the capability produced per token. The
+                &ldquo;compute multiplier&rdquo; is the measurable version of that claim, not a
+                replacement for compute.
+              </>
+            ),
+          },
+          {
+            term: 'The business opportunity',
+            definition: (
+              <>
+                Enterprises can turn proprietary data into models they own, at a lower marginal cost
+                than renting a general model for every task. Vendors are selling workflows for
+                curation, generation, labeling, evaluation, and governance — not just static
+                datasets.
+              </>
+            ),
+          },
+          {
+            term: 'The industry shift',
+            definition: (
+              <>
+                Value is moving from model access toward <strong>data access plus evaluation
+                trust</strong>. Vendors are consolidating and deploying inside customer environments,
+                and buyers now span R&amp;D, data platforms, security, legal, and finance.
+              </>
+            ),
+          },
+          {
+            term: 'What the evidence supports',
+            definition: (
+              <>
+                Independent research supports the direction: data quality and composition change
+                scaling behavior. Most specific multipliers and customer results are
+                <strong>company-reported</strong>. Treat them as hypotheses to test against your own
+                baseline, not as settled facts.
+              </>
+            ),
+          },
+        ]}
+      />
+
+      <Callout variant="note" title="How to read this report">
+        <p>
+          Technical readers can start with the <a href="#bottleneck">bottleneck</a>,{' '}
+          <a href="#curation">curation</a>, and <a href="#infrastructure">infrastructure</a> sections.
+          Business readers can go directly to <a href="#economics">unit economics</a>,{' '}
+          <a href="#market">market map</a>, and the <a href="#datology-case">DatologyAI case</a>.{' '}
+          The <a href="#decision-framework">investment decision framework</a> and{' '}
+          <a href="#claim-audit">evidence audit</a> are written to work as standalone references.
+        </p>
+      </Callout>
 
       <KeyTakeaways
         items={[
@@ -1240,10 +1305,11 @@ ORDER BY s.source_id, s.stage;
       </p>
 
       <p>
-        On its compute-multiplier page, the company reports a 10× reduction for a multilingual
-        ÜberWeb experiment, 8× for a CLIP image-text experiment, and up to 100–150× less compute for
-        vision-language models <Cite id="datology_compute" />. These are striking numbers. They are
-        also <strong>company-reported</strong>. They have not been independently replicated in this
+        On its compute-multiplier page, the company reports 4–10× fewer training FLOPs for 3B and 8B
+        models in its multilingual ÜberWeb experiment (headlined as 10×), up to 8× for a CLIP
+        image-text experiment, and up to 100–150× less compute for vision-language models
+        <Cite id="datology_compute" />. These are striking numbers. They are also
+        <strong>company-reported</strong>. They have not been independently replicated in this
         article, and the baseline construction, evaluation suite, and compute accounting matter
         enormously.
       </p>
@@ -1272,9 +1338,10 @@ ORDER BY s.source_id, s.stage;
           ],
           [
             'Multilingual curation',
-            '10× fewer training FLOPs for ÜberWeb',
+            '4–10× fewer training FLOPs for ÜberWeb (headline: 10×)',
             <>
-              Company-reported <Cite id="datology_compute" />. Not independently verified here.
+              Company-reported <Cite id="datology_compute" />. The headline rounds a 4–10× range;
+              not independently verified here.
             </>,
             'Cheaper localization and faster entry into new language markets',
           ],
@@ -1330,7 +1397,7 @@ ORDER BY s.source_id, s.stage;
           {
             value: '57% / 33%',
             label: 'blind expert preference',
-            detail: 'Thomson-1 vs. a frontier model on legal tasks; company-reported.',
+            detail: 'Thomson-1 vs. GPT-5.6 Sol on legal tasks; company-reported.',
             source: 'DatologyAI case study',
           },
         ]}
@@ -1355,6 +1422,98 @@ ORDER BY s.source_id, s.stage;
           inference cost, and any pricing or retention benefit. If the multiplier does not survive
           that arithmetic, it is a benchmark, not a business case.
         </p>
+      </Callout>
+
+      <H3 id="decision-framework" toc>
+        A practical investment decision framework
+      </H3>
+
+      <p>
+        The useful question is not &ldquo;should we use synthetic data or curation?&rdquo; It is
+        &ldquo;which intervention removes the binding constraint on a capability we can measure, at a
+        cost we can recover?&rdquo; The framework below turns the technical discussion into a budget
+        decision. It is a starting point for a bounded pilot, not a substitute for one.
+      </p>
+
+      <DataTable
+        caption="Table 6. When data investment makes economic sense — and when it does not"
+        columns={['Situation', 'Default decision', 'Economic rationale', 'Evidence gate']}
+        rows={[
+          [
+            'Proprietary data, a high-value repeated task, and a trusted evaluation',
+            'Run a bounded build-or-buy pilot',
+            'Savings and differentiation compound across many runs and customers',
+            'Baseline, protected holdout, and a pre-registered success metric',
+          ],
+          [
+            'Generic public data and a commodity task',
+            'Buy or rent the capability; do not build a data function',
+            'There is no defensible data advantage, and the vendor can amortize scale',
+            'The vendor must beat your baseline on your evaluation, not its own',
+          ],
+          [
+            'Privacy or regulation blocks access to real records',
+            'Pilot synthetic data or de-identification',
+            'The value is access and risk reduction, not compute savings',
+            'Privacy attack tests plus utility measured on a real holdout',
+          ],
+          [
+            'Rare, dangerous, or expensive-to-collect events',
+            'Use simulation or targeted synthesis',
+            'The value is coverage that real collection cannot supply affordably',
+            'Sim-to-real validation on production slices, not simulator scores',
+          ],
+          [
+            'No evaluation infrastructure or an unclear capability specification',
+            'Do not invest yet; fix measurement first',
+            'Curation cannot optimize an undefined target, and results will not be attributable',
+            'Capability spec, evaluation owner, and a stable baseline',
+          ],
+          [
+            'One training run and a small compute budget',
+            'Buy tooling; avoid building a platform',
+            'Fixed program cost may never amortize across enough runs',
+            'Payback inside the first program or a clear reuse plan',
+          ],
+          [
+            'Regulated provenance, consent, and audit requirements',
+            'Invest in governance before curation',
+            'A dataset that cannot be used has zero value, regardless of quality',
+            'License, consent, lineage, retention, and legal review',
+          ],
+          [
+            'Data cannot leave the environment, or exit costs are high',
+            'Prefer in-environment and portable tooling',
+            'Lock-in and migration cost can exceed the compute savings',
+            'Exit plan and a data portability test before signing',
+          ],
+        ]}
+        note={
+          <>
+            This is a decision aid, not a forecast. &ldquo;Pilot&rdquo; means a time-boxed experiment
+            with a baseline, a protected evaluation, a pre-registered success metric, and explicit
+            stop criteria. The same intervention can be rational in one company and irrational in
+            another because the value depends on reuse, margin, and the cost of being wrong.
+          </>
+        }
+      />
+
+      <p>
+        The governing rule is straightforward: invest when the expected value of the capability gain,
+        multiplied by reuse and volume, exceeds the fully loaded program cost plus switching cost — and
+        when the evaluation can actually detect the gain. If the gain is real but unmeasurable, fix the
+        evaluation first. If the gain is measurable but one-off, buy the capability instead of building
+        a function. If the gain is neither measurable nor reusable, the honest answer is no.
+      </p>
+
+      <Callout variant="warning" label="Stop signals" title="When the answer should be no">
+        <ul className="blog-bullet-list">
+          <li>No trusted evaluation exists, or the only benchmark is known to be contaminated.</li>
+          <li>The company has no proprietary data or domain expertise that the model can exploit.</li>
+          <li>The workload is a one-off run with no credible path to reuse or a product decision.</li>
+          <li>The vendor cannot reproduce your baseline or explain its privacy and provenance tests.</li>
+          <li>Licensing, consent, or residency issues are unresolved, or the exit cost is prohibitive.</li>
+        </ul>
       </Callout>
 
       <ArticleDivider />
@@ -1390,8 +1549,9 @@ ORDER BY s.source_id, s.stage;
         and a research organization. NVIDIA&apos;s NeMo Curator is an open-source, scalable curation
         platform spanning text, image, video, and audio <Cite id="nvidia_curator" />. Hugging Face
         provides open datasets and the tooling to load and process them
-        <Cite id="huggingface_datasets" />. MOSTLY AI and Tonic.ai focus on synthetic and
-        de-identified data for privacy-sensitive workflows <Cite ids={['mostlyai', 'tonic']} />.
+        <Cite id="huggingface_datasets" />. MOSTLY AI, now presented under the Syntho brand, and
+        Tonic.ai focus on synthetic and de-identified data for privacy-sensitive workflows
+        <Cite ids={['mostlyai', 'tonic']} />.
         Scale AI and Snorkel AI emphasize data development, labeling, and evaluation
         <Cite ids={['scale', 'snorkel']} />. Together AI sells inference and GPU infrastructure
         <Cite id="together" />.
@@ -1409,6 +1569,97 @@ ORDER BY s.source_id, s.stage;
         an enterprise platform benefits when customers trust it with more sensitive data; an
         open-source project benefits when the ecosystem standardizes on its interfaces.
       </p>
+
+      <H3 id="company-comparison" toc>
+        Company-by-company comparison
+      </H3>
+
+      <p>
+        The category map hides real differences in product, buyer, and economics. The table below
+        compares the companies discussed in this article at the level that matters for a build-versus-buy
+        decision: what they actually sell, who buys it, how they charge, and where they sit
+        competitively. It is a capability comparison, not a market-share ranking.
+      </p>
+
+      <DataTable
+        caption="Table 7. Company comparison: products, buyers, business models, and positioning"
+        columns={['Company', 'Actual product(s)', 'Primary customer', 'Commercial model', 'Competitive position', 'Evidence']}
+        rows={[
+          [
+            'DatologyAI',
+            <>Curation Studio: Clean, Calibrate, Create, Compose; in-environment deployment <Cite id="datology_product" /></>,
+            'Enterprises and AI builders with proprietary data, including regulated industries',
+            'Enterprise platform; pricing not public (analysis)',
+            'Research-led curation with data residency and model ownership',
+            <>Company materials; financing verified, results company-reported <Cite id="datology_series_b" /></>,
+          ],
+          [
+            'NVIDIA',
+            <>NeMo Curator (Apache-2.0); NeMo Data Designer for synthetic data <Cite ids={['nvidia_curator', 'nvidia_sdg']} /></>,
+            'Teams training on NVIDIA GPUs and the NeMo stack',
+            'Open source plus NVIDIA AI Enterprise and ecosystem revenue (analysis)',
+            'GPU-native and integrated; distribution through the NVIDIA stack',
+            'Documentation and repository license verified',
+          ],
+          [
+            'Hugging Face',
+            'Hub, Datasets, Inference Providers, Enterprise Hub',
+            'ML community, startups, and enterprises',
+            'Freemium plus subscriptions and usage (analysis)',
+            'Open ecosystem and distribution; not a managed curation service',
+            <>Dataset tooling documented <Cite id="huggingface_datasets" /></>,
+          ],
+          [
+            'Together AI',
+            'Serverless and dedicated inference, fine-tuning, GPU clusters, AI Factory',
+            'Developers and AI-native companies',
+            'Usage-based inference and compute',
+            'Cost-efficient open-model serving and infrastructure',
+            <>Company positioning <Cite id="together" /></>,
+          ],
+          [
+            'Scale AI',
+            'Data Engine, expert evaluations, managed AI systems',
+            'Frontier labs, enterprises, and government',
+            'Managed data services plus platform',
+            'Human data and evaluation at scale; broader systems delivery',
+            <>Company positioning <Cite id="scale" /></>,
+          ],
+          [
+            'Snorkel AI',
+            'Expert data development, programmatic labeling heritage, specialized agents',
+            'Frontier model teams and enterprises',
+            'Enterprise data programs and software',
+            'Expert-curated data and evaluation; services-heavy delivery',
+            <>Company positioning <Cite id="snorkel" /></>,
+          ],
+          [
+            'MOSTLY AI',
+            'Synthetic data platform, Apache-2.0 SDK, mock and simulated data',
+            'Data teams in privacy-sensitive industries',
+            'Open-source SDK plus enterprise platform',
+            'Privacy-safe tabular and text synthesis; brand now presented under Syntho',
+            <>Site verified <Cite id="mostlyai" />; corporate structure not verified</>,
+          ],
+          [
+            'Tonic.ai',
+            'Tonic Fabricate, Textual, and Structural',
+            'Security, data engineering, and QA teams in finance and healthcare',
+            'Enterprise software',
+            'De-identification and test data for safe AI training and development',
+            <>Product pages verified <Cite id="tonic" /></>,
+          ],
+        ]}
+        note={
+          <>
+            Commercial model is the author&apos;s classification from public positioning; vendors do
+            not all disclose pricing, and several sell multiple motions. &ldquo;Primary customer&rdquo;
+            is the core buyer, not the only one. MOSTLY AI&apos;s site now presents the brand as
+            &ldquo;MOSTLY AI powered by Syntho&rdquo; (accessed December 2026); the transaction
+            structure was not verified here.
+          </>
+        }
+      />
 
       <p>
         Where does the value accrue? Generic synthetic data is likely to commoditize as generators
@@ -1428,7 +1679,7 @@ ORDER BY s.source_id, s.stage;
       </p>
 
       <DataTable
-        caption="Table 6. How to evaluate vendors in each category"
+        caption="Table 8. How to evaluate vendors in each category"
         columns={['Category', 'Representative vendors', 'What to verify', 'Typical buyer / budget']}
         rows={[
           [
@@ -1687,7 +1938,7 @@ ORDER BY s.source_id, s.stage;
       </p>
 
       <DataTable
-        caption="Table 7. How the data engineering role is changing"
+        caption="Table 9. How the data engineering role is changing"
         columns={['Capability', 'Analytics era', 'Training-data era', 'Business value']}
         rows={[
           ['Primary consumer', 'Dashboards and analysts', 'Models, evaluations, and agents', 'Faster decisions and better products'],
@@ -1812,6 +2063,132 @@ ORDER BY s.source_id, s.stage;
           or the model does not work? If the answers are missing, treat the number as a hypothesis.
         </p>
       </Callout>
+
+      <H3 id="claim-audit" toc>
+        Claim and source audit
+      </H3>
+
+      <p>
+        Every reference URL in this article was checked in December 2026. One link — NVIDIA&apos;s
+        synthetic-data page — had moved and was updated to its current location. Link health is not
+        evidentiary strength, so the table below separates independent research from company
+        announcements, company-reported benchmarks, verified primary facts, and the illustrative
+        arithmetic used in this article. &ldquo;Verified&rdquo; means the cited source supports the
+        statement; it does not mean the underlying result has been independently reproduced.
+      </p>
+
+      <DataTable
+        caption="Table 10. Claim and source audit"
+        columns={['Claim', 'Source', 'Evidence class', 'Audit result', 'How to use it']}
+        rows={[
+          [
+            'Model size and training tokens should scale together for a fixed compute budget',
+            <>Hoffmann et al., 2022 <Cite id="hoffmann2022" /></>,
+            'Independent research',
+            'Source present; not re-run here',
+            'Directional support for the data-compute trade-off, not a law for every model',
+          ],
+          [
+            'Public human-generated text could become a binding constraint on scaling',
+            <>Villalobos et al., 2022, revised 2024 <Cite id="villalobos2024" /></>,
+            'Independent research',
+            'Projection with stated assumptions',
+            'Treat as a scenario, not a dated forecast',
+          ],
+          [
+            'Repeated training on the same data has diminishing returns',
+            <>Muennighoff et al., 2023, revised 2025 <Cite id="muennighoff2023" /></>,
+            'Independent research',
+            'Supports the direction; limits vary by data and model',
+            'Use to justify deduplication and mixture work, not a fixed epoch cap',
+          ],
+          [
+            'Data pruning can beat power-law scaling in some settings',
+            <>Sorscher et al., 2022 <Cite id="sorscher2022" /></>,
+            'Independent research',
+            'Method- and benchmark-dependent',
+            'Promising, but validate on your own protected evaluation',
+          ],
+          [
+            'Unrestricted recursive training on generated data can degrade models',
+            <>Shumailov et al., Nature, 2024 <Cite id="shumailov2024" /></>,
+            'Peer-reviewed research',
+            'Supports the risk; mitigations exist',
+            'Use to require verification and real-data anchors',
+          ],
+          [
+            'Curation choices materially affect multimodal model performance',
+            <>DataComp, 2023 <Cite id="datacomp2023" /></>,
+            'Independent benchmark research',
+            'Benchmark-specific',
+            'Evidence that curation matters, not a universal multiplier',
+          ],
+          [
+            '$100M Series B at a $1B valuation; named co-leads and investors',
+            <>DatologyAI announcement, December 2026 <Cite id="datology_series_b" /></>,
+            'Company announcement',
+            'Primary source for the transaction; valuation not independently audited',
+            'Treat the financing as fact; treat the strategic narrative as a thesis',
+          ],
+          [
+            'Matched a strong 39-dataset baseline with 6× less pretraining compute',
+            <>DatologyAI announcement <Cite id="datology_series_b" /></>,
+            'Company-reported benchmark',
+            'Not independently replicated; baseline construction matters',
+            'A strong hypothesis for a pilot, not a budget assumption',
+          ],
+          [
+            '4–10× fewer FLOPs for ÜberWeb; up to 8× for CLIP; up to 100–150× for VLMs',
+            <>DatologyAI compute page <Cite id="datology_compute" /></>,
+            'Company-reported',
+            'Headline 10× rounds a 4–10× range; comparison sets differ',
+            'Ask for the baseline, evaluation, and compute accounting',
+          ],
+          [
+            'Thomson-1 preferred 57% to 33%; ~100× lower cost per legal task; ~$450K final training compute',
+            <>DatologyAI case study <Cite id="datology_series_b" /></>,
+            'Company-reported case study',
+            'Customer named; rater protocol and full evaluation are not public; compute covers the final run only',
+            'Evidence of a plausible pattern, not a controlled experiment',
+          ],
+          [
+            'NVIDIA NeMo Curator is open source and spans text, image, video, and audio',
+            <>NVIDIA docs and GitHub <Cite id="nvidia_curator" /></>,
+            'Primary source',
+            'Apache-2.0 license confirmed; capability claims match documentation',
+            'Verified product fact; not an endorsement of fit',
+          ],
+          [
+            'Gretel.ai is now NVIDIA',
+            <>gretel.ai redirect and robots.txt <Cite id="gretel_nvidia" /></>,
+            'Verified domain signal',
+            'Redirect and “now NVIDIA” notice confirmed; terms and roadmap not verified',
+            'Evidence of consolidation, not a complete acquisition account',
+          ],
+          [
+            'MOSTLY AI brand is now presented under Syntho',
+            <>mostly.ai, accessed December 2026 <Cite id="mostlyai" /></>,
+            'Verified branding',
+            'Branding confirmed; corporate structure and terms not verified',
+            'Check the current entity and support path before procurement',
+          ],
+          [
+            'Illustrative ROI: $2M training run, 15% token reduction, ~$300K saved; $250K program with 25% compute cut',
+            'Author&apos;s arithmetic in sections 04 and 06',
+            'Illustrative analysis',
+            'Hypothetical inputs, explicitly labeled; excludes full program costs',
+            'Use the structure, replace the assumptions with your own',
+          ],
+        ]}
+        note={
+          <>
+            The audit is a reading aid, not a replication study. For company-reported claims, the
+            correct conclusion is &ldquo;the vendor says so, and the mechanism is plausible,&rdquo; not
+            &ldquo;the number is independently true.&rdquo; For independent research, the correct
+            conclusion is that the direction is supported under the conditions studied.
+          </>
+        }
+      />
 
       <p>
         There is also a human question. Data-centric AI depends on domain expertise: lawyers who can
