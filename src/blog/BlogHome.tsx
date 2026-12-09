@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { BLOG_CATEGORIES, type BlogCategory } from './types';
 import { articles, featuredArticle, searchArticles } from './registry';
@@ -44,50 +44,32 @@ function HomeHero({ featured }: { featured?: (typeof articles)[number] }) {
           Long-form technical writing with sourced claims, explicit evidence labels, and reproducible
           reasoning. No trend summaries dressed up as research.
         </p>
+
+        <div className="blog-hero-stats" aria-label="Blog at a glance">
+          <div className="blog-hero-stat">
+            <span>{String(articles.length).padStart(2, '0')}</span>
+            <small>research {articles.length === 1 ? 'article' : 'articles'}</small>
+          </div>
+          <div className="blog-hero-stat">
+            <span>{String(sourceCount).padStart(2, '0')}</span>
+            <small>sources cited</small>
+          </div>
+          <div className="blog-hero-stat">
+            <span>100%</span>
+            <small>claims labeled</small>
+          </div>
+          <div className="blog-hero-stat blog-hero-stat-tags">
+            <small>evidence labels</small>
+            <div className="blog-panel-tags">
+              <span>primary source</span>
+              <span>company-reported</span>
+              <span>independent research</span>
+              <span>analysis</span>
+              <span>prediction</span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <aside className="blog-hero-panel" aria-label="Blog at a glance">
-        <div className="blog-hero-panel-top">
-          <span className="blog-panel-dot" aria-hidden="true" />
-          <span>Editorial standard</span>
-          <span className="blog-panel-code">v1.0</span>
-        </div>
-
-        <div className="blog-hero-panel-body">
-          <p className="blog-panel-label">Currently publishing</p>
-          <p className="blog-panel-title">
-            {featured ? featured.title : 'Research articles for engineers who build data systems.'}
-          </p>
-
-          <div className="blog-panel-metrics">
-            <div>
-              <span>{String(articles.length).padStart(2, '0')}</span>
-              <small>research {articles.length === 1 ? 'article' : 'articles'}</small>
-            </div>
-            <div>
-              <span>{String(sourceCount).padStart(2, '0')}</span>
-              <small>sources cited</small>
-            </div>
-            <div>
-              <span>100%</span>
-              <small>claims labeled</small>
-            </div>
-          </div>
-
-          <div className="blog-panel-tags" aria-hidden="true">
-            <span>primary source</span>
-            <span>company-reported</span>
-            <span>independent research</span>
-            <span>analysis</span>
-            <span>prediction</span>
-          </div>
-        </div>
-
-        <div className="blog-hero-panel-foot">
-          <BookOpen size={14} aria-hidden="true" />
-          <span>Read time, sources, and limitations are part of every article.</span>
-        </div>
-      </aside>
     </header>
   );
 }
@@ -315,7 +297,7 @@ export function BlogHome() {
       <main id="main-content" className="blog-home">
         <HomeHero featured={featuredArticle} />
 
-        {featuredArticle && (
+        {articles.length > 1 && featuredArticle && (
           <section className="blog-featured-section" aria-labelledby="featured-heading">
             <div className="blog-featured-label">
               <span>Featured research</span>
@@ -332,8 +314,6 @@ export function BlogHome() {
           onQuery={setQuery}
           onCategory={setCategory}
         />
-
-        <EditorialContract />
 
         <section className="blog-home-cta" aria-labelledby="notebook-cta">
           <div>

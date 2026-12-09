@@ -2,14 +2,14 @@ import React from 'react';
 import { Navbar, Footer, ScrollToTop } from '@/components/layout/Layout';
 import { useLocation } from '@/lib/router';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutSection } from '@/components/sections/AboutSection';
 import { SkillsSection } from '@/components/sections/SkillsSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
-import { JourneySection } from '@/components/sections/JourneySection';
 import { ContactSection } from '@/components/sections/ContactSection';
+import { IntroPage } from '@/pages/IntroPage';
 import { SectionDivider } from '@/components/ui/Components';
+import { AboutSectionPlaceholder, JourneySectionPlaceholder } from '@/components/sections/Placeholders';
 
 const BlogApp = React.lazy(() =>
   import('@/blog/BlogApp').then((module) => ({ default: module.BlogApp })),
@@ -73,6 +73,20 @@ export default function App() {
     );
   }
 
+  if (pathname === '/intro') {
+    return (
+      <React.Suspense
+        fallback={
+          <div className="min-h-screen bg-paper px-6 pt-32 text-sm text-muted" aria-live="polite">
+            Loading intro…
+          </div>
+        }
+      >
+        <IntroPage />
+      </React.Suspense>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-paper text-ink selection:bg-accent-blue/20 selection:text-ink">
       <Navbar />
@@ -80,8 +94,6 @@ export default function App() {
       <main>
         <HeroSection />
         <SectionDivider />
-        <AboutSection />
-        <SectionDivider insight="From understanding systems to building with them." />
         <SkillsSection />
         <SectionDivider insight="These tools power the projects below." />
         <ProjectsSection />
@@ -90,9 +102,10 @@ export default function App() {
         <SectionDivider insight="Credentials that back the engineering work." />
         <CertificationsSection />
         <SectionDivider insight="Every technology learned opens the path to the next." />
-        <JourneySection />
-        <SectionDivider insight="Have a data system challenge or an opportunity to discuss?" />
         <ContactSection />
+        <SectionDivider insight="A short story and a learning roadmap, now on the intro page." />
+        <AboutSectionPlaceholder />
+        <JourneySectionPlaceholder />
       </main>
 
       <Footer />

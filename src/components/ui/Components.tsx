@@ -49,6 +49,10 @@ export function Section({ id, children, className = '', label, title, subtitle, 
   );
 }
 
+export function AnchorHolder() {
+  return null;
+}
+
 export function FadeInView({
   children,
   delay = 0,
