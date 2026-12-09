@@ -6,7 +6,9 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/spark", "destination": "/index.html" },
-    { "source": "/spark/(.*)", "destination": "/index.html" }
+    { "source": "/spark/(.*)", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/blog/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

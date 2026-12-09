@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { siteConfig, navItems } from '@/data/portfolio';
 import { useActiveSection, useScrollProgress } from '@/hooks/usePortfolio';
+import { Link, navigate, useLocation } from '@/lib/router';
 import {
   Menu, X, Github, Linkedin, Download, ChevronUp, ArrowUpRight,
   MapPin, FileText, ArrowRight, ArrowUp,
@@ -31,6 +32,14 @@ export function Navbar() {
   const closedByUser = React.useRef(false);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
+  const { pathname } = useLocation();
+  const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
+  const isHome = pathname === '/';
+
+  const navLinks = [
+    ...navItems.map((item) => ({ ...item, route: false })),
+    { label: 'Blogs', href: '/blog', route: true },
+  ];
 
   React.useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 24);
@@ -57,8 +66,20 @@ export function Navbar() {
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
     closedByUser.current = true;
+    if (!isHome) {
+      navigate(`/${href}`);
+      return;
+    }
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  const handleBrandClick = () => {
+    if (!isHome) {
+      navigate('/#hero');
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (
@@ -85,7 +106,7 @@ export function Navbar() {
           }`}
         >
           <button
-            onClick={() => handleNavClick('#hero')}
+            onClick={handleBrandClick}
             className="flex items-center gap-2.5 rounded-xl py-1 pr-2 text-left"
           >
             <Logomark />
@@ -99,17 +120,13 @@ export function Navbar() {
           </button>
 
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace('#', '');
-              return (
-                <button
-                  key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`relative rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
-                    isActive ? 'text-accent-blue' : 'text-ink-soft hover:text-ink'
-                  }`}
-                >
+            {navLinks.map((item) => {
+              const isActive = item.route ? isBlog : isHome && activeSection === item.href.replace('#', '');
+              const className = `relative rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
+                isActive ? 'text-accent-blue' : 'text-ink-soft hover:text-ink'
+              }`;
+              const inner = (
+                <>
                   {isActive && (
                     <motion.span
                       layoutId="activeNav"
@@ -118,6 +135,30 @@ export function Navbar() {
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
+                </>
+              );
+
+              if (item.route) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={className}
+                  >
+                    {inner}
+                  </Link>
+                );
+              }
+
+              return (
+                <button
+                  key={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={className}
+                >
+                  {inner}
                 </button>
               );
             })}
@@ -207,8 +248,42 @@ export function Navbar() {
               </div>
 
               <nav className="mt-7 flex flex-col" aria-label="Mobile navigation">
-                {navItems.map((item, i) => {
-                  const isActive = activeSection === item.href.replace('#', '');
+                {navLinks.map((item, i) => {
+                  const isActive = item.route ? isBlog : isHome && activeSection === item.href.replace('#', '');
+                  const content = (
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-[10px] text-muted">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-display text-[1.6rem] font-semibold tracking-tight">{item.label}</span>
+                    </span>
+                  );
+                  const className = `group flex items-center justify-between border-b border-line/70 py-3.5 text-left ${
+                    isActive ? 'text-accent-blue' : 'text-ink'
+                  }`;
+
+                  if (item.route) {
+                    return (
+                      <motion.div
+                        key={item.href}
+                        initial={reduced ? false : { opacity: 0, x: 22 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.04 * i, duration: 0.35 }}
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          aria-current={isActive ? 'page' : undefined}
+                          className={className}
+                        >
+                          {content}
+                          <ArrowUpRight
+                            size={18}
+                            className="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-blue"
+                          />
+                        </Link>
+                      </motion.div>
+                    );
+                  }
+
                   return (
                     <motion.button
                       key={item.href}
@@ -216,14 +291,9 @@ export function Navbar() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * i, duration: 0.35 }}
                       onClick={() => handleNavClick(item.href)}
-                      className={`group flex items-center justify-between border-b border-line/70 py-3.5 text-left ${
-                        isActive ? 'text-accent-blue' : 'text-ink'
-                      }`}
+                      className={className}
                     >
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[10px] text-muted">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="font-display text-[1.6rem] font-semibold tracking-tight">{item.label}</span>
-                      </span>
+                      {content}
                       <ArrowUpRight
                         size={18}
                         className="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-blue"
@@ -283,12 +353,15 @@ export function Navbar() {
 export function Footer() {
   const year = new Date().getFullYear();
   const reduced = useReducedMotion();
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
 
   const footerNav = [
     { label: 'About', href: '#about', index: '01' },
     { label: 'Projects', href: '#projects', index: '02' },
     { label: 'Learning Path', href: '#journey', index: '03' },
-    { label: 'Contact', href: '#contact', index: '04' },
+    { label: 'Research Blog', href: '/blog', index: '04' },
+    { label: 'Contact', href: '#contact', index: '05' },
   ];
 
   const connectLinks = [
@@ -321,6 +394,14 @@ export function Footer() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    if (href.startsWith('/')) {
+      navigate(href);
+      return;
+    }
+    if (!isHome) {
+      navigate(`/${href}`);
+      return;
+    }
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });

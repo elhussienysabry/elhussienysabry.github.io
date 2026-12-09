@@ -1,2 +1,4 @@
 /spark    /index.html   200
 /spark/*  /index.html   200
+/blog     /index.html   200
+/blog/*   /index.html   200
