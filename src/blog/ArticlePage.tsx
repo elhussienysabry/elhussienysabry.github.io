@@ -27,7 +27,9 @@ function useActiveHeading(ids: string[]): string {
 
   React.useEffect(() => {
     setActive(ids[0] ?? '');
+    let frame = 0;
     const update = () => {
+      frame = 0;
       let current = ids[0] ?? '';
       for (const id of ids) {
         const element = document.getElementById(id);
@@ -36,42 +38,60 @@ function useActiveHeading(ids: string[]): string {
       }
       setActive(current);
     };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [ids]);
 
   return active;
 }
 
-function useReadingProgress(target: React.RefObject<HTMLElement | null>, enabled: boolean) {
-  const [progress, setProgress] = React.useState(0);
+/**
+ * Reading progress bar. It writes `transform` straight to the DOM inside one
+ * animation frame, so a long article is not re-rendered while the reader scrolls.
+ */
+function ReadingProgress({ target }: { target: React.RefObject<HTMLElement | null> }) {
+  const barRef = React.useRef<HTMLSpanElement>(null);
 
   React.useEffect(() => {
-    if (!enabled) return;
+    let frame = 0;
     const update = () => {
+      frame = 0;
+      const bar = barRef.current;
       const element = target.current;
-      if (!element) return;
+      if (!bar || !element) return;
       const start = element.offsetTop;
       const total = element.offsetHeight - window.innerHeight * 0.6;
       const current = window.scrollY - start + 120;
       const next = total > 0 ? Math.min(1, Math.max(0, current / total)) : 0;
-      setProgress(next);
+      bar.style.transform = `scaleX(${next})`;
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [enabled, target]);
+  }, [target]);
 
-  return progress;
+  return (
+    <div className="blog-toc-progress" aria-hidden="true">
+      <span ref={barRef} />
+    </div>
+  );
 }
 
 function ArticleToc({ items, active }: { items: TocItem[]; active: string }) {
@@ -304,7 +324,6 @@ function ArticleBody({ module, article }: { module: ArticleModule; article: Arti
   const [toc, setToc] = React.useState<TocItem[]>([]);
   const ids = React.useMemo(() => toc.map((item) => item.id), [toc]);
   const active = useActiveHeading(ids);
-  const progress = useReadingProgress(articleRef, true);
   const { hash } = useLocation();
 
   React.useEffect(() => {
@@ -359,9 +378,7 @@ function ArticleBody({ module, article }: { module: ArticleModule; article: Arti
 
         <aside className="blog-toc" aria-label="Article navigation">
           <div className="blog-toc-sticky">
-            <div className="blog-toc-progress" aria-hidden="true">
-              <span style={{ transform: `scaleX(${progress})` }} />
-            </div>
+            <ReadingProgress target={articleRef} />
             <ArticleToc items={toc} active={active} />
             <ShareRow article={article} />
           </div>

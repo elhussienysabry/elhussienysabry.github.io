@@ -76,7 +76,10 @@ function useActiveHeading(ids: string[], locationKey: number): string {
 
   React.useEffect(() => {
     setActive(ids[0] ?? '');
+    let frame = 0;
+    // One layout read per animation frame instead of one per scroll event.
     const update = () => {
+      frame = 0;
       let current = ids[0] ?? '';
       for (const id of ids) {
         const element = document.getElementById(id);
@@ -86,12 +89,16 @@ function useActiveHeading(ids: string[], locationKey: number): string {
       }
       setActive(current);
     };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [ids, locationKey]);
 

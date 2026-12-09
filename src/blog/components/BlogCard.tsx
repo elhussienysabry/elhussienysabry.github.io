@@ -69,32 +69,3 @@ export function ArticleCard({
     </article>
   );
 }
-
-export function ArticleMiniCard({ article }: { article: ArticleMeta }) {
-  return (
-    <Link href={`/blog/${article.slug}`} className="blog-mini-card">
-      <div className="blog-mini-media">
-        <img
-          src={article.cover.src}
-          alt=""
-          width={article.cover.width}
-          height={article.cover.height}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div>
-        <p className="blog-card-kicker">
-          <span>{article.categories[0]}</span>
-          <span className="blog-card-dot" aria-hidden="true" />
-          <span>{article.readingTime}</span>
-        </p>
-        <h3>{article.title}</h3>
-        <span className="blog-mini-cta">
-          Read
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </span>
-      </div>
-    </Link>
-  );
-}

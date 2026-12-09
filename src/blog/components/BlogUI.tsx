@@ -125,9 +125,6 @@ export function H3({
   );
 }
 
-export function H4({ children }: { children: React.ReactNode }) {
-  return <h4 className="blog-h4">{children}</h4>;
-}
 
 export function Lead({ children }: { children: React.ReactNode }) {
   return <p className="blog-lead">{children}</p>;

@@ -101,6 +101,9 @@
 
   html {
     position: relative;
+    /* Entrance animations start a few pixels off-screen. Clipping here stops
+       them from adding a horizontal scrollbar. */
+    overflow-x: clip;
     scroll-behavior: smooth;
     background-color: var(--color-paper);
     color: var(--color-ink);
@@ -111,7 +114,9 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden makes body a scroll container, which stops the
+       article table of contents from sticking while the reader scrolls. */
+    overflow-x: clip;
     background-color: var(--color-paper);
   }
 

@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { siteConfig, navItems } from '@/data/portfolio';
-import { useActiveSection, useScrollProgress } from '@/hooks/usePortfolio';
+import { useActiveSection, useScrollThreshold } from '@/hooks/usePortfolio';
 import { Link, navigate, useLocation } from '@/lib/router';
 import { ThemeToggle, ThemeSwitcher } from '@/components/ui/ThemeToggle';
 import {
@@ -27,9 +27,12 @@ function Logomark({ small = false }: { small?: boolean }) {
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
+  const scrolled = useScrollThreshold(24);
   const activeSection = useActiveSection(sectionIds);
-  const progress = useScrollProgress();
+  // Framer tracks the scroll position itself and writes the bar without a React
+  // re-render, so the header does not update on every scroll frame.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 420, damping: 60, restDelta: 0.001 });
   const closedByUser = React.useRef(false);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
@@ -41,13 +44,6 @@ export function Navbar() {
     ...navItems.map((item) => ({ ...item, route: false })),
     { label: 'Blogs', href: '/blog', route: true },
   ];
-
-  React.useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 24);
-    handler();
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, []);
 
   React.useEffect(() => {
     if (!mobileOpen) return;
@@ -580,13 +576,7 @@ export function Footer() {
 }
 
 export function ScrollToTop() {
-  const [visible, setVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    const handler = () => setVisible(window.scrollY > 640);
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, []);
+  const visible = useScrollThreshold(640);
 
   return (
     <AnimatePresence>

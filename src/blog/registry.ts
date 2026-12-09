@@ -1,4 +1,4 @@
-import { BLOG_CATEGORIES, type ArticleMeta, type ArticleModule, type BlogCategory } from './types';
+import type { ArticleMeta, ArticleModule, BlogCategory } from './types';
 
 /**
  * Posts are discovered automatically. To publish a new article, add a module
@@ -18,16 +18,8 @@ const moduleBySlug = new Map(modules.map((module) => [module.meta.slug, module])
 export const featuredArticle: ArticleMeta | undefined =
   articles.find((article) => article.featured) ?? articles[0];
 
-export const blogCategories: BlogCategory[] = BLOG_CATEGORIES.filter((category) =>
-  articles.some((article) => article.categories.includes(category)),
-);
-
 export function getArticleModule(slug: string): ArticleModule | undefined {
   return moduleBySlug.get(slug);
-}
-
-export function getArticle(slug: string): ArticleMeta | undefined {
-  return articles.find((article) => article.slug === slug);
 }
 
 export function getRelated(article: ArticleMeta, limit = 3): ArticleMeta[] {

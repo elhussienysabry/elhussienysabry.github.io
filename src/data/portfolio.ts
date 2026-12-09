@@ -434,17 +434,6 @@ export const skillEcosystemRoles: Record<string, { role: string; layer: string; 
   'Apache Iceberg': { role: 'High-performance open table format for huge analytic datasets with schema evolution and hidden partitioning', layer: 'Open Table Format (Ecosystem Comparison)' },
 };
 
-/** @deprecated Use roadmapMilestones instead — kept for backward compat */
-export interface TimelineEntry {
-  id: string;
-  phase: string;
-  title: string;
-  description: string;
-  skills: string[];
-  icon: string;
-  color: string;
-}
-
 export const roadmapMilestones: RoadmapMilestone[] = [
   {
     id: 'fundamentals',
@@ -712,17 +701,6 @@ export const roadmapMilestones: RoadmapMilestone[] = [
     ],
   },
 ];
-
-/** @deprecated Backward compat alias */
-export const learningTimeline: TimelineEntry[] = roadmapMilestones.map((m) => ({
-  id: m.id,
-  phase: m.phase,
-  title: m.title,
-  description: m.description,
-  skills: m.skills,
-  icon: m.icon,
-  color: m.color,
-}));
 
 export const navItems = [
   { label: 'Home', href: '#hero' },

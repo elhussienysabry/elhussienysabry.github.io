@@ -1,6 +1,5 @@
 import React from 'react';
 import { Navbar, Footer, ScrollToTop } from '@/components/layout/Layout';
-import { SparkDocsApp } from '@/docs/DocApp';
 import { useLocation } from '@/lib/router';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
@@ -14,6 +13,12 @@ import { SectionDivider } from '@/components/ui/Components';
 
 const BlogApp = React.lazy(() =>
   import('@/blog/BlogApp').then((module) => ({ default: module.BlogApp })),
+);
+
+// The documentation site is a separate app. Loading it on demand keeps its
+// pages, styles and search index out of the portfolio's first download.
+const SparkDocsApp = React.lazy(() =>
+  import('@/docs/DocApp').then((module) => ({ default: module.SparkDocsApp })),
 );
 
 export default function App() {
@@ -41,7 +46,17 @@ export default function App() {
   }, [isBlog, pathname]);
 
   if (isDocs) {
-    return <SparkDocsApp />;
+    return (
+      <React.Suspense
+        fallback={
+          <div className="min-h-screen bg-paper px-6 pt-32 text-sm text-muted" aria-live="polite">
+            Loading documentation…
+          </div>
+        }
+      >
+        <SparkDocsApp />
+      </React.Suspense>
+    );
   }
 
   if (isBlog) {

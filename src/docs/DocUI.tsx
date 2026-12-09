@@ -340,15 +340,3 @@ export function Steps({ items }: { items: { title: string; body: React.ReactNode
     </ol>
   );
 }
-
-export function InlineLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const external = /^https?:\/\//i.test(href);
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {children}
-      </a>
-    );
-  }
-  return <Link href={href}>{children}</Link>;
-}
