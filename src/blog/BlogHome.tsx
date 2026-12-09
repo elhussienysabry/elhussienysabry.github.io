@@ -1,122 +1,20 @@
 import React from 'react';
-import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { BLOG_CATEGORIES, type BlogCategory } from './types';
-import { articles, featuredArticle, searchArticles } from './registry';
+import { articles, searchArticles } from './registry';
 import { ArticleCard, categoryColor } from './components/BlogCard';
 import { SITE_URL, useSeo } from './Seo';
 
-function HomeHero({ featured }: { featured?: (typeof articles)[number] }) {
-  const sourceCount = featured?.references.length ?? 0;
+const YEAR_GROUPS = ['2027', '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'];
 
-  return (
-    <header className="blog-home-hero">
-      <div className="blog-home-hero-copy">
-        <p className="blog-eyebrow">
-          <span aria-hidden="true" />
-          Engineering notebook
-        </p>
-
-        <h1 aria-label="Engineering Insights & Technical Research">
-          Engineering Insights
-          <span className="blog-hero-amp" aria-hidden="true">
-            &amp;
-          </span>
-          Technical Research
-        </h1>
-
-        <p className="blog-home-subtitle">
-          Exploring Data Engineering, AI Infrastructure, Distributed Systems, and the technologies
-          shaping the future of data.
-        </p>
-
-        <div className="blog-home-actions">
-          <a href="#archive" className="blog-button blog-button-primary">
-            Browse the archive
-            <ArrowRight size={16} aria-hidden="true" />
-          </a>
-          <Link href="/" className="blog-button blog-button-ghost">
-            Back to portfolio
-          </Link>
-        </div>
-
-        <p className="blog-home-note">
-          Long-form technical writing with sourced claims, explicit evidence labels, and reproducible
-          reasoning. No trend summaries dressed up as research.
-        </p>
-
-        <div className="blog-hero-stats" aria-label="Blog at a glance">
-          <div className="blog-hero-stat">
-            <span>{String(articles.length).padStart(2, '0')}</span>
-            <small>research {articles.length === 1 ? 'article' : 'articles'}</small>
-          </div>
-          <div className="blog-hero-stat">
-            <span>{String(sourceCount).padStart(2, '0')}</span>
-            <small>sources cited</small>
-          </div>
-          <div className="blog-hero-stat">
-            <span>100%</span>
-            <small>claims labeled</small>
-          </div>
-          <div className="blog-hero-stat blog-hero-stat-tags">
-            <small>evidence labels</small>
-            <div className="blog-panel-tags">
-              <span>primary source</span>
-              <span>company-reported</span>
-              <span>independent research</span>
-              <span>analysis</span>
-              <span>prediction</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
+function yearGroup(article: (typeof articles)[number]): string {
+  return article.publishedAt.slice(0, 4);
 }
 
-function EditorialContract() {
-  const items = [
-    {
-      index: '01',
-      title: 'Evidence before narrative',
-      body: 'Every external claim links to a source. The article separates primary documentation, company-reported results, independent research, analysis, and predictions.',
-    },
-    {
-      index: '02',
-      title: 'Reproducible over rhetorical',
-      body: 'Pipelines, manifests, metrics, and evaluation assumptions are shown where they matter. A claim that cannot be checked is labeled as a hypothesis.',
-    },
-    {
-      index: '03',
-      title: 'Depth without hype',
-      body: 'No “10x your AI” shortcuts. The writing focuses on mechanisms, trade-offs, failure modes, and the economics that decide whether an idea survives production.',
-    },
-  ];
-
-  return (
-    <section className="blog-contract" aria-labelledby="editorial-standard">
-      <div className="blog-section-head">
-        <div>
-          <p className="blog-kicker">Editorial standard</p>
-          <h2 id="editorial-standard">How this notebook is written</h2>
-        </div>
-        <p>
-          The goal is not to publish more. It is to publish work that remains useful after the
-          announcement cycle moves on.
-        </p>
-      </div>
-
-      <div className="blog-contract-grid">
-        {items.map((item) => (
-          <div key={item.index} className="blog-contract-card">
-            <span className="blog-contract-index">{item.index}</span>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
+function scrollToId(id: string) {
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView({ behavior: 'auto', block: 'center' });
 }
 
 function Archive({
@@ -132,79 +30,109 @@ function Archive({
 }) {
   const results = searchArticles(query, category);
   const filtered = query.trim().length > 0 || category !== 'All';
-  const visible = results;
+
+  const grouped: Record<string, (typeof articles)[number][]> = {};
+  for (const article of results) {
+    const year = yearGroup(article);
+    grouped[year] ??= [];
+    grouped[year].push(article);
+  }
+
+  const visibleYears = Object.keys(grouped);
+  const count = results.length;
 
   return (
-    <section id="archive" className="blog-archive" aria-labelledby="archive-heading">
+    <section
+      id="archive"
+      className="blog-archive"
+      aria-labelledby="archive-heading"
+      ref={(node) => {
+        if (node && window.location.hash === '#archive') {
+          window.requestAnimationFrame(() => scrollToId('archive'));
+        }
+      }}
+    >
       <div className="blog-section-head">
         <div>
-          <p className="blog-kicker">Archive</p>
-          <h2 id="archive-heading">Research &amp; technical notes</h2>
+          <p className="blog-eyebrow">
+            <span aria-hidden="true" />
+            Research notebook
+          </p>
+          <h2 id="archive-heading">All posts</h2>
         </div>
         <p>
-          Filter by discipline or search titles, tags, and topics. New articles are discovered
-          automatically from the content directory.
+          {articles.length} post{articles.length === 1 ? '' : 's'} since {articles[articles.length - 1].displayDate}.
         </p>
       </div>
 
       <div className="blog-toolbar">
         <label className="blog-search">
-          <Search size={17} aria-hidden="true" />
+          <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search articles</span>
           <input
             type="search"
             value={query}
             onChange={(event) => onQuery(event.target.value)}
-            placeholder="Search articles, topics, tags…"
+            onFocus={(event) => {
+              const tb = document.activeElement?.tagName === 'INPUT';
+              if (tb) return;
+              event.currentTarget.focus();
+            }}
+            placeholder="Search posts, topics, tags…"
             autoComplete="off"
+            aria-describedby={query ? undefined : 'archive-desc'}
           />
           {query && (
-            <button type="button" onClick={() => onQuery('')} aria-label="Clear search">
-              <X size={15} aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => onQuery('')}
+              aria-label="Clear search"
+              className="blog-search-clear"
+            >
+              <X size={14} aria-hidden="true" />
             </button>
           )}
         </label>
 
-        <div className="blog-filter-label" aria-hidden="true">
-          <SlidersHorizontal size={15} />
-          Filter
+        <div className="blog-filters" role="group" aria-label="Filter by category">
+          <button
+            type="button"
+            className={`blog-filter ${category === 'All' ? 'is-active' : ''}`}
+            onClick={() => onCategory('All')}
+            aria-pressed={category === 'All'}
+          >
+            All
+            <span>{articles.length}</span>
+          </button>
+          {BLOG_CATEGORIES.map((item) => {
+            const count = articles.filter((article) => article.categories.includes(item)).length;
+            return (
+              <button
+                key={item}
+                type="button"
+                className={`blog-filter ${category === item ? 'is-active' : ''}`}
+                onClick={() => onCategory(item)}
+                aria-pressed={category === item}
+                style={{ '--filter-color': categoryColor(item) } as React.CSSProperties}
+              >
+                <span className="blog-filter-dot" aria-hidden="true" />
+                {item}
+                <span>{count}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="blog-filters" role="group" aria-label="Filter by category">
-        <button
-          type="button"
-          className={`blog-filter ${category === 'All' ? 'is-active' : ''}`}
-          onClick={() => onCategory('All')}
-          aria-pressed={category === 'All'}
-        >
-          All
-          <span>{articles.length}</span>
-        </button>
-        {BLOG_CATEGORIES.map((item) => {
-          const count = articles.filter((article) => article.categories.includes(item)).length;
-          return (
-            <button
-              key={item}
-              type="button"
-              className={`blog-filter ${category === item ? 'is-active' : ''}`}
-              onClick={() => onCategory(item)}
-              aria-pressed={category === item}
-              style={{ '--filter-color': categoryColor(item) } as React.CSSProperties}
-            >
-              <span className="blog-filter-dot" aria-hidden="true" />
-              {item}
-              <span>{count}</span>
-            </button>
-          );
-        })}
-      </div>
+      <p id="archive-desc" className="blog-archive-desc">
+        Grouped by year, newest first. Use the search box or category buttons to narrow the list.
+      </p>
 
       <div className="blog-results-head">
         <p aria-live="polite">
           {filtered
-            ? `${results.length} ${results.length === 1 ? 'article' : 'articles'} found`
-            : `${visible.length} ${visible.length === 1 ? 'article' : 'articles'}`}
+            ? `${count} ${count === 1 ? 'post' : 'posts'} found`
+            : `${count} ${count === 1 ? 'post' : 'posts'}`}
         </p>
         {filtered && (
           <button
@@ -213,26 +141,55 @@ function Archive({
               onQuery('');
               onCategory('All');
             }}
+            className="blog-reset"
           >
             Reset filters
           </button>
         )}
       </div>
 
-      {visible.length > 0 ? (
-        <div className="blog-grid">
-          {visible.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
-          ))}
-        </div>
+      {count > 0 ? (
+        <ol className="blog-archive-list" aria-label="Archived posts">
+          {YEAR_GROUPS.map((year) => {
+            const posts = grouped[year];
+            if (!posts) return null;
+            return (
+              <li key={year} className="blog-year">
+                <button
+                  type="button"
+                  className="blog-year-head"
+                  onClick={() => scrollToId(`archive-${year}`)}
+                  aria-expanded="false"
+                  aria-controls={`archive-${year}`}
+                  id={`archive-head-${year}`}
+                >
+                  <span className="blog-year-label">{year}</span>
+                  <span className="blog-year-count">{posts.length}</span>
+                  <span className="blog-year-line" aria-hidden="true" />
+                </button>
+
+                <ol
+                  id={`archive-${year}`}
+                  className="blog-year-list"
+                  aria-labelledby={`archive-head-${year}`}
+                  data-updated={posts[0].publishedAt}
+                >
+                  {posts.map((article, index) => (
+                    <li key={article.slug} className="blog-post">
+                      <span className="blog-post-num" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <ArticleCard article={article} />
+                    </li>
+                  ))}
+                </ol>
+              </li>
+            );
+          })}
+        </ol>
       ) : (
         <div className="blog-empty">
-          <p className="blog-empty-code">404 / no match</p>
-          <h3>No article matches those filters yet.</h3>
-          <p>
-            Try a broader term, or reset the filters to see the full archive. Empty categories are
-            intentionally not filled with placeholder posts.
-          </p>
+          <p>No post matches those filters yet.</p>
           <button
             type="button"
             className="blog-button blog-button-primary"
@@ -241,7 +198,7 @@ function Archive({
               onCategory('All');
             }}
           >
-            Show all articles
+            Show all posts
           </button>
         </div>
       )}
@@ -259,9 +216,9 @@ export function BlogHome() {
         '@type': 'Blog',
         '@id': `${SITE_URL}/blog#blog`,
         url: `${SITE_URL}/blog`,
-        name: 'Engineering Insights & Technical Research',
+        name: 'Research Notebook',
         description:
-          'Exploring Data Engineering, AI Infrastructure, Distributed Systems, and the technologies shaping the future of data.',
+          'Technical research on Data Engineering, AI Infrastructure, Distributed Systems, synthetic data, data curation, and data-centric AI.',
         publisher: { '@id': `${SITE_URL}/#person` },
         blogPost: articles.map((article) => ({
           '@type': 'BlogPosting',
@@ -275,7 +232,7 @@ export function BlogHome() {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}/blog#webpage`,
         url: `${SITE_URL}/blog`,
-        name: 'Engineering Insights & Technical Research',
+        name: 'Research Notebook',
         isPartOf: { '@id': `${SITE_URL}/blog#blog` },
         inLanguage: 'en-US',
       },
@@ -284,7 +241,7 @@ export function BlogHome() {
   );
 
   useSeo({
-    title: 'Engineering Insights & Technical Research | Elhussieny Sabry',
+    title: 'Research Notebook | Elhussieny Sabry',
     description:
       'Technical research on Data Engineering, AI Infrastructure, Distributed Systems, synthetic data, data curation, and data-centric AI.',
     path: '/blog',
@@ -295,19 +252,6 @@ export function BlogHome() {
   return (
     <div className="blog-shell">
       <main id="main-content" className="blog-home">
-        <HomeHero featured={featuredArticle} />
-
-        {articles.length > 1 && featuredArticle && (
-          <section className="blog-featured-section" aria-labelledby="featured-heading">
-            <div className="blog-featured-label">
-              <span>Featured research</span>
-              <span className="blog-featured-line" aria-hidden="true" />
-              <span>{featuredArticle.readingTime}</span>
-            </div>
-            <ArticleCard article={featuredArticle} featured />
-          </section>
-        )}
-
         <Archive
           query={query}
           category={category}
@@ -315,25 +259,13 @@ export function BlogHome() {
           onCategory={setCategory}
         />
 
-        <section className="blog-home-cta" aria-labelledby="notebook-cta">
-          <div>
-            <p className="blog-kicker">Elsewhere</p>
-            <h2 id="notebook-cta">The systems behind the writing</h2>
-            <p>
-              For project deep-dives, case studies, and the engineering roadmap, continue to the
-              portfolio. The blog is where the research gets unpacked.
-            </p>
-          </div>
-          <div className="blog-home-cta-actions">
-            <Link href="/" className="blog-button blog-button-primary">
-              Explore the portfolio
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link href="/#contact" className="blog-button blog-button-ghost">
-              Get in touch
-            </Link>
-          </div>
-        </section>
+        <footer className="blog-home-foot">
+          <p className="blog-kicker">Elsewhere</p>
+          <Link href="/" className="blog-home-foot-link">
+            Back to portfolio
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </footer>
       </main>
     </div>
   );
