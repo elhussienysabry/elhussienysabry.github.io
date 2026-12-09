@@ -263,7 +263,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       aria-modal="true"
       aria-labelledby="project-modal-title"
     >
-      <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
       <motion.div
         className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-line bg-paper shadow-2xl sm:rounded-[2rem]"
         initial={reduced ? false : { opacity: 0, y: 50, scale: 0.97 }}
@@ -380,7 +380,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             {project.docsUrl && (
               <Link
                 href={project.docsUrl}
-                className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-purple"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-accent-purple"
               >
                 <BookOpen size={16} />
                 Documentation

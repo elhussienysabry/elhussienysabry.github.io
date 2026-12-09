@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/postbuild.mjs",
     "preview": "vite preview",
+    "icons": "node scripts/generate-icons.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": ["portfolio", "data-engineer", "react", "typescript"],

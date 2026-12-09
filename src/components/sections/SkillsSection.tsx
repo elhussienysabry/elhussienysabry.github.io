@@ -61,7 +61,7 @@ export function SkillsSection() {
             <FadeInView key={category.title} delay={i * 0.05} className={spans[i] || 'lg:col-span-4'}>
               <div
                 className={`group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${
-                  isSystems ? 'bg-ink text-cream' : 'bg-cream'
+                  isSystems ? 'bg-panel text-on-panel' : 'bg-cream'
                 }`}
                 style={isSystems ? undefined : { borderColor: `${category.color}2e`, backgroundColor: `${category.color}07` }}
               >

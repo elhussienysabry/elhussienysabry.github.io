@@ -48,7 +48,7 @@ export function AboutSection() {
               </p>
             </div>
             <div className="relative mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
-              <span className="inline-flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-cream">
+              <span className="inline-flex items-center gap-2 rounded-lg bg-panel px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-on-panel">
                 <Sparkles size={12} className="text-accent-yellow" />
                 Learning by building
               </span>
@@ -90,7 +90,7 @@ export function AboutSection() {
         </div>
 
         <FadeInView delay={0.1} className="lg:col-span-7">
-          <div className="relative h-full overflow-hidden rounded-[2rem] bg-ink p-7 text-cream shadow-lift sm:p-8">
+          <div className="relative h-full overflow-hidden rounded-[2rem] bg-panel p-7 text-on-panel shadow-lift sm:p-8">
             <div aria-hidden="true" className="absolute inset-0 bg-dots opacity-[0.08]" />
             <div aria-hidden="true" className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-accent-purple/25 blur-[70px]" />
             <div className="relative">

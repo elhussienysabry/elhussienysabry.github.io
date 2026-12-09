@@ -61,6 +61,11 @@
   --color-border: #e3ded2;
   --color-border-bright: #c8c1b2;
 
+  /* Inverse surfaces stay dark in both themes (footer, panels, tooltips) */
+  --color-panel: #15161f;
+  --color-panel-soft: #1e202c;
+  --color-on-panel: #fffdf8;
+
   /* Electric, joyful accents */
   --color-accent-blue: #2f55ff;
   --color-accent-cyan: #00a6c4;
@@ -363,6 +368,130 @@
   100% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Theme system
+   Light is the default palette above. Dark mode re-points the same semantic
+   tokens, so every bg-paper / bg-cream / text-ink / border-line class follows
+   without a second set of component styles.
+   --------------------------------------------------------------------------- */
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-paper: #101116;
+  --color-paper-deep: #0b0c12;
+  --color-cream: #171923;
+  --color-ink: #f2efe6;
+  --color-ink-soft: #cfcbc1;
+  --color-muted: #a09e97;
+  --color-line: #2a2c38;
+  --color-line-strong: #3c3f4f;
+
+  --color-navy-950: #0c0d13;
+  --color-navy-900: #12141c;
+  --color-navy-800: #1a1d28;
+
+  --color-surface: #171923;
+  --color-surface-hover: #1d2030;
+  --color-border: #2a2c38;
+  --color-border-bright: #3c3f4f;
+
+  --color-panel: #0c0d13;
+  --color-panel-soft: #191c26;
+  --color-on-panel: #f8f5ec;
+
+  --color-text-primary: #f2efe6;
+  --color-text-secondary: #cfcbc1;
+  --color-text-muted: #a09e97;
+
+  /* Accents keep the brand hues, lifted for contrast on dark surfaces */
+  --color-accent-blue: #7d97ff;
+  --color-accent-cyan: #4fc7e0;
+  --color-accent-purple: #a992ff;
+  --color-accent-violet: #bda7ff;
+  --color-accent-green: #4ec99b;
+  --color-green-ink: #6fdcb3;
+  --color-coral-ink: #ff9b9b;
+  --color-accent-orange: #ffa06a;
+  --color-accent-coral: #ff8585;
+  --color-accent-pink: #f57ab0;
+  --color-accent-yellow: #f0c04a;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 34px -20px rgba(0, 0, 0, 0.85);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 64px -26px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 18px 40px -18px rgba(125, 151, 255, 0.45);
+}
+
+html[data-theme='dark'] ::selection {
+  background-color: rgba(125, 151, 255, 0.32);
+  color: #fffdf8;
+}
+
+/* Texture and pattern utilities are ink-based, so dark mode re-inks them */
+html[data-theme='dark'] .bg-grid {
+  background-image:
+    linear-gradient(rgba(125, 151, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 151, 255, 0.1) 1px, transparent 1px);
+}
+
+html[data-theme='dark'] .bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+}
+
+html[data-theme='dark'] .bg-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.06) 0,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+html[data-theme='dark'] .bg-paper-noise::after {
+  opacity: 0.22;
+  mix-blend-mode: screen;
+}
+
+html[data-theme='dark'] .marker-yellow {
+  background-image: linear-gradient(
+    transparent 58%,
+    rgba(240, 192, 74, 0.26) 58%,
+    rgba(240, 192, 74, 0.26) 92%,
+    transparent 92%
+  );
+}
+
+html[data-theme='dark'] .marker-blue {
+  background-image: linear-gradient(
+    transparent 58%,
+    rgba(125, 151, 255, 0.22) 58%,
+    rgba(125, 151, 255, 0.22) 92%,
+    transparent 92%
+  );
+}
+
+/* Short, colour-only transition while the theme changes */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      fill 220ms ease,
+      stroke 220ms ease !important;
+    transition-delay: 0s !important;
   }
 }
 

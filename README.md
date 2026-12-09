@@ -1,8 +1,8 @@
 # Elhussieny Sabry — Data Engineer Portfolio
 
-A light editorial portfolio for a data engineer: warm paper tones, electric accents, a live
+An editorial portfolio for a data engineer: warm paper tones, electric accents, a live
 pipeline preview, in-depth project case studies, verified credentials, and a small
-grid-restoration puzzle.
+grid-restoration puzzle. Light and dark themes share one token system.
 
 Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Framer Motion**, and
 **Lucide** icons. Fonts are self-hosted; there is no backend and no tracking.
@@ -25,6 +25,9 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 - **Motion with care**: Framer Motion transitions respect `prefers-reduced-motion`; the layout is
   responsive from 360 px upward.
 - **CV download and view** links served from `public/CV.pdf`.
+- **Light, dark and system themes** with a header toggle, persisted choice, and no first-paint
+  flash. Every section, the blog, and the Spark Learning Lab follow the same palette.
+- **ES monogram branding**: a geometric favicon that pairs with the navbar logomark.
 - **SEO and sharing**: Open Graph/Twitter metadata, a generated 1200×630 OG image, favicon, and
   robots configuration.
 
@@ -45,6 +48,24 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 | Orange | `#ff7a2f` | Analytics and energy |
 | Yellow | `#e3ac1f` | Highlights and stickers |
 
+### Theming
+
+Every surface, border, text and accent colour comes from the semantic tokens in
+`src/styles/globals.css`. Light mode is the default palette; `html[data-theme='dark']` re-points
+the same variables, so components never carry a second set of colours. Inverse panels (footer,
+contact panel, tooltips, roadmap future cards) use the fixed `panel` / `on-panel` tokens and stay
+dark in both themes.
+
+- `src/lib/theme.tsx` owns the state: `light` or `dark`, stored under the `es-theme` key. A first
+  visit with no saved key starts from the `prefers-color-scheme` value, then the chosen theme is
+  kept.
+- `index.html` applies the saved theme in an inline script before first paint, and the provider
+  updates `theme-color` and `color-scheme` on every change.
+- `src/components/ui/ThemeToggle.tsx` provides the header sun/moon switch button and the
+  light/dark segmented switcher inside the mobile drawer.
+- The blog scopes its own `--blog-*` tokens but reads the same theme attribute. The Spark docs
+  keep their own palette and default to the portfolio theme on a first visit.
+
 Typography pairs **Bricolage Grotesque** for display, **DM Sans** for body copy, **Instrument
 Serif** for editorial italics, and **JetBrains Mono** for labels and data. All font files are
 served locally from `public/fonts/`.
@@ -62,7 +83,9 @@ portfolio/
 │   ├── certificates/
 │   │   └── nasa_space_apps_2026.webp
 │   ├── fonts/                         # Self-hosted WOFF2 fonts
-│   ├── favicon.svg
+│   ├── favicon.svg                    # ES monogram (source of truth)
+│   ├── favicon-32x32.png              # Generated raster icon
+│   ├── apple-touch-icon.png           # 180×180 touch icon
 │   └── robots.txt
 ├── src/
 │   ├── components/
@@ -74,10 +97,12 @@ portfolio/
 │   ├── docs/                          # Spark Learning Lab: pages, content, styles, diagrams
 │   ├── hooks/usePortfolio.ts          # Active section, scroll progress, motion helpers
 │   ├── lib/router.tsx                 # History-API router shared by portfolio and docs
+│   ├── lib/theme.tsx                  # Theme provider, persistence, meta updates
 │   ├── styles/globals.css             # Tokens, font faces, utilities, reduced-motion rules
 │   ├── App.tsx
 │   └── main.tsx
 ├── scripts/postbuild.mjs              # GitHub Pages 404 + docs route entry points
+├── scripts/generate-icons.mjs          # Rasterises the favicon into PNG icons
 ├── index.html
 ├── vite.config.ts
 ├── vercel.json                        # Vercel build/output, rewrites, headers, caching
@@ -96,7 +121,17 @@ npm run dev        # http://localhost:5173
 npm run typecheck
 npm run build      # type-check + production build to dist/
 npm run preview    # http://localhost:4173
+npm run icons      # regenerate favicon-32x32.png and apple-touch-icon.png
 ```
+
+### Branding
+
+`public/favicon.svg` is the source of truth: a 64 × 64 rounded tile with a geometric ES monogram
+built from ten rectangles (bold strokes, square terminals, 8-unit letter gap) so it stays legible at
+16 px. The ink tile separates the mark from light and dark tab bars.
+
+After you edit the geometry in `favicon.svg`, mirror it in `scripts/generate-icons.mjs` and run
+`npm run icons` to rebuild `favicon-32x32.png` and the 180 × 180 `apple-touch-icon.png`.
 
 Content lives in [`src/data/portfolio.ts`](src/data/portfolio.ts); section components are mostly
 presentational. Roadmap milestones, statuses, objectives, evidence, and cross-technology
@@ -197,6 +232,9 @@ a persistent production deployment.
 
 - `npm run typecheck` — strict TypeScript, no errors.
 - `npm run build` — production bundle generated to `dist/`.
+- Theme QA: light, dark and system modes; the choice survives reload; the theme attribute is set
+  before first paint; `theme-color` follows the theme; every section, the mobile drawer, the blog
+  and the docs route are checked; no console errors or failed assets.
 - Lighthouse (mobile, local production preview): Performance 79–81 (run variance), Accessibility
   100, Best Practices 100, SEO 100, CLS 0. The performance score reflects the motion-heavy hero
   and roadmap; accessibility remains a hard constraint.

@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { siteConfig, navItems } from '@/data/portfolio';
 import { useActiveSection, useScrollProgress } from '@/hooks/usePortfolio';
 import { Link, navigate, useLocation } from '@/lib/router';
+import { ThemeToggle, ThemeSwitcher } from '@/components/ui/ThemeToggle';
 import {
   Menu, X, Github, Linkedin, Download, ChevronUp, ArrowUpRight,
   MapPin, FileText, ArrowRight, ArrowUp,
@@ -13,13 +14,13 @@ const sectionIds = navItems.map((n) => n.href.replace('#', ''));
 function Logomark({ small = false }: { small?: boolean }) {
   return (
     <span
-      className={`relative grid place-items-center rounded-xl bg-ink font-display font-extrabold text-cream ${
+      className={`relative grid place-items-center rounded-xl bg-panel font-display font-extrabold text-on-panel ${
         small ? 'h-8 w-8 text-[11px]' : 'h-9 w-9 text-xs'
       }`}
       aria-hidden="true"
     >
       ES
-      <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-cream bg-accent-green" />
+      <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-panel bg-accent-green" />
     </span>
   );
 }
@@ -165,6 +166,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <a
               href={siteConfig.social.github}
               target="_blank"
@@ -216,7 +218,7 @@ export function Navbar() {
             aria-label="Navigation menu"
             id="mobile-navigation"
           >
-            <div className="absolute inset-0 bg-ink/45 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
             <motion.div
               className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto bg-paper px-6 pb-8 pt-5 shadow-2xl"
               initial={reduced ? false : { x: '100%' }}
@@ -304,6 +306,7 @@ export function Navbar() {
               </nav>
 
               <div className="mt-auto pt-8">
+                <ThemeSwitcher className="mb-4" />
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href={siteConfig.cvUrl}
@@ -413,7 +416,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-ink text-cream border-t border-white/[0.08] overflow-hidden">
+    <footer className="relative bg-panel text-on-panel border-t border-white/[0.08] overflow-hidden">
       {/* Subtle top hairline gradient */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
@@ -422,7 +425,7 @@ export function Footer() {
         <div className="pt-14 sm:pt-18 lg:pt-20 pb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-3">
             <span
-              className="grid h-7 w-7 place-items-center rounded-lg bg-cream/10 font-display text-[10px] font-extrabold text-cream"
+              className="grid h-7 w-7 place-items-center rounded-lg bg-white/10 font-display text-[10px] font-extrabold text-on-panel"
               aria-hidden="true"
             >
               ES
@@ -450,7 +453,7 @@ export function Footer() {
             whileInView={reduced ? undefined : { y: 0, opacity: 1 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[clamp(3.1rem,14vw,11.5rem)] font-extrabold uppercase leading-[0.8] tracking-[-0.04em] text-cream select-none transition-colors duration-500 hover:text-white"
+            className="font-display text-[clamp(3.1rem,14vw,11.5rem)] font-extrabold uppercase leading-[0.8] tracking-[-0.04em] text-on-panel select-none transition-colors duration-500 hover:text-white"
           >
             ELHUSSIENY
           </motion.h2>
@@ -467,7 +470,7 @@ export function Footer() {
               </p>
             </div>
 
-            <p className="font-display text-lg sm:text-xl font-bold leading-snug tracking-tight text-cream max-w-lg">
+            <p className="font-display text-lg sm:text-xl font-bold leading-snug tracking-tight text-on-panel max-w-lg">
               Designing dependable data pipelines, distributed compute systems, and storage engines that turn complex data flows into trusted insights.
             </p>
 
@@ -498,7 +501,7 @@ export function Footer() {
                   <a
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className="group flex items-center justify-between py-2 text-sm text-white/70 transition-colors hover:text-cream border-b border-white/[0.04]"
+                    className="group flex items-center justify-between py-2 text-sm text-white/70 transition-colors hover:text-on-panel border-b border-white/[0.04]"
                   >
                     <span className="flex items-center gap-2.5">
                       <span className="font-mono text-[10px] text-white/30 group-hover:text-accent-cyan transition-colors">
@@ -528,7 +531,7 @@ export function Footer() {
                     target={item.external ? '_blank' : undefined}
                     rel={item.external ? 'noopener noreferrer' : undefined}
                     download={item.download}
-                    className="group flex items-center justify-between py-2 text-sm text-white/70 transition-colors hover:text-cream border-b border-white/[0.04]"
+                    className="group flex items-center justify-between py-2 text-sm text-white/70 transition-colors hover:text-on-panel border-b border-white/[0.04]"
                   >
                     <span className="font-medium group-hover:translate-x-0.5 transition-transform duration-200">
                       {item.label}
@@ -563,7 +566,7 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollTop}
-              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-white/50 transition-colors hover:text-cream"
+              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-white/50 transition-colors hover:text-on-panel"
               aria-label="Back to top"
             >
               <span>Back to top</span>

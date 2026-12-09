@@ -200,7 +200,7 @@ export function Sticker({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border-2 border-ink/85 px-3 py-1.5 text-xs font-bold text-ink shadow-[3px_3px_0_rgba(21,22,31,0.85)] ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border-2 border-[#15161f]/85 px-3 py-1.5 text-xs font-bold text-[#15161f] shadow-[3px_3px_0_rgba(21,22,31,0.85)] ${className}`}
       style={{ backgroundColor: color }}
     >
       {children}

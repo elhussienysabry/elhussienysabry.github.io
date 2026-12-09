@@ -3059,6 +3059,261 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Dark mode
+   The editorial blog keeps its warm paper identity. Dark mode re-inks the same
+   variables plus the handful of hard-coded fills and diagram colours.
+   --------------------------------------------------------------------------- */
+
+[data-theme='dark'] .blog-shell {
+  --blog-paper: #101116;
+  --blog-paper-deep: #0b0c12;
+  --blog-cream: #171923;
+  --blog-ink: #f2efe6;
+  --blog-soft: #cfcbc1;
+  --blog-muted: #a09e97;
+  --blog-line: #2a2c38;
+  --blog-line-strong: #3c3f4f;
+  --blog-blue: #7d97ff;
+  --blog-purple: #a992ff;
+  --blog-green: #4ec99b;
+  --blog-orange: #ffa06a;
+  --blog-pink: #f57ab0;
+  background:
+    radial-gradient(1200px 600px at 82% -10%, rgba(115, 87, 255, 0.16), transparent 65%),
+    radial-gradient(900px 500px at 5% 8%, rgba(47, 85, 255, 0.14), transparent 60%),
+    var(--blog-paper);
+}
+
+[data-theme='dark'] .blog-shell ::selection {
+  color: #fffdf8;
+}
+
+[data-theme='dark'] .blog-button-ghost,
+[data-theme='dark'] .blog-filter {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .blog-filter.is-active > span:last-child {
+  color: rgba(21, 22, 31, 0.55);
+}
+
+[data-theme='dark'] .blog-empty,
+[data-theme='dark'] .blog-contract-card {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .blog-prose code {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .blog-figure-source {
+  color: var(--blog-muted);
+}
+
+[data-theme='dark'] .blog-callout {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+[data-theme='dark'] .blog-callout-analysis .blog-callout-head,
+[data-theme='dark'] .blog-callout-warning .blog-callout-head {
+  color: var(--blog-orange);
+}
+
+[data-theme='dark'] .blog-callout-prediction .blog-callout-head {
+  color: var(--blog-pink);
+}
+
+/* SVG diagram primitives */
+
+[data-theme='dark'] .dg-panel {
+  fill: #171a24;
+  stroke: #2f3342;
+}
+
+[data-theme='dark'] .dg-panel-accent {
+  fill: #1b1e2e;
+  stroke: #37306b;
+}
+
+[data-theme='dark'] .dg-layer-label {
+  fill: #1d202b;
+  stroke: #333748;
+}
+
+[data-theme='dark'] .dg-layer-blue,
+[data-theme='dark'] .dg-header-blue {
+  fill: #161b28;
+  stroke: #2b3552;
+}
+
+[data-theme='dark'] .dg-layer-purple,
+[data-theme='dark'] .dg-header-purple {
+  fill: #1a1830;
+  stroke: #352d63;
+}
+
+[data-theme='dark'] .dg-layer-green,
+[data-theme='dark'] .dg-header-green {
+  fill: #15231d;
+  stroke: #24453a;
+}
+
+[data-theme='dark'] .dg-layer-orange,
+[data-theme='dark'] .dg-header-warm {
+  fill: #241a16;
+  stroke: #5a3626;
+}
+
+[data-theme='dark'] .dg-layer-warm {
+  fill: #1d1a18;
+  stroke: #4a3d2e;
+}
+
+[data-theme='dark'] .dg-box {
+  fill: #1a1d28;
+  stroke: #343847;
+}
+
+[data-theme='dark'] .dg-box-accent {
+  fill: #1c2340;
+  stroke: #33406b;
+}
+
+[data-theme='dark'] .dg-box-purple {
+  fill: #201b38;
+  stroke: #3b3168;
+}
+
+[data-theme='dark'] .dg-box-green {
+  fill: #16241f;
+  stroke: #2b4a3f;
+}
+
+[data-theme='dark'] .dg-box-warm {
+  fill: #241b17;
+  stroke: #5c3a28;
+}
+
+[data-theme='dark'] .dg-axis {
+  stroke: #4a4e60;
+}
+
+[data-theme='dark'] .dg-grid-line {
+  stroke: #262a36;
+}
+
+[data-theme='dark'] .dg-line {
+  stroke: #6f7385;
+}
+
+[data-theme='dark'] .dg-line-accent {
+  stroke: #7d97ff;
+}
+
+[data-theme='dark'] .dg-line-warm {
+  stroke: #ffa06a;
+}
+
+[data-theme='dark'] .dg-line-muted {
+  stroke: #7a7f92;
+}
+
+[data-theme='dark'] .dg-arrowhead,
+[data-theme='dark'] .dg-dot {
+  fill: #8b8fa3;
+}
+
+[data-theme='dark'] .dg-dot-accent {
+  fill: #7d97ff;
+}
+
+[data-theme='dark'] .dg-dot-warm {
+  fill: #ffa06a;
+}
+
+[data-theme='dark'] .dg-dot-muted {
+  fill: #8b8fa3;
+}
+
+[data-theme='dark'] .dg-area {
+  fill: rgba(125, 151, 255, 0.14);
+}
+
+[data-theme='dark'] .dg-area-warm {
+  fill: rgba(255, 160, 106, 0.14);
+}
+
+[data-theme='dark'] .dg-eyebrow,
+[data-theme='dark'] .dg-node-number {
+  fill: #9a979f;
+}
+
+[data-theme='dark'] .dg-title,
+[data-theme='dark'] .dg-col-title,
+[data-theme='dark'] .dg-node-label,
+[data-theme='dark'] .dg-node-label-strong,
+[data-theme='dark'] .dg-center-title,
+[data-theme='dark'] .dg-formula-label {
+  fill: #f2efe6;
+}
+
+[data-theme='dark'] .dg-axis-label {
+  fill: #a3a19a;
+}
+
+[data-theme='dark'] .dg-note,
+[data-theme='dark'] .dg-small,
+[data-theme='dark'] .dg-center-note {
+  fill: #b7b4ac;
+}
+
+[data-theme='dark'] .dg-chip {
+  fill: #1d202b;
+  stroke: #343847;
+}
+
+[data-theme='dark'] .dg-chip-accent {
+  fill: #1b2136;
+  stroke: #2c3a63;
+}
+
+[data-theme='dark'] .dg-chip-soft {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .dg-chip-label {
+  fill: #cfcbc1;
+}
+
+[data-theme='dark'] .dg-ring {
+  stroke: #343847;
+}
+
+[data-theme='dark'] .dg-ring-inner {
+  stroke: #2a2d3a;
+}
+
+[data-theme='dark'] .dg-center {
+  fill: #1b1e29;
+  stroke: #3c3f4f;
+}
+
+[data-theme='dark'] .dg-meter {
+  fill: #2a2d3a;
+}
+
+[data-theme='dark'] .dg-meter-fill {
+  fill: #7d97ff;
+  opacity: 0.32;
+}
+
+[data-theme='dark'] .dg-band {
+  fill: #171a24;
+  stroke: #343847;
+}
+
 @media print {
   .blog-shell {
     background: #fff;

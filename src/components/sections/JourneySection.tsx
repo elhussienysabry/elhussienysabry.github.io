@@ -111,7 +111,7 @@ function TimelinePath({
         className={`absolute inset-y-0 ${isDesktop ? 'left-1/2 w-3 -translate-x-1/2' : 'left-1/2 w-3 -translate-x-1/2'} opacity-70`}
         style={{
           backgroundImage:
-            'repeating-linear-gradient(to bottom, rgba(21,22,31,0.22) 0 1px, transparent 1px 54px)',
+            'repeating-linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 22%, transparent) 0 1px, transparent 1px 54px)',
         }}
       />
       <motion.div
@@ -161,7 +161,7 @@ function FutureHorizon() {
         className="absolute left-[1.15rem] right-0 top-1/2 border-t border-dashed border-line-strong/60 lg:left-[8%] lg:right-[8%]"
       />
       <div className="relative flex pl-12 lg:justify-center lg:pl-0">
-        <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/10 bg-ink px-4 py-2 shadow-lift">
+        <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/10 bg-panel px-4 py-2 shadow-lift">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-cyan opacity-50" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
@@ -212,7 +212,7 @@ function MilestoneCard({ milestone, index, isExpanded, onToggle, onJump }: {
           <div
             className={`group relative overflow-hidden rounded-[1.6rem] border p-5 transition-all duration-300 hover:-translate-y-0.5 sm:p-6 ${
               isFuture
-                ? 'border-white/10 bg-ink shadow-[0_28px_60px_-32px_rgba(21,22,31,0.8)] hover:border-white/20'
+                ? 'border-white/10 bg-panel shadow-[0_28px_60px_-32px_rgba(21,22,31,0.8)] hover:border-white/20'
                 : `shadow-soft hover:shadow-lift ${status.cardBorder}`
             }`}
             style={{
@@ -477,7 +477,7 @@ function MilestoneCard({ milestone, index, isExpanded, onToggle, onJump }: {
               aria-describedby={`node-note-${milestone.id}`}
               aria-label={`${status.label}: ${milestone.title}. ${isExpanded ? 'Collapse' : 'Expand'} details.`}
               className={`grid h-9 w-9 place-items-center rounded-xl border-2 shadow-sm transition-all duration-300 hover:scale-105 focus-visible:scale-105 ${
-                isFuture ? 'border-dashed bg-ink' : 'bg-paper'
+                isFuture ? 'border-dashed bg-panel' : 'bg-paper'
               }`}
               style={{ borderColor: milestone.color, color: milestone.color }}
             >
@@ -490,7 +490,7 @@ function MilestoneCard({ milestone, index, isExpanded, onToggle, onJump }: {
             <span
               id={`node-note-${milestone.id}`}
               role="tooltip"
-              className={`pointer-events-none absolute left-0 top-full z-30 mt-2 w-44 rounded-xl border border-white/10 bg-ink px-3 py-2 text-left text-[10px] leading-relaxed text-white/65 shadow-lift transition-all duration-200 lg:left-1/2 lg:-translate-x-1/2 ${
+              className={`pointer-events-none absolute left-0 top-full z-30 mt-2 w-44 rounded-xl border border-white/10 bg-panel px-3 py-2 text-left text-[10px] leading-relaxed text-white/65 shadow-lift transition-all duration-200 lg:left-1/2 lg:-translate-x-1/2 ${
                 nodeOpen ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'
               }`}
             >
@@ -564,7 +564,7 @@ function ProgressSummary() {
       <div className="mb-8 overflow-hidden rounded-2xl border border-line bg-cream/70 shadow-soft">
         <div className="flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
           <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink text-cream">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-panel text-on-panel">
               <Compass size={17} />
             </span>
             <div>
@@ -1068,7 +1068,7 @@ export function JourneySection() {
 
       {/* Next stop / narrative bridge */}
       <FadeInView delay={0.12}>
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[1.5rem] bg-ink px-5 py-5 text-cream shadow-lift sm:flex-row sm:items-center sm:px-7">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[1.5rem] bg-panel px-5 py-5 text-on-panel shadow-lift sm:flex-row sm:items-center sm:px-7">
           <div>
             <p className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
               <Flag size={11} className="text-accent-cyan" />

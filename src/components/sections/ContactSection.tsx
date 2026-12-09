@@ -19,7 +19,7 @@ export function ContactSection() {
       subtitle="I'm open to data engineering internships, junior roles and thoughtful collaboration."
     >
       <FadeInView>
-        <div className="relative overflow-hidden rounded-[2.2rem] bg-ink text-cream shadow-lift">
+        <div className="relative overflow-hidden rounded-[2.2rem] bg-panel text-on-panel shadow-lift">
           <div aria-hidden="true" className="absolute inset-0 bg-dots opacity-[0.07]" />
           <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-accent-blue/25 blur-[100px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-accent-purple/20 blur-[100px]" />

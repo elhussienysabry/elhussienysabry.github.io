@@ -39,10 +39,10 @@ function PipelinePreview() {
         initial={reduced ? false : { opacity: 0, scale: 0.85, rotate: -5 }}
         animate={{ opacity: 1, scale: 1, rotate: -4 }}
         transition={{ delay: 0.9, type: 'spring', stiffness: 170, damping: 16 }}
-        className="absolute -bottom-16 left-2 hidden w-44 rounded-2xl border-2 border-ink bg-accent-yellow p-3 shadow-[4px_4px_0_rgba(21,22,31,0.9)] sm:block lg:-left-4 z-20"
+        className="absolute -bottom-16 left-2 hidden w-44 rounded-2xl border-2 border-[#15161f] bg-accent-yellow p-3 shadow-[4px_4px_0_rgba(21,22,31,0.9)] sm:block lg:-left-4 z-20"
       >
-        <p className="font-mono text-[9px] uppercase tracking-wider text-ink/60">Currently reading</p>
-        <p className="mt-1 text-xs font-bold leading-snug text-ink">Designing Data-Intensive Applications</p>
+        <p className="font-mono text-[9px] uppercase tracking-wider text-[#15161f]/60">Currently reading</p>
+        <p className="mt-1 text-xs font-bold leading-snug text-[#15161f]">Designing Data-Intensive Applications</p>
       </motion.div>
 
       <motion.div

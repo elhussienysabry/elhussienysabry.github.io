@@ -26,7 +26,7 @@ function CertificateLightbox({ src, alt, onClose }: { src: string; alt: string; 
 
   return (
     <motion.div
-      className="fixed inset-0 z-[65] flex items-center justify-center bg-ink/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[65] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -45,7 +45,7 @@ function CertificateLightbox({ src, alt, onClose }: { src: string; alt: string; 
         <button
           ref={closeRef}
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-ink/80 text-white/80 transition-colors hover:text-white"
+          className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-black/60 text-white/80 transition-colors hover:text-white"
           aria-label="Close certificate preview"
         >
           <X size={18} />
@@ -85,7 +85,7 @@ export function CertificationsSection() {
             <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-accent-cyan/25 bg-gradient-to-br from-accent-cyan/[0.08] via-cream to-accent-blue/[0.06] p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-8">
               <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-cyan/15 blur-3xl" />
               <div className="relative flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-cream">
+                <span className="inline-flex items-center gap-2 rounded-full bg-panel px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-on-panel">
                   <Award size={11} className="text-accent-yellow" />
                   Awards & achievements
                 </span>
@@ -159,7 +159,7 @@ export function CertificationsSection() {
           ))}
 
           <FadeInView delay={0.2} className="sm:col-span-2 lg:col-span-1">
-            <div className="relative h-full overflow-hidden rounded-[1.5rem] bg-ink p-5 text-cream">
+            <div className="relative h-full overflow-hidden rounded-[1.5rem] bg-panel p-5 text-on-panel">
               <div aria-hidden="true" className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-accent-purple/30 blur-2xl" />
               <p className="relative font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">The short version</p>
               <p className="relative mt-2 font-display text-2xl font-extrabold leading-none tracking-tight">
