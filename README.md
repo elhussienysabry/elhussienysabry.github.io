@@ -25,8 +25,8 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 - **Motion with care**: Framer Motion transitions respect `prefers-reduced-motion`; the layout is
   responsive from 360 px upward.
 - **CV download and view** links served from `public/CV.pdf`.
-- **Light, dark and system themes** with a header toggle, persisted choice, and no first-paint
-  flash. Every section, the blog, and the Spark Learning Lab follow the same palette.
+- **Light and dark themes** with a header toggle, a light default, persisted choice, and no
+  first-paint flash. Every section, the blog, and the Spark Learning Lab follow the same palette.
 - **ES monogram branding**: a geometric favicon that pairs with the navbar logomark.
 - **SEO and sharing**: Open Graph/Twitter metadata, a generated 1200×630 OG image, favicon, and
   robots configuration.
@@ -56,9 +56,8 @@ the same variables, so components never carry a second set of colours. Inverse p
 contact panel, tooltips, roadmap future cards) use the fixed `panel` / `on-panel` tokens and stay
 dark in both themes.
 
-- `src/lib/theme.tsx` owns the state: `light` or `dark`, stored under the `es-theme` key. A first
-  visit with no saved key starts from the `prefers-color-scheme` value, then the chosen theme is
-  kept.
+- `src/lib/theme.tsx` owns the state: `light` or `dark`, stored under the `es-theme` key. Light is
+  the default: a first visit with no saved key starts in light mode, then the chosen theme is kept.
 - `index.html` applies the saved theme in an inline script before first paint, and the provider
   updates `theme-color` and `color-scheme` on every change.
 - `src/components/ui/ThemeToggle.tsx` provides the header sun/moon switch button and the
@@ -232,7 +231,7 @@ a persistent production deployment.
 
 - `npm run typecheck` — strict TypeScript, no errors.
 - `npm run build` — production bundle generated to `dist/`.
-- Theme QA: light, dark and system modes; the choice survives reload; the theme attribute is set
+- Theme QA: light and dark modes; the choice survives reload; the theme attribute is set
   before first paint; `theme-color` follows the theme; every section, the mobile drawer, the blog
   and the docs route are checked; no console errors or failed assets.
 - Lighthouse (mobile, local production preview): Performance 79–81 (run variance), Accessibility

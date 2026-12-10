@@ -3,15 +3,14 @@ import React from 'react';
 /**
  * Single source of truth for the portfolio colour theme.
  * There are two themes: light and dark. The choice is stored under `es-theme`.
- * On a first visit (no stored choice) the system preference picks the starting
- * theme, and `index.html` applies the same rule before paint so the first frame
- * never shows the wrong theme.
+ * Light is the default. On a first visit (no stored choice) the site starts in
+ * light mode, and `index.html` applies the same rule before paint so the first
+ * frame never shows the wrong theme.
  */
 
 export type ThemeMode = 'light' | 'dark';
 
 const STORAGE_KEY = 'es-theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
 const THEME_COLOR: Record<ThemeMode, string> = {
   light: '#f7f4ec',
   dark: '#101116',
@@ -26,18 +25,13 @@ interface ThemeContextValue {
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 
-function readSystemTheme(): ThemeMode {
-  return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
-}
-
 function readInitialMode(): ThemeMode {
   try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    if (value === 'light' || value === 'dark') return value;
+    if (window.localStorage.getItem(STORAGE_KEY) === 'dark') return 'dark';
   } catch {
     // Storage can be unavailable in private modes.
   }
-  return readSystemTheme();
+  return 'light';
 }
 
 function applyTheme(mode: ThemeMode): void {

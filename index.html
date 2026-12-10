@@ -4,17 +4,16 @@
     <meta charset="UTF-8" />
 
     <!-- Apply the saved theme before first paint so the wrong theme never flashes.
-         There is no saved choice on a first visit, so the system preference picks it. -->
+         Light is the default. Only a saved choice of dark switches the first paint. -->
     <script>
       (function () {
         var root = document.documentElement;
         var resolved = 'light';
         try {
           var stored = window.localStorage.getItem('es-theme');
-          if (stored === 'light' || stored === 'dark') resolved = stored;
-          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) resolved = 'dark';
+          if (stored === 'dark') resolved = 'dark';
         } catch (error) {
-          resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          resolved = 'light';
         }
         root.setAttribute('data-theme', resolved);
         root.style.colorScheme = resolved;
