@@ -44,7 +44,6 @@ export function ArticleCard({
             loading={featured ? 'eager' : 'lazy'}
             decoding="async"
           />
-          <span className="blog-card-media-tag">Research article</span>
         </div>
         <div className="blog-card-body">
           <div className="blog-card-kicker">
