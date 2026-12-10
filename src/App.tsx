@@ -8,8 +8,9 @@ import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { IntroPage } from '@/pages/IntroPage';
+import { WelcomeIntro } from '@/components/intro/WelcomeIntro';
 import { SectionDivider } from '@/components/ui/Components';
-import { AboutSectionPlaceholder, JourneySectionPlaceholder } from '@/components/sections/Placeholders';
+import { AboutSection } from '@/components/sections/AboutSection';
 
 const BlogApp = React.lazy(() =>
   import('@/blog/BlogApp').then((module) => ({ default: module.BlogApp })),
@@ -89,11 +90,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper text-ink selection:bg-accent-blue/20 selection:text-ink">
+      <WelcomeIntro />
       <Navbar />
 
       <main>
         <HeroSection />
         <SectionDivider />
+        <AboutSection />
+        <SectionDivider insight="The layers below are the tools behind that work." />
         <SkillsSection />
         <SectionDivider insight="These tools power the projects below." />
         <ProjectsSection />
@@ -103,9 +107,6 @@ export default function App() {
         <CertificationsSection />
         <SectionDivider insight="Every technology learned opens the path to the next." />
         <ContactSection />
-        <SectionDivider insight="A short story and a learning roadmap, now on the intro page." />
-        <AboutSectionPlaceholder />
-        <JourneySectionPlaceholder />
       </main>
 
       <Footer />

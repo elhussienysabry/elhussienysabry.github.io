@@ -709,6 +709,5 @@ export const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'Case Studies', href: '#case-studies' },
   { label: 'Certifications', href: '#certifications' },
-  { label: 'Roadmap', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ] as const;

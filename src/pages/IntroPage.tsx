@@ -1,8 +1,13 @@
 import React from 'react';
 import { useTheme } from '@/lib/theme';
 import { Link } from '@/lib/router';
+import { siteConfig } from '@/data/portfolio';
 import './../styles/intro.css';
 
+/**
+ * The story page. It holds the personal narrative that the home page links to.
+ * The opening animation lives on the home page (see WelcomeIntro).
+ */
 export function IntroPage() {
   const theme = useTheme();
 
@@ -15,15 +20,20 @@ export function IntroPage() {
       <div className="intro-cloud intro-cloud--3" aria-hidden="true" />
 
       <div className="intro-content">
-        <h1 className="intro-name" lang="ar" dir="rtl">
-          يقطين الحلال
-        </h1>
+        <p className="intro-eyebrow">{siteConfig.title} · {siteConfig.location}</p>
+
+        <h1 className="intro-name">Elhussieny Sabry</h1>
+
         <div className="intro-rule" aria-hidden="true" />
-        <h2 className="intro-title">Engineering Data. Building Possibilities.</h2>
+
+        <h2 className="intro-title">
+          Data systems that <em>hold up.</em>
+        </h2>
+
         <p className="intro-lead">
-          I am Yaqeen Alhalal, a Data Engineer who cares about what happens beneath the query.
-          I build pipelines with schema checks, idempotent loads and quality gates — and study the
-          database internals that make them trustworthy.
+          I care about what happens beneath the query. I build pipelines with schema checks,
+          idempotent loads and quality gates — and study the database internals that make them
+          trustworthy.
         </p>
 
         <div className="intro-actions">
@@ -36,17 +46,15 @@ export function IntroPage() {
           <Link href="/#contact" className="intro-cta intro-cta--ghost">
             Get in touch
           </Link>
+          <Link href="/" className="intro-cta intro-cta--ghost">
+            Back to the portfolio
+          </Link>
         </div>
       </div>
 
-      <button
-        type="button"
-        className="intro-skip"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Skip intro"
-      >
-        Skip intro
-      </button>
+      <p className="intro-meta">
+        elhussieny.site · pipelines, storage, distributed compute
+      </p>
     </div>
   );
 }

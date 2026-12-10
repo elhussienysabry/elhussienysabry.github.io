@@ -312,34 +312,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           </div>
 
-          {projectRoadmapMap[project.id] && (
-            <div
-              className="rounded-xl border p-3.5"
-              style={{
-                borderColor: `${color}30`,
-                backgroundColor: `${color}06`,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink">
-                  Learning Roadmap Connection
-                </span>
-                <a
-                  href={`#milestone-${projectRoadmapMap[project.id].targetId}`}
-                  onClick={onClose}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold transition-colors hover:underline"
-                  style={{ color }}
-                >
-                  View roadmap milestone
-                  <ArrowUpRight size={12} />
-                </a>
-              </div>
-              <p className="mt-1 text-xs text-ink-soft">
-                {projectRoadmapMap[project.id].label}
-              </p>
-            </div>
-          )}
-
           <div>
             <h3 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
               <Zap size={16} style={{ color }} />

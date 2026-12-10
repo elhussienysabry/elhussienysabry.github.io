@@ -76,17 +76,6 @@ function CaseStudyCard({ study, index }: { study: typeof caseStudies[0]; index: 
                   ))}
                 </div>
 
-                {studyRoadmapLink[study.id] && (
-                  <div className="mt-3.5 pt-3 border-t border-line/60">
-                    <a
-                      href={`#milestone-${studyRoadmapLink[study.id].id}`}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-accent-blue transition-colors hover:text-accent-purple"
-                    >
-                      <span>{studyRoadmapLink[study.id].label}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                )}
               </div>
             </motion.div>
           )}

@@ -20,10 +20,10 @@ export function AboutSection() {
       label="01 — About"
       title={
         <>
-          A builder&rsquo;s mind, <span className="font-serif italic font-normal text-gradient">not a tool list.</span>
+          Correctness first, <span className="font-serif italic font-normal text-gradient">speed second.</span>
         </>
       }
-      subtitle="I care about how data systems behave when things go wrong — because that is where good engineering shows up."
+      subtitle="I&rsquo;m Elhussieny Sabry, a data engineer in Menoufia, Egypt. I care about how data systems behave when things go wrong."
     >
       <div className="grid gap-4 lg:grid-cols-12">
         <FadeInView className="lg:col-span-7">
@@ -31,20 +31,20 @@ export function AboutSection() {
             <div aria-hidden="true" className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-accent-blue/[0.06]" />
             <div className="relative space-y-5 text-[15px] leading-relaxed text-ink-soft sm:text-base">
               <p className="text-lg leading-relaxed text-ink sm:text-xl">
-                I&rsquo;m Elhussieny Sabry, a data engineer focused on building reliable pipelines and understanding the
-                systems behind them — <span className="marker-yellow font-medium text-ink">from storage engines to schedulers.</span>
+                I build data pipelines that end in tables people can trust. That means{' '}
+                <span className="marker-yellow font-medium text-ink">checks at the door, loads that survive a retry, and gates that stop bad data</span>{' '}
+                before it reaches a report.
               </p>
               <p>
-                My path started in Business Information Systems, which gave me a useful bridge between
-                business thinking and technical implementation. What keeps me here is the depth: I don&rsquo;t
-                just use a database, I study how B-Tree indexes, write-ahead logs and concurrency control
-                make it dependable.
+                I study Business Information Systems at Menoufia University, which keeps me close to the
+                questions behind a dashboard: what is this number, who uses it, and what happens if it is
+                wrong. That habit is why I test the data and not only the code.
               </p>
               <p>
-                I build end-to-end projects with schema validation, idempotent loading and data quality
-                gates — not because a tutorial said so, but because I have seen how quietly pipelines break
-                without them. I read the source of the tools I use, including Apache Airflow and pandas,
-                because production code is the fastest way to understand how systems actually behave.
+                Most of my work is public. An ELT lakehouse with dbt and PostgreSQL, a Spark lab in Docker
+                with 81 notebooks, and an analytics platform on SQLite. I write the checks and the
+                documentation too, because a pipeline nobody can explain is a pipeline that will break
+                quietly.
               </p>
             </div>
             <div className="relative mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
@@ -93,7 +93,7 @@ export function AboutSection() {
           <div className="relative h-full overflow-hidden rounded-[2rem] bg-panel p-7 text-on-panel shadow-lift sm:p-8">
             <div aria-hidden="true" className="absolute inset-0 bg-dots opacity-[0.08]" />
             <div aria-hidden="true" className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-accent-purple/25 blur-[70px]" />
-            <div className="relative">
+            <div className="relative flex h-full flex-col">
               <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
                 <BookOpen size={13} className="text-accent-yellow" />
                 Currently exploring
@@ -111,6 +111,15 @@ export function AboutSection() {
                     {topic}
                   </span>
                 ))}
+              </div>
+              <div className="mt-auto pt-6">
+                <div className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <Rocket size={14} className="text-accent-cyan" />
+                    <span className="text-[11px] font-semibold text-white">Next on the roadmap</span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-white/55">Apache Kafka · Cloud Storage · Databricks Lakehouse</p>
+                </div>
               </div>
             </div>
           </div>
@@ -137,14 +146,6 @@ export function AboutSection() {
                   </div>
                 </div>
               ))}
-            </div>
-            {/* Roadmap teaser */}
-            <div className="mt-6 rounded-xl border border-accent-cyan/20 bg-accent-cyan/[0.05] px-4 py-3">
-              <div className="flex items-center gap-2">
-                <Rocket size={14} className="text-accent-cyan" />
-                <span className="text-[11px] font-semibold text-ink">Next on the roadmap</span>
-              </div>
-              <p className="mt-1 text-[11px] text-muted">Apache Kafka · Cloud Storage · Databricks Lakehouse</p>
             </div>
             <a
               href="#contact"

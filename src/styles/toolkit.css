@@ -1,0 +1,1036 @@
+/* ---------------------------------------------------------------------------
+   Toolkit — a nine-segment data engineering cylinder.
+
+   Geometry is static CSS. Scroll only moves ring offsets and one rotation, so
+   the section animates transform and opacity on the compositor. No blur, no
+   backdrop-filter, no per-frame measurement.
+   --------------------------------------------------------------------------- */
+
+.tk {
+  position: relative;
+  --tk-radius: 16px;
+  --tk-border: #ded8ca;
+  --tk-border-soft: #e9e4d8;
+  --tk-bg: linear-gradient(168deg, #fffdf8 0%, #f6f2e9 100%);
+  --tk-ink: #15161f;
+  --tk-ink-soft: #4b4c5a;
+  --tk-ink-dim: #77778a;
+  --tk-tint: rgba(21, 22, 31, 0.045);
+  --tk-chip: rgba(255, 253, 248, 0.92);
+  --tk-shadow: 0 1px 1px rgba(21, 22, 31, 0.05), 0 26px 54px -38px rgba(21, 22, 31, 0.5);
+  --tk-grid: rgba(21, 22, 31, 0.055);
+  --tk-facet-base: #e4dfd1;
+  --tk-rib: rgba(21, 22, 31, 0.16);
+  --tk-label-bg: rgba(255, 253, 248, 0.94);
+  --tk-cap: #ded7c7;
+  --tk-dock: rgba(21, 22, 31, 0.03);
+
+  /* Cylinder geometry. These must match ToolkitCylinder.tsx. */
+  --facet-w: 60px; /* 2 * 112 * tan(15deg) */
+  --ring-h: 38px;
+}
+
+html[data-theme='dark'] .tk {
+  --tk-border: #2c2f3d;
+  --tk-border-soft: #242732;
+  --tk-bg: linear-gradient(168deg, #1a1d28 0%, #11131b 100%);
+  --tk-ink: #f2efe6;
+  --tk-ink-soft: #c8c4bb;
+  --tk-ink-dim: #8f8d88;
+  --tk-tint: rgba(255, 255, 255, 0.045);
+  --tk-chip: rgba(255, 255, 255, 0.05);
+  --tk-shadow: 0 1px 1px rgba(0, 0, 0, 0.55), 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+  --tk-grid: rgba(255, 255, 255, 0.06);
+  --tk-facet-base: #171a23;
+  --tk-rib: rgba(255, 255, 255, 0.14);
+  --tk-label-bg: rgba(17, 19, 27, 0.94);
+  --tk-cap: #1b1f29;
+  --tk-dock: rgba(255, 255, 255, 0.035);
+}
+
+/* ── Scroll stage ─────────────────────────────────────────────────────── */
+
+.tk-track {
+  position: relative;
+}
+
+.tk-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  padding: 76px 0 26px;
+}
+
+.tk-inner {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 30px;
+  width: 100%;
+  align-items: center;
+}
+
+.tk-cyl-col {
+  min-width: 0;
+}
+
+.tk-right {
+  min-width: 0;
+}
+
+.tk-railhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.tk-railhead-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.tk-railhead-label::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-accent-blue);
+}
+
+.tk-railhead-count {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--color-muted);
+}
+
+.tk-railhead-count b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* ── Cylinder ─────────────────────────────────────────────────────────── */
+
+.tk-stage {
+  position: relative;
+  height: 392px;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+  display: grid;
+  place-items: center;
+}
+
+/* Ambient light behind the barrel, and the contact shadow under it. Both are
+   static single gradients, painted once. */
+.tk-stage::before {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 4%;
+  bottom: 8%;
+  background: radial-gradient(52% 46% at 50% 34%, rgba(47, 85, 255, 0.09), transparent 72%);
+  pointer-events: none;
+}
+
+.tk-stage::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 12px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(21, 22, 31, 0.2), rgba(21, 22, 31, 0.06) 55%, transparent 74%);
+  pointer-events: none;
+}
+
+html[data-theme='dark'] .tk-stage::before {
+  background: radial-gradient(52% 46% at 50% 34%, rgba(125, 151, 255, 0.1), transparent 72%);
+}
+
+html[data-theme='dark'] .tk-stage::after {
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2) 55%, transparent 74%);
+}
+
+.tk-cyl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: rotateX(18deg);
+}
+
+.tk-rotor {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.tk-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* The fade lives on the facets, never on the ring: an opacity below 1 on an
+   element with preserve-3d would flatten the barrel. */
+.tk-ring-facet {
+  position: absolute;
+  left: calc(var(--facet-w) / -2);
+  top: calc(var(--ring-h) / -2);
+  width: var(--facet-w);
+  height: var(--ring-h);
+  background-color: color-mix(in srgb, var(--tk-accent) 5%, var(--tk-facet-base));
+  border-left: 1px solid var(--tk-rib);
+  border-top: 1px solid rgba(21, 22, 31, 0.3);
+  backface-visibility: hidden;
+}
+
+html[data-theme='dark'] .tk-ring-facet {
+  border-top-color: rgba(0, 0, 0, 0.55);
+}
+
+.tk-ring[data-active='true'] .tk-ring-facet {
+  background-color: color-mix(in srgb, var(--tk-accent) 30%, var(--tk-facet-base));
+  border-left-color: color-mix(in srgb, var(--tk-accent) 45%, transparent);
+  border-top-color: color-mix(in srgb, var(--tk-accent) 60%, rgba(21, 22, 31, 0.2));
+}
+
+/* A true horizontal disc, not a painted ellipse: it sorts with the rings in 3D,
+   so the barrel has a real lid and a real base. */
+.tk-cyl-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 224px;
+  height: 224px;
+  margin: -112px 0 0 -112px;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 34%,
+    color-mix(in srgb, #ffffff 34%, var(--tk-cap)) 0%,
+    color-mix(in srgb, #000000 6%, var(--tk-cap)) 62%,
+    color-mix(in srgb, #000000 16%, var(--tk-cap)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--tk-border) 85%, transparent);
+  transform: rotateX(90deg);
+}
+
+html[data-theme='dark'] .tk-cyl-cap {
+  background: radial-gradient(
+    50% 50% at 50% 34%,
+    color-mix(in srgb, #ffffff 9%, var(--tk-cap)) 0%,
+    var(--tk-cap) 62%,
+    color-mix(in srgb, #000000 35%, var(--tk-cap)) 100%
+  );
+}
+
+.tk-cyl-cap--top {
+  transform: translateY(-171px) rotateX(90deg);
+}
+
+.tk-cyl-cap--bottom {
+  transform: translateY(171px) rotateX(90deg);
+}
+
+.tk-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tk-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  height: 20px;
+  margin-inline: auto;
+  transform: translateY(-50%);
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: var(--tk-ink-soft);
+}
+
+.tk-label[data-active='true'] {
+  background: var(--tk-label-bg);
+  border-color: color-mix(in srgb, var(--tk-accent) 45%, var(--tk-border));
+  color: var(--tk-ink);
+  box-shadow: 0 6px 16px -12px rgba(21, 22, 31, 0.6);
+}
+
+.tk-label-number {
+  color: var(--tk-accent);
+  font-weight: 600;
+}
+
+.tk-label-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 8.5px;
+  color: var(--tk-ink-dim);
+}
+
+/* ── Information panel ────────────────────────────────────────────────── */
+
+.tk-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 372px;
+  padding: 18px 22px 12px;
+  overflow: hidden;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius);
+  background: var(--tk-bg);
+  box-shadow: var(--tk-shadow);
+  color: var(--tk-ink);
+  transition: border-color 240ms ease;
+}
+
+.tk-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tk-accent) 20%, var(--tk-accent) 80%, transparent);
+  opacity: 0.6;
+  transition: opacity 240ms ease;
+}
+
+.tk-panel-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--tk-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tk-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(120% 90% at 92% 0%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(120% 90% at 92% 0%, #000 0%, transparent 62%);
+}
+
+.tk-panel-figure {
+  position: absolute;
+  right: 20px;
+  top: 46px;
+  font-family: var(--font-display);
+  font-size: 82px;
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.06em;
+  color: var(--tk-accent);
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tk-panel-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tk-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--tk-accent) 32%, transparent);
+  background: color-mix(in srgb, var(--tk-accent) 12%, transparent);
+  color: var(--tk-accent);
+}
+
+.tk-kicker {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+}
+
+.tk-kicker strong {
+  color: var(--tk-ink);
+  font-weight: 600;
+}
+
+.tk-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+  white-space: nowrap;
+}
+
+.tk-title {
+  position: relative;
+  margin-top: 11px;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.7vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  color: var(--tk-ink);
+}
+
+.tk-desc {
+  position: relative;
+  margin-top: 7px;
+  max-width: 58ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--tk-ink-soft);
+}
+
+.tk-groups {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.tk-group {
+  min-width: 0;
+}
+
+.tk-group-label {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+}
+
+.tk-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  background: var(--tk-chip);
+  color: var(--tk-ink-soft);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.tk-skill:hover {
+  border-color: color-mix(in srgb, var(--tk-accent) 48%, var(--tk-border));
+  color: var(--tk-ink);
+}
+
+.tk-skill[aria-pressed='true'] {
+  border-color: var(--tk-accent);
+  background: color-mix(in srgb, var(--tk-accent) 14%, transparent);
+  color: var(--tk-ink);
+}
+
+.tk-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  box-sizing: border-box;
+}
+
+.tk-dot--hands-on {
+  background: var(--tk-accent);
+}
+
+.tk-dot--learning {
+  background: linear-gradient(90deg, var(--tk-accent) 50%, transparent 50%);
+  border: 1px solid var(--tk-accent);
+}
+
+.tk-dot--exploring {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--tk-accent) 55%, transparent);
+}
+
+/* ── Dock: layer focus, or the selected technology ────────────────────── */
+
+.tk-dock {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 96px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--tk-border-soft);
+  border-radius: 10px;
+  background: var(--tk-dock);
+}
+
+.tk-focus {
+  min-width: 0;
+}
+
+.tk-focus-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+}
+
+.tk-focus-text {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tk-ink-soft);
+}
+
+.tk-focus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-focus-chips li {
+  padding: 2px 7px;
+  border: 1px dashed var(--tk-border);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: var(--tk-ink-dim);
+}
+
+.tk-detail {
+  min-width: 0;
+  width: 100%;
+}
+
+.tk-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tk-detail-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--tk-ink);
+}
+
+.tk-detail-status {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tk-accent) 13%, transparent);
+  color: var(--tk-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tk-detail-close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  border: 1px solid var(--tk-border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--tk-ink-dim);
+  cursor: pointer;
+}
+
+.tk-detail-close:hover {
+  color: var(--tk-ink);
+  border-color: var(--tk-border-strong, var(--tk-border));
+}
+
+.tk-detail-role {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tk-ink-soft);
+}
+
+.tk-detail-use,
+.tk-detail-related {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--tk-ink-dim);
+}
+
+.tk-detail-use span,
+.tk-detail-related span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+  margin-right: 4px;
+}
+
+.tk-legend {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+}
+
+.tk-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tk-legend-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  color: var(--color-accent-blue);
+  text-decoration: none;
+}
+
+.tk-legend-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Layer rail ───────────────────────────────────────────────────────── */
+
+.tk-markers {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.tk-marker {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.tk-marker:hover {
+  color: var(--color-ink);
+  background: var(--tk-tint);
+}
+
+.tk-marker[data-active='true'] {
+  color: var(--color-ink);
+  border-color: var(--color-line-strong);
+  background: var(--tk-tint);
+}
+
+.tk-marker-seg {
+  display: block;
+  height: 2px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+  opacity: 0.45;
+}
+
+.tk-marker[data-active='true'] .tk-marker-seg {
+  background: var(--tk-accent, var(--color-accent-blue));
+  opacity: 1;
+}
+
+.tk-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.tk-hint-line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.tk-hint-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-purple), var(--color-accent-pink));
+}
+
+/* ── Compact stack (tablet, mobile, reduced motion) ───────────────────── */
+
+.tk-stack-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 24px;
+}
+
+.tk-stack-list::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 7px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-line-strong) 8%, var(--color-line-strong) 92%, transparent);
+}
+
+.tk-stack-item {
+  position: relative;
+}
+
+.tk-stack-marker {
+  position: absolute;
+  top: 22px;
+  left: -24px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1px solid var(--tk-border);
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--color-muted);
+}
+
+.tk-panel--compact {
+  min-height: 0;
+  padding: 18px 16px 14px;
+}
+
+.tk-panel--compact .tk-panel-figure {
+  display: none;
+}
+
+.tk-panel--compact .tk-title {
+  font-size: 1.2rem;
+}
+
+.tk-panel--compact .tk-panel-head {
+  gap: 8px;
+}
+
+.tk-panel--compact .tk-dock {
+  min-height: 0;
+  margin-top: 12px;
+}
+
+@media (max-width: 1279px) {
+  .tk-inner {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tk-panel {
+    min-height: 356px;
+    padding: 16px 18px 12px;
+  }
+
+  .tk-panel-figure {
+    font-size: 68px;
+  }
+
+  .tk-title {
+    font-size: 1.35rem;
+  }
+
+  .tk-skill {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+
+  .tk-dock {
+    min-height: 92px;
+  }
+
+  /* The hint tail is decorative; drop it before it can be clipped. */
+  .tk-hint span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .tk-sticky {
+    position: static;
+    height: auto;
+    padding: 0;
+  }
+
+  .tk-track {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .tk-stack-list {
+    padding-left: 18px;
+  }
+
+  .tk-stack-marker {
+    left: -19px;
+  }
+
+  .tk-panel--compact {
+    padding: 16px 13px 12px;
+  }
+
+  .tk-skill {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-ring,
+  .tk-rotor {
+    will-change: auto;
+  }
+}
+
+/* A compact panel sizes to its content, whatever the desktop min-height says. */
+.tk-panel.tk-panel--compact {
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Section frame.
+
+   The toolkit is the tallest part of the page, so its section padding and its
+   header gap are trimmed here only. Scoped to #skills: no other section moves.
+   --------------------------------------------------------------------------- */
+
+#skills {
+  padding-top: 3.25rem;
+  padding-bottom: 2.75rem;
+}
+
+#skills > div > div:first-child {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1023px) {
+  #skills {
+    padding-top: 2.5rem;
+    padding-bottom: 2.25rem;
+  }
+
+  /* A closed layer on a small screen: badges only, no idle dock above them. */
+  .tk-panel--compact .tk-dock[data-idle] {
+    display: none;
+  }
+}
+
+/* Tighter layer cards on small screens: same content, less air. */
+@media (max-width: 1023px) {
+  .tk-stack-list {
+    gap: 9px;
+  }
+
+  .tk-panel--compact {
+    padding: 14px 13px 12px;
+  }
+
+  .tk-panel--compact .tk-title {
+    margin-top: 8px;
+    font-size: 1.12rem;
+  }
+
+  .tk-panel--compact .tk-desc {
+    margin-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .tk-panel--compact .tk-groups {
+    margin-top: 10px;
+    gap: 7px 14px;
+  }
+
+  .tk-panel--compact .tk-skill {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+
+  .tk-panel--compact .tk-legend {
+    margin-top: 6px;
+  }
+
+  .tk-panel--compact .tk-stack-inspector {
+    margin-top: 8px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Compact layer rows.
+   On a phone the tabs open one at a time, so the section stays about one
+   screen instead of four. All badges keep working inside the open layer.
+   --------------------------------------------------------------------------- */
+
+.tk-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.tk-layer-row:hover {
+  background: var(--tk-tint);
+}
+
+.tk-row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.tk-row-number {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tk-ink-dim);
+}
+
+.tk-row-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--tk-ink);
+}
+
+.tk-row-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: var(--tk-ink-dim);
+}
+
+.tk-chevron {
+  flex: none;
+  color: var(--tk-ink-dim);
+  transition: transform 200ms ease;
+}
+
+.tk-panel[data-open='true'] .tk-chevron {
+  transform: rotate(180deg);
+}
+
+.tk-panel--compact {
+  padding: 6px 8px 9px;
+}
+
+.tk-panel--compact .tk-panel-body {
+  padding: 0 4px;
+}
+
+/* The row above already shows the title; keep it for screen readers only. */
+.tk-panel--compact .tk-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tk-panel--compact[data-open='false'] {
+  padding-bottom: 6px;
+}

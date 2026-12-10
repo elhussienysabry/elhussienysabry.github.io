@@ -1,18 +1,17 @@
-/* Intro page — fixed full-screen hero for Yaqeen Alhalal.
-   Kept visually independent from the portfolio's light canvas, but uses the
-   same semantic tokens so the portfolio's theme toggle still reaches it. */
+/* Story page — a dark sky panel with the personal narrative.
+   It shares the portfolio's semantic tokens so the theme toggle still reaches it. */
 
 .intro {
-  --intro-sky-0: #0b1220;
-  --intro-sky-1: #14203a;
-  --intro-sky-2: #1c2c4d;
-  --intro-sky-3: #233a66;
-  --intro-azure: #3b82f6;
-  --intro-teal: #14b8a6;
-  --intro-ink: #f8fafc;
-  --intro-ink-soft: rgba(248, 250, 252, 0.72);
-  --intro-ink-faint: rgba(248, 250, 252, 0.42);
-  --intro-rule: rgba(255, 255, 255, 0.24);
+  --intro-sky-0: #0a1020;
+  --intro-sky-1: #131d34;
+  --intro-sky-2: #1b2744;
+  --intro-sky-3: #202f52;
+  --intro-azure: #2f55ff;
+  --intro-violet: #7357ff;
+  --intro-ink: #f8f7f2;
+  --intro-ink-soft: rgba(248, 247, 242, 0.74);
+  --intro-ink-faint: rgba(248, 247, 242, 0.42);
+  --intro-rule: rgba(255, 255, 255, 0.22);
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -20,34 +19,23 @@
   color: var(--intro-ink);
   text-align: center;
   overflow: hidden;
-  background:
-    linear-gradient(160deg, var(--intro-sky-0) 0%, var(--intro-sky-1) 40%, var(--intro-sky-2) 78%, var(--intro-sky-3) 100%);
+  background: linear-gradient(160deg, var(--intro-sky-0) 0%, var(--intro-sky-1) 40%, var(--intro-sky-2) 78%, var(--intro-sky-3) 100%);
 }
 
 .intro[data-theme='dark'] {
-  --intro-sky-0: #070b14;
-  --intro-sky-1: #0d1629;
-  --intro-sky-2: #13203a;
-  --intro-sky-3: #1a2a47;
-}
-
-.intro[data-theme='dark'] .intro[data-theme],
-.intro[data-theme='dark'] * {
-  color-scheme: dark;
-}
-
-.intro[data-theme='dark'] .intro-cta--primary {
-  background: var(--intro-teal);
-  color: #04231f;
+  --intro-sky-0: #06090f;
+  --intro-sky-1: #0b1222;
+  --intro-sky-2: #111b31;
+  --intro-sky-3: #16223d;
 }
 
 .intro-sky {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 12% 22%, rgba(59, 130, 246, 0.14), transparent 58%),
-    radial-gradient(110% 90% at 92% 18%, rgba(20, 184, 166, 0.13), transparent 55%),
-    radial-gradient(90% 70% at 50% 110%, rgba(45, 65, 130, 0.35), transparent 60%),
+    radial-gradient(120% 80% at 12% 22%, rgba(47, 85, 255, 0.16), transparent 58%),
+    radial-gradient(110% 90% at 92% 18%, rgba(115, 87, 255, 0.14), transparent 55%),
+    radial-gradient(90% 70% at 50% 110%, rgba(38, 52, 96, 0.36), transparent 60%),
     linear-gradient(160deg, var(--intro-sky-0) 0%, var(--intro-sky-1) 42%, var(--intro-sky-2) 78%, var(--intro-sky-3) 100%);
 }
 
@@ -59,14 +47,14 @@
   height: min(42vw, 320px);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 38% 34%, rgba(120, 170, 255, 0.28), rgba(59, 130, 246, 0.10) 60%, transparent 78%),
+    radial-gradient(circle at 38% 34%, rgba(140, 165, 255, 0.26), rgba(47, 85, 255, 0.1) 60%, transparent 78%),
     radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.06), transparent 38%),
-    #1d3a7a;
+    #1b2f66;
   transform: translate(-12%, -12%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 0 0 4px rgba(59, 130, 246, 0.08),
-    0 0 0 18px rgba(59, 130, 246, 0.04);
+    0 0 0 4px rgba(47, 85, 255, 0.08),
+    0 0 0 18px rgba(47, 85, 255, 0.04);
 }
 
 .intro-cloud {
@@ -75,8 +63,7 @@
   right: 0;
   height: min(680px, 70vh);
   pointer-events: none;
-  background:
-    radial-gradient(120% 140% at 50% 60%, rgba(255, 255, 255, 0.035), transparent 55%);
+  background: radial-gradient(120% 140% at 50% 60%, rgba(255, 255, 255, 0.035), transparent 55%);
 }
 
 .intro-cloud--1 { top: 14%; }
@@ -89,30 +76,37 @@
   flex-direction: column;
   flex: 1;
   justify-content: center;
-  padding: 2.6rem 1.6rem;
+  padding: 4rem 1.6rem 2rem;
   max-width: 760px;
   margin: 0 auto;
   text-align: center;
 }
 
+.intro-eyebrow {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--intro-ink-faint);
+}
+
 .intro-name {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.6rem;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 11vw, 7.4rem);
+  font-size: clamp(2.6rem, 8.5vw, 5.6rem);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 0.92;
+  line-height: 0.96;
   text-wrap: balance;
-  color: var(--intro-ink);
-  background:
-    linear-gradient(115deg, #60a5fa 0%, #34d399 46%, #3b82f6 100%);
+  background: linear-gradient(115deg, #8fa6ff 0%, #b9a6ff 48%, #ffa0c4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .intro[data-theme='dark'] .intro-name {
-  background: linear-gradient(115deg, #93c5fd 0%, #5eead4 46%, #60a5fa 100%);
+  background: linear-gradient(115deg, #a8bbff 0%, #cbb9ff 48%, #ffb8d4 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -128,28 +122,25 @@
 .intro-title {
   margin: 0 0 1.55rem;
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(1.5rem, 3.4vw, 2.5rem);
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--intro-ink-soft);
   max-width: 900px;
 }
 
-.intro[data-theme='dark'] .intro-title {
-  color: rgba(255, 255, 255, 0.82);
+.intro-title em {
+  font-style: italic;
+  color: #ffd0a6;
 }
 
 .intro-lead {
   margin: 0 0 2.2rem;
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 2vw, 1.15rem);
   line-height: 1.7;
   color: var(--intro-ink-soft);
-  max-width: 640px;
-}
-
-.intro[data-theme='dark'] .intro-lead {
-  color: rgba(255, 255, 255, 0.7);
+  max-width: 620px;
+  margin-inline: auto;
 }
 
 .intro-actions {
@@ -165,27 +156,24 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.7rem 1.3rem;
+  border: 1px solid transparent;
   border-radius: 99px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  transition:
-    transform 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
 .intro-cta--primary {
-  background: linear-gradient(135deg, var(--intro-azure), var(--intro-teal));
-  color: #0d1b2a;
-  box-shadow: 0 8px 22px -10px rgba(59, 130, 246, 0.55);
+  background: linear-gradient(135deg, var(--intro-azure), var(--intro-violet));
+  color: #ffffff;
+  box-shadow: 0 10px 24px -12px rgba(47, 85, 255, 0.7);
 }
 
 .intro-cta--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px -12px rgba(59, 130, 246, 0.65);
+  box-shadow: 0 16px 30px -14px rgba(47, 85, 255, 0.8);
 }
 
 .intro-cta--ghost {
@@ -197,7 +185,6 @@
 .intro-cta--ghost:hover {
   border-color: rgba(255, 255, 255, 0.42);
   background: rgba(255, 255, 255, 0.11);
-  color: #fff;
 }
 
 .intro-arrow {
@@ -210,39 +197,23 @@
   transform: translateX(4px);
 }
 
-.intro-skip {
-  position: absolute;
-  bottom: 1.6rem;
-  right: 1.6rem;
-  appearance: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+.intro-meta {
+  position: relative;
+  margin: 0;
+  padding: 0 1.2rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--intro-ink-faint);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 99px;
-  cursor: pointer;
-  transition:
-    color 140ms ease,
-    background-color 140ms ease,
-    border-color 140ms ease;
-  backdrop-filter: blur(6px);
-}
-
-.intro-skip:hover {
-  color: var(--intro-ink);
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.32);
 }
 
 @media (max-width: 480px) {
   .intro-sky {
     background:
-      radial-gradient(120% 80% at 40% 22%, rgba(59, 130, 246, 0.12), transparent 58%),
-      radial-gradient(110% 90% at 80% 18%, rgba(20, 184, 166, 0.10), transparent 55%),
-      radial-gradient(90% 70% at 50% 110%, rgba(45, 65, 130, 0.35), transparent 60%),
+      radial-gradient(120% 80% at 40% 22%, rgba(47, 85, 255, 0.14), transparent 58%),
+      radial-gradient(110% 90% at 80% 18%, rgba(115, 87, 255, 0.12), transparent 55%),
+      radial-gradient(90% 70% at 50% 110%, rgba(38, 52, 96, 0.36), transparent 60%),
       linear-gradient(160deg, var(--intro-sky-0) 0%, var(--intro-sky-1) 42%, var(--intro-sky-2) 78%, var(--intro-sky-3) 100%);
   }
 
@@ -259,14 +230,7 @@
   }
 
   .intro-content {
-    padding: 2.4rem 1.2rem;
-  }
-
-  .intro-skip {
-    bottom: 1.1rem;
-    right: 1.1rem;
-    font-size: 0.7rem;
-    padding: 0.4rem 0.85rem;
+    padding: 3rem 1.2rem 1.5rem;
   }
 }
 
