@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, BookOpen, Github, Plus } from 'lucide-react';
 import { Section } from '@/components/ui/Components';
 import { projects } from '@/data/portfolio';
+import { Sculpture } from '@/three/sculpture/Sculpture';
 import { Link } from '@/lib/router';
 
 const categoryLabels: Record<string, string> = {
@@ -36,6 +37,7 @@ export function ProjectsSection() {
         </>
       }
       lede="Real projects with real engineering decisions. Open a row for the long description, the highlights and the source."
+      className="sec-work"
       meta={
         <>
           <b>{String(projects.length).padStart(2, '0')} projects</b>
@@ -46,6 +48,8 @@ export function ProjectsSection() {
         </>
       }
     >
+      <Sculpture kind="plan" className="work-sculpture" />
+
       <div className="work-filter" role="group" aria-label="Filter projects by category">
         {filters.map((key) => {
           const count =

@@ -4,10 +4,10 @@ import { layerTechs, statusLabels, toolkitLayers } from '@/data/toolkit';
 import { ToolkitStage } from '@/three/toolkit/ToolkitStage';
 
 /**
- * The toolkit as one stack of nine layers. The left stage is a live 3D model:
- * scroll moves the camera down the stack, and the layer near the reading line
- * becomes active. Every technology on the right is also a 3D object: hover to
- * identify, click to select and read its role.
+ * The toolkit as one stack of nine layers. The left column is a live 3D model
+ * that floats on the page: scroll moves the camera down the stack, and the
+ * layer near the reading line becomes active. Every technology is also a 3D
+ * object: hover to identify, click to select and read its role.
  */
 export function ToolkitIndex() {
   const [active, setActive] = useState(0);
@@ -102,7 +102,6 @@ export function ToolkitIndex() {
             hovered={hovered}
             onHover={setHovered}
             onSelect={select}
-            onLayer={jumpTo}
             progressRef={progressRef}
           />
 

@@ -2,14 +2,28 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { toolkitLayers } from '@/data/toolkit';
-import { COPPER, Flow, Halo, Tag, Trace, VERDIGRIS } from '../shared';
-import { makeGridTexture, makeShadowTexture } from '../textures';
+import {
+  CYAN,
+  ChromeMat,
+  DarkMat,
+  Flow,
+  GlassMat,
+  GroundGlow,
+  Halo,
+  SignalMat,
+  Tag,
+  Trace,
+} from '../shared';
+import { makeGridTexture } from '../textures';
+import { Env } from '../field/env';
 
 /**
- * The toolkit as one stack of nine infrastructure layers. Scroll moves the
- * camera through the stack; the layer nearest the reading line lights up.
- * Every technology is its own pointer target: hover identifies it, click
- * selects it and the camera settles on its dock.
+ * The toolkit as one stack of nine infrastructure layers, floating on the page
+ * beside the index. Scroll moves the camera down the stack; the layer nearest
+ * the reading line lights up. Every technology is its own pointer target:
+ * hover identifies it, click selects it and the camera settles on its dock.
+ *
+ * The docks are glass plates, not boxes: the page shows through them.
  */
 
 type ArtKind = 'cube' | 'disc' | 'logs' | 'cluster' | 'dag' | 'faces' | 'container' | 'cloud' | 'layers';
@@ -82,7 +96,15 @@ export const TOOLKIT_DOCK_COUNT = DOCKS.length;
 /* Art                                                                        */
 /* -------------------------------------------------------------------------- */
 
-function Edges({ size, tone = '#efe9d9', opacity = 0.2 }: { size: [number, number, number]; tone?: string; opacity?: number }) {
+function Edges({
+  size,
+  tone = CYAN,
+  opacity = 0.4,
+}: {
+  size: [number, number, number];
+  tone?: string;
+  opacity?: number;
+}) {
   const geometry = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(...size)), [size]);
   return (
     <lineSegments geometry={geometry}>
@@ -101,11 +123,11 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
   if (kind === 'cube') {
     return (
       <group>
-        <mesh rotation={[0, 0.4, 0]} castShadow>
+        <mesh rotation={[0, 0.4, 0]}>
           <boxGeometry args={[0.38, 0.38, 0.38]} />
-          <meshStandardMaterial color="#38453c" metalness={0.35} roughness={0.34} />
+          <GlassMat opacity={0.34} />
         </mesh>
-        <Edges size={[0.38, 0.38, 0.38]} tone={COPPER} opacity={0.55} />
+        <Edges size={[0.38, 0.38, 0.38]} opacity={0.7} />
       </group>
     );
   }
@@ -114,14 +136,14 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
     return (
       <group>
         {[0, 0.13, 0.26].map((y, i) => (
-          <mesh key={y} position={[0, y * 0.72, 0]} castShadow>
-            <cylinderGeometry args={[0.22, 0.22, 0.11, 28]} />
-            <meshStandardMaterial color={i === 2 ? '#4a554b' : '#2a2920'} metalness={0.55} roughness={0.32} />
+          <mesh key={y} position={[0, y * 0.72, 0]}>
+            <cylinderGeometry args={[0.22, 0.22, 0.1, 32]} />
+            {i === 2 ? <ChromeMat roughness={0.08} /> : <GlassMat opacity={0.3} />}
           </mesh>
         ))}
         <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.22, 0.006, 6, 40]} />
-          <meshBasicMaterial color={COPPER} toneMapped={false} />
+          <torusGeometry args={[0.22, 0.005, 6, 48]} />
+          <SignalMat />
         </mesh>
       </group>
     );
@@ -132,13 +154,13 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
       <group>
         {[-0.24, 0, 0.24].map((x, i) => (
           <group key={x} position={[x, 0, (i % 2) * 0.12 - 0.06]}>
-            <mesh castShadow>
-              <cylinderGeometry args={[0.055, 0.055, 0.52, 12]} />
-              <meshStandardMaterial color={i === 1 ? '#4c5a50' : '#242a22'} metalness={0.45} roughness={0.35} />
+            <mesh>
+              <cylinderGeometry args={[0.055, 0.055, 0.52, 16]} />
+              <GlassMat opacity={i === 1 ? 0.44 : 0.26} />
             </mesh>
             <mesh position={[0, 0.28, 0]}>
-              <sphereGeometry args={[0.022, 10, 10]} />
-              <meshBasicMaterial color={i === 1 ? COPPER : VERDIGRIS} toneMapped={false} />
+              <sphereGeometry args={[0.02, 10, 10]} />
+              <SignalMat tone={i === 1 ? CYAN : '#bfe9f2'} />
             </mesh>
           </group>
         ))}
@@ -149,17 +171,24 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
   if (kind === 'cluster') {
     return (
       <group>
-        <mesh castShadow>
-          <icosahedronGeometry args={[0.17, 0]} />
-          <meshStandardMaterial color="#a8552f" emissive="#d9714d" emissiveIntensity={active ? 1.5 : 0.8} roughness={0.3} metalness={0.35} />
+        <mesh>
+          <icosahedronGeometry args={[0.17, 1]} />
+          <ChromeMat roughness={0.06} />
+        </mesh>
+        <mesh scale={1.2}>
+          <icosahedronGeometry args={[0.17, 1]} />
+          <meshBasicMaterial color={CYAN} wireframe transparent opacity={active ? 0.9 : 0.5} toneMapped={false} />
         </mesh>
         <group ref={spin}>
           {Array.from({ length: 4 }).map((_, i) => {
             const angle = (i / 4) * Math.PI * 2;
             return (
-              <mesh key={i} position={[Math.cos(angle) * 0.38, (i % 2 === 0 ? 1 : -1) * 0.1, Math.sin(angle) * 0.38]}>
-                <boxGeometry args={[0.1, 0.1, 0.1]} />
-                <meshStandardMaterial color="#333026" metalness={0.55} roughness={0.35} />
+              <mesh
+                key={i}
+                position={[Math.cos(angle) * 0.38, (i % 2 === 0 ? 1 : -1) * 0.1, Math.sin(angle) * 0.38]}
+              >
+                <boxGeometry args={[0.09, 0.09, 0.09]} />
+                <DarkMat />
               </mesh>
             );
           })}
@@ -179,14 +208,9 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
       <group>
         {nodes.map(([x, y, z], i) => (
           <group key={i} position={[x, y, z]}>
-            <mesh castShadow>
-              <sphereGeometry args={[i === 3 ? 0.055 : 0.045, 14, 14]} />
-              <meshStandardMaterial
-                color={i === 3 ? '#4c5a50' : '#2c2b21'}
-                emissive={i === 3 ? COPPER : '#000000'}
-                emissiveIntensity={i === 3 ? 0.5 : 0}
-                roughness={0.35}
-              />
+            <mesh>
+              <sphereGeometry args={[i === 3 ? 0.055 : 0.042, 16, 16]} />
+              {i === 3 ? <SignalMat /> : <ChromeMat roughness={0.14} />}
             </mesh>
           </group>
         ))}
@@ -198,15 +222,23 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
           const length = start.distanceTo(end);
           const angle = Math.atan2(end.z - start.z, end.x - start.x);
           return (
-            <mesh key={`rod-${i}`} position={mid} rotation={[0, -angle, Math.PI / 2 - Math.atan2(end.y - start.y, Math.hypot(end.x - start.x, end.z - start.z))]}>
-              <cylinderGeometry args={[0.006, 0.006, length, 6]} />
-              <meshBasicMaterial color={COPPER} transparent opacity={0.6} toneMapped={false} />
+            <mesh
+              key={`rod-${i}`}
+              position={mid}
+              rotation={[
+                0,
+                -angle,
+                Math.PI / 2 - Math.atan2(end.y - start.y, Math.hypot(end.x - start.x, end.z - start.z)),
+              ]}
+            >
+              <cylinderGeometry args={[0.005, 0.005, length, 6]} />
+              <SignalMat opacity={0.7} />
             </mesh>
           );
         })}
         <mesh position={[0.03, 0.02, 0.06]}>
-          <boxGeometry args={[1.02, 0.012, 0.55]} />
-          <meshStandardMaterial color="#1d1c15" metalness={0.4} roughness={0.5} />
+          <boxGeometry args={[1.02, 0.01, 0.55]} />
+          <GlassMat opacity={0.16} />
         </mesh>
       </group>
     );
@@ -217,13 +249,13 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
       <group>
         {[-0.22, 0.02, 0.26].map((x, i) => (
           <group key={x} position={[x, 0.1, i * 0.07 - 0.07]} rotation={[0, i * 0.16 - 0.16, 0]}>
-            <mesh castShadow>
+            <mesh>
               <boxGeometry args={[0.2, 0.44 + i * 0.05, 0.02]} />
-              <meshStandardMaterial color={i === 2 ? '#4a554b' : '#2c2b21'} metalness={0.35} roughness={0.4} />
+              <GlassMat opacity={i === 2 ? 0.44 : 0.24} />
             </mesh>
             <mesh position={[0, (0.44 + i * 0.05) / 2 - 0.01, 0.012]}>
-              <boxGeometry args={[0.2, 0.006, 0.004]} />
-              <meshBasicMaterial color={COPPER} toneMapped={false} />
+              <boxGeometry args={[0.2, 0.005, 0.004]} />
+              <SignalMat />
             </mesh>
           </group>
         ))}
@@ -234,14 +266,14 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
   if (kind === 'container') {
     return (
       <group>
-        <mesh castShadow>
-          <boxGeometry args={[0.4, 0.42, 0.4]} />
-          <meshStandardMaterial color="#2b2a21" metalness={0.45} roughness={0.36} />
-        </mesh>
-        <Edges size={[0.4, 0.42, 0.4]} tone={COPPER} opacity={0.6} />
         <mesh>
-          <boxGeometry args={[0.24, 0.26, 0.24]} />
-          <meshStandardMaterial color="#46524a" metalness={0.3} roughness={0.4} />
+          <boxGeometry args={[0.4, 0.42, 0.4]} />
+          <GlassMat opacity={0.3} />
+        </mesh>
+        <Edges size={[0.4, 0.42, 0.4]} opacity={0.8} />
+        <mesh>
+          <boxGeometry args={[0.22, 0.24, 0.22]} />
+          <ChromeMat roughness={0.12} />
         </mesh>
       </group>
     );
@@ -255,14 +287,14 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
           [0.16, 0.16, -0.12],
           [0.36, 0.02, 0.22],
         ].map(([x, y, z], i) => (
-          <mesh key={i} position={[x, y, z]} castShadow>
+          <mesh key={i} position={[x, y, z]}>
             <boxGeometry args={[0.24, 0.1, 0.24]} />
-            <meshStandardMaterial color={i === 1 ? '#4a554b' : '#2a2920'} metalness={0.5} roughness={0.34} />
+            {i === 1 ? <ChromeMat roughness={0.1} /> : <GlassMat opacity={0.3} />}
           </mesh>
         ))}
         <mesh position={[0.1, 0.34, 0.05]}>
-          <sphereGeometry args={[0.026, 12, 12]} />
-          <meshBasicMaterial color={COPPER} toneMapped={false} />
+          <sphereGeometry args={[0.024, 12, 12]} />
+          <SignalMat />
         </mesh>
       </group>
     );
@@ -273,13 +305,13 @@ function Art({ kind, active }: { kind: ArtKind; active: boolean }) {
     <group>
       {[0, 0.13, 0.26].map((y, i) => (
         <group key={y} position={[0, y * 0.8, 0]}>
-          <mesh castShadow>
-            <boxGeometry args={[0.66, 0.05, 0.46]} />
-            <meshStandardMaterial color={i === 2 ? '#46524a' : '#23221a'} metalness={0.45} roughness={0.34} />
+          <mesh>
+            <boxGeometry args={[0.66, 0.04, 0.46]} />
+            <GlassMat opacity={i === 2 ? 0.42 : 0.22} />
           </mesh>
-          <mesh position={[0, 0, 0]}>
-            <boxGeometry args={[0.68, 0.008, 0.48]} />
-            <meshBasicMaterial color={i === 2 ? COPPER : '#efe9d9'} transparent opacity={i === 2 ? 0.8 : 0.12} />
+          <mesh>
+            <boxGeometry args={[0.68, 0.006, 0.48]} />
+            <SignalMat opacity={i === 2 ? 0.85 : 0.25} />
           </mesh>
         </group>
       ))}
@@ -322,7 +354,7 @@ function TechItem({
 
   return (
     <group position={[item.x, 0.08, item.z]}>
-      <Halo radius={0.3} active={active} position={[0, 0, 0]} />
+      <Halo radius={0.3} active={active} />
       <group
         ref={group}
         onPointerOver={(event: ThreeEvent<PointerEvent>) => {
@@ -366,38 +398,38 @@ function DockNode({
 }) {
   const outline = useRef<THREE.LineBasicMaterial>(null);
   const glow = useRef<THREE.MeshBasicMaterial>(null);
-  const grid = useMemo(() => makeGridTexture(10, 'rgba(237, 231, 217, 0.12)', false), []);
-  const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(2.1, 0.07, 2.1)), []);
+  const grid = useMemo(() => makeGridTexture(10, 'rgba(207, 238, 244, 0.16)', false), []);
+  const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(2.1, 0.05, 2.1)), []);
 
   useFrame((_, delta) => {
     if (outline.current) {
-      outline.current.opacity = THREE.MathUtils.damp(outline.current.opacity, active ? 0.95 : 0.22, 5, delta);
+      outline.current.opacity = THREE.MathUtils.damp(outline.current.opacity, active ? 0.95 : 0.24, 5, delta);
     }
     if (glow.current) {
-      glow.current.opacity = THREE.MathUtils.damp(glow.current.opacity, active ? 0.07 : 0, 5, delta);
+      glow.current.opacity = THREE.MathUtils.damp(glow.current.opacity, active ? 0.1 : 0, 5, delta);
     }
   });
 
   return (
     <group position={[0, dock.y, 0]}>
-      <mesh receiveShadow castShadow>
-        <boxGeometry args={[2.1, 0.07, 2.1]} />
-        <meshStandardMaterial color="#1c1b14" metalness={0.55} roughness={0.38} />
+      <mesh>
+        <boxGeometry args={[2.1, 0.05, 2.1]} />
+        <GlassMat opacity={active ? 0.26 : 0.14} />
       </mesh>
-      <mesh position={[0, 0.037, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[0, 0.028, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[2.04, 2.04]} />
-        <meshBasicMaterial map={grid ?? undefined} transparent opacity={0.45} depthWrite={false} />
+        <meshBasicMaterial map={grid ?? undefined} transparent opacity={0.5} depthWrite={false} />
       </mesh>
-      <mesh position={[0, 0.041, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[0, 0.031, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[2.04, 2.04]} />
-        <meshBasicMaterial ref={glow} color={COPPER} transparent opacity={0} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial ref={glow} color={CYAN} transparent opacity={0} depthWrite={false} toneMapped={false} />
       </mesh>
 
       <lineSegments geometry={edges}>
-        <lineBasicMaterial ref={outline} color={COPPER} transparent opacity={0.22} />
+        <lineBasicMaterial ref={outline} color={CYAN} transparent opacity={0.24} />
       </lineSegments>
 
-      <Tag code={dock.number} label={dock.short.toUpperCase()} position={[-0.55, 0.3, 0.98]} scale={0.55} dim={!active} />
+      <Tag code={dock.number} label={dock.short.toUpperCase()} position={[-0.55, 0.26, 0.98]} scale={0.55} dim={!active} />
 
       {dock.items.map((item) => (
         <TechItem
@@ -423,13 +455,13 @@ function Spine({ docks }: { docks: Dock[] }) {
   return (
     <group position={[-1.24, 0, -1.24]}>
       <mesh position={[0, (top + bottom) / 2, 0]}>
-        <cylinderGeometry args={[0.012, 0.012, top - bottom, 8]} />
-        <meshStandardMaterial color="#8a7259" metalness={0.9} roughness={0.3} />
+        <cylinderGeometry args={[0.01, 0.01, top - bottom, 8]} />
+        <ChromeMat roughness={0.2} />
       </mesh>
       {docks.map((dock) => (
         <mesh key={dock.index} position={[0, dock.y, 0]}>
-          <sphereGeometry args={[0.035, 12, 12]} />
-          <meshBasicMaterial color={COPPER} toneMapped={false} />
+          <sphereGeometry args={[0.03, 12, 12]} />
+          <SignalMat />
         </mesh>
       ))}
     </group>
@@ -440,8 +472,8 @@ function Beams({ docks, active }: { docks: Dock[]; active: number }) {
   const curves = useMemo(
     () =>
       docks.slice(0, -1).map((dock) => {
-        const start = new THREE.Vector3(1.24, dock.y + 0.05, 1.24);
-        const end = new THREE.Vector3(1.24, dock.y - SPACING - 0.05, 1.24);
+        const start = new THREE.Vector3(1.24, dock.y + 0.04, 1.24);
+        const end = new THREE.Vector3(1.24, dock.y - SPACING - 0.04, 1.24);
         return { curve: new THREE.CatmullRomCurve3([start, end]), from: dock.index, to: dock.index + 1 };
       }),
     [docks],
@@ -453,8 +485,8 @@ function Beams({ docks, active }: { docks: Dock[]; active: number }) {
         const on = active === entry.from || active === entry.to;
         return (
           <group key={entry.from}>
-            <Trace curve={entry.curve} active={on} radius={0.008} />
-            <Flow curve={entry.curve} count={5} speed={0.05} active={on} size={0.03} />
+            <Trace curve={entry.curve} active={on} radius={0.007} />
+            <Flow curve={entry.curve} count={5} speed={0.05} active={on} size={0.028} />
           </group>
         );
       })}
@@ -506,18 +538,18 @@ function Rig({
   useFrame((state, delta) => {
     const dockY = docks[THREE.MathUtils.clamp(active, 0, docks.length - 1)].y;
     const raw = THREE.MathUtils.clamp((scrollRef.current - 0.06) / 0.16, 0, 1);
-    const zoom = compact ? 1 : raw;
+    const zoom = compact ? 0 : raw;
 
-    const targetY = dockY + (compact ? -0.55 : -0.18);
+    const targetY = dockY + (compact ? -0.5 : -0.16);
     look.current.lerp(new THREE.Vector3(0, targetY, 0), 1 - Math.exp(-3.4 * delta));
 
-    const distance = THREE.MathUtils.lerp(compact ? 8.5 : 9.8, 7.8, zoom);
+    const distance = THREE.MathUtils.lerp(compact ? 8.6 : 9.6, 7.6, zoom);
     const offset = new THREE.Vector3(
-      (compact ? 2.0 : 2.4) + state.pointer.x * 0.3,
-      (compact ? 1.0 : 0.75) - state.pointer.y * 0.2,
+      (compact ? 1.9 : 2.3) + state.pointer.x * 0.34,
+      (compact ? 0.9 : 0.7) - state.pointer.y * 0.22,
       distance,
     );
-    offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbit.current + state.pointer.x * 0.07);
+    offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbit.current + state.pointer.x * 0.08);
 
     const desired = look.current.clone().add(offset);
     camera.position.lerp(desired, 1 - Math.exp(-3.2 * delta));
@@ -536,33 +568,17 @@ function Lights() {
   });
   return (
     <>
-      <hemisphereLight args={['#8a8168', '#0a0a07', 1.05]} />
-      <directionalLight position={[5, 7, 6]} intensity={2.4} color="#fff0d8" castShadow />
-      <directionalLight position={[-5, 3, -5]} intensity={1.5} color="#a9c7bb" />
-      <pointLight ref={sweep} color="#c3703f" intensity={26} distance={16} decay={2} />
+      <hemisphereLight args={['#dff4f8', '#2a2a22', 0.9]} />
+      <directionalLight position={[5, 7, 6]} intensity={2.2} color="#ffffff" />
+      <directionalLight position={[-5, 3, -5]} intensity={1.4} color="#a9d8e4" />
+      <pointLight ref={sweep} color={CYAN} intensity={20} distance={16} decay={2} />
     </>
   );
 }
 
-function Floor() {
-  const grid = useMemo(() => makeGridTexture(14, 'rgba(237, 231, 217, 0.12)', true), []);
-  const shadow = useMemo(() => makeShadowTexture(), []);
-  return (
-    <group position={[0, DOCKS[DOCKS.length - 1].y - 0.85, 0]}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[13, 13]} />
-        <meshStandardMaterial color="#0f0f0b" metalness={0.2} roughness={0.85} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]}>
-        <planeGeometry args={[8, 8]} />
-        <meshBasicMaterial map={grid ?? undefined} transparent opacity={0.45} depthWrite={false} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-        <planeGeometry args={[6, 6]} />
-        <meshBasicMaterial map={shadow ?? undefined} transparent opacity={0.75} depthWrite={false} />
-      </mesh>
-    </group>
-  );
+/** A faint pool under the stack, so it sits on the page instead of in a void. */
+function Pool({ y }: { y: number }) {
+  return <GroundGlow radius={2.6} opacity={0.14} position={[0, y - 0.5, 0]} />;
 }
 
 export function ToolkitScene({
@@ -586,16 +602,15 @@ export function ToolkitScene({
 }) {
   return (
     <Canvas
-      dpr={[1, compact ? 1.2 : 1.65]}
-      shadows={!compact}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.12 }}
-      camera={{ position: [5.0, 1.4, 12.6], fov: 34, near: 0.1, far: 60 }}
+      dpr={[1, compact ? 1.25 : 1.7]}
+      shadows={false}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.05 }}
+      camera={{ position: [4.6, 1.2, 12.2], fov: 34, near: 0.1, far: 60 }}
       frameloop={paused ? 'never' : 'always'}
       style={{ touchAction: 'pan-y' }}
       onPointerMissed={() => onSelect(null)}
     >
-      <color attach="background" args={['#0d0d09']} />
-      <fog attach="fog" args={['#0d0d09', 9, 24]} />
+      <Env intensity={1.15} />
       <Lights />
       <Rig docks={DOCKS} active={active} compact={compact} scrollRef={scrollRef} />
       <Spine docks={DOCKS} />
@@ -611,7 +626,7 @@ export function ToolkitScene({
           onSelect={onSelect}
         />
       ))}
-      <Floor />
+      <Pool y={DOCKS[DOCKS.length - 1].y} />
     </Canvas>
   );
 }

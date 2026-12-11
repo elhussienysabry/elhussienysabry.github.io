@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { siteConfig } from '@/data/portfolio';
 import { InfraStage } from '@/three/hero/InfraStage';
@@ -33,13 +33,9 @@ const lines = ['Data systems', 'that hold up.'];
 
 export function HeroSection() {
   const reduced = useReducedMotion();
-  const heroRef = React.useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const stageShift = reduced ? 0 : stageY;
 
   return (
-    <section id="hero" className="hero" ref={heroRef}>
+    <section id="hero" className="hero">
       <div className="shell">
         <div className="hero-top">
           <span>
@@ -134,18 +130,9 @@ export function HeroSection() {
               </a>
             </motion.div>
           </div>
-
-          <motion.div
-            className="hero-stage"
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <motion.div style={{ y: stageShift }}>
-              <InfraStage />
-            </motion.div>
-          </motion.div>
         </div>
+
+        <InfraStage />
 
         <div className="hero-stack" aria-label="Technology stack">
           <span className="lead">Stack</span>

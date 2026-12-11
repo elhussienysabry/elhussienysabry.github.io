@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Section, FadeInView } from '@/components/ui/Components';
 import { siteConfig } from '@/data/portfolio';
+import { Sculpture } from '@/three/sculpture/Sculpture';
 
 const specs = [
   { label: 'Based in', value: siteConfig.location },
@@ -57,6 +58,7 @@ export function AboutSection() {
           Open to remote work
         </>
       }
+      className="sec-about"
     >
       <div className="about-grid">
         <aside className="about-side">
@@ -72,6 +74,8 @@ export function AboutSection() {
             Start a conversation
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
+
+          <Sculpture kind="engine" className="about-sculpture" />
         </aside>
 
         <div>

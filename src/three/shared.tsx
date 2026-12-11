@@ -1,18 +1,70 @@
 import React, { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { makeTagTexture } from './textures';
+import { makeGlowTexture, makeTagTexture } from './textures';
 
 /**
- * Shared 3D parts for both interactive scenes: nameplates, pipeline traces,
- * travelling data points and the copper selection halo.
- * All values are damped, so nothing snaps between interaction states.
+ * Shared 3D parts for the free-standing scenes: nameplates, data paths,
+ * travelling points, the selection halo and the soft ground glow.
+ *
+ * The palette is cool on purpose. The page is warm paper and oxide red; the
+ * objects are smoked glass, chrome and a controlled cyan signal, so they read
+ * as a different material world sitting on the same sheet.
  */
 
-export const COPPER = '#d9a06a';
-export const SIGNAL = '#d9714d';
+export const CYAN = '#7fe3f2';
+export const ICE = '#cfeef4';
+export const BLUE = '#4a8fd8';
+export const CHROME = '#e8f1f3';
+export const DARK = '#1d2224';
 export const BONE = '#efe9d9';
-export const VERDIGRIS = '#8fbf9b';
+
+/* -------------------------------------------------------------------------- */
+/* Materials                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export function GlassMat({
+  tone = ICE,
+  opacity = 0.24,
+  roughness = 0.06,
+}: {
+  tone?: string;
+  opacity?: number;
+  roughness?: number;
+}) {
+  return (
+    <meshPhysicalMaterial
+      color={tone}
+      metalness={0.06}
+      roughness={roughness}
+      transparent
+      opacity={opacity}
+      clearcoat={1}
+      clearcoatRoughness={0.05}
+      envMapIntensity={2.4}
+      side={THREE.DoubleSide}
+      depthWrite={false}
+    />
+  );
+}
+
+export function ChromeMat({ tone = CHROME, roughness = 0.1 }: { tone?: string; roughness?: number }) {
+  return <meshStandardMaterial color={tone} metalness={1} roughness={roughness} envMapIntensity={1.8} />;
+}
+
+export function DarkMat({ tone = DARK, roughness = 0.3 }: { tone?: string; roughness?: number }) {
+  return <meshStandardMaterial color={tone} metalness={0.9} roughness={roughness} envMapIntensity={1.3} />;
+}
+
+export function SignalMat({ tone = CYAN, opacity = 1 }: { tone?: string; opacity?: number }) {
+  return (
+    <meshBasicMaterial color={tone} transparent opacity={opacity} toneMapped={false} depthWrite={false} />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Nameplate                                                                  */
+/* -------------------------------------------------------------------------- */
 
 export function Tag({
   code,
@@ -32,7 +84,7 @@ export function Tag({
 
   useFrame((_, delta) => {
     if (!ref.current) return;
-    const target = dim ? 0.3 : 0.96;
+    const target = dim ? 0.34 : 0.96;
     const material = ref.current.material as THREE.SpriteMaterial;
     material.opacity = THREE.MathUtils.damp(material.opacity, target, 6, delta);
   });
@@ -46,11 +98,15 @@ export function Tag({
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/* Data paths                                                                 */
+/* -------------------------------------------------------------------------- */
+
 export function Trace({
   curve,
   active = false,
   radius = 0.009,
-  tone = COPPER,
+  tone = CYAN,
 }: {
   curve: THREE.CatmullRomCurve3;
   active?: boolean;
@@ -62,17 +118,12 @@ export function Trace({
 
   useFrame((_, delta) => {
     if (!ref.current) return;
-    ref.current.opacity = THREE.MathUtils.damp(
-      ref.current.opacity,
-      active ? 0.95 : 0.38,
-      5,
-      delta,
-    );
+    ref.current.opacity = THREE.MathUtils.damp(ref.current.opacity, active ? 0.95 : 0.34, 5, delta);
   });
 
   return (
     <mesh geometry={geometry}>
-      <meshBasicMaterial ref={ref} color={tone} transparent opacity={0.22} depthWrite={false} />
+      <meshBasicMaterial ref={ref} color={tone} transparent opacity={0.2} depthWrite={false} toneMapped={false} />
     </mesh>
   );
 }
@@ -81,7 +132,7 @@ export function Flow({
   curve,
   count = 14,
   speed = 0.055,
-  color = COPPER,
+  color = CYAN,
   active = false,
   paused = false,
   size = 0.032,
@@ -123,12 +174,7 @@ export function Flow({
     attribute.needsUpdate = true;
 
     if (material.current) {
-      material.current.opacity = THREE.MathUtils.damp(
-        material.current.opacity,
-        active ? 1 : 0.5,
-        5,
-        delta,
-      );
+      material.current.opacity = THREE.MathUtils.damp(material.current.opacity, active ? 1 : 0.55, 5, delta);
     }
   });
 
@@ -137,10 +183,10 @@ export function Flow({
       <pointsMaterial
         ref={material}
         color={color}
-        size={active ? size * 1.35 : size}
+        size={active ? size * 1.4 : size}
         sizeAttenuation
         transparent
-        opacity={0.5}
+        opacity={0.55}
         depthWrite={false}
         toneMapped={false}
       />
@@ -148,7 +194,11 @@ export function Flow({
   );
 }
 
-/** Copper ground ring that marks the hovered or selected component. */
+/* -------------------------------------------------------------------------- */
+/* Halo and ground glow                                                       */
+/* -------------------------------------------------------------------------- */
+
+/** Cyan ring that marks the hovered or selected component. */
 export function Halo({
   radius = 0.7,
   active = false,
@@ -168,7 +218,7 @@ export function Halo({
     if (outer.current) outer.current.opacity = THREE.MathUtils.damp(outer.current.opacity, target * 0.35, 8, delta);
     if (ring.current) {
       ring.current.rotation.z = state.clock.elapsedTime * 0.15;
-      const s = THREE.MathUtils.damp(ring.current.scale.x, active ? 1 : 0.82, 6, delta);
+      const s = THREE.MathUtils.damp(ring.current.scale.x, active ? 1 : 0.84, 6, delta);
       ring.current.scale.setScalar(s);
     }
   });
@@ -177,12 +227,31 @@ export function Halo({
     <group ref={ring} position={position} rotation={[-Math.PI / 2, 0, 0]}>
       <mesh>
         <ringGeometry args={[radius, radius + 0.012, 72]} />
-        <meshBasicMaterial ref={inner} color={COPPER} transparent opacity={0} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial ref={inner} color={CYAN} transparent opacity={0} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh position={[0, 0, 0]}>
+      <mesh>
         <ringGeometry args={[radius + 0.06, radius + 0.068, 72]} />
-        <meshBasicMaterial ref={outer} color={COPPER} transparent opacity={0} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial ref={outer} color={CYAN} transparent opacity={0} depthWrite={false} toneMapped={false} />
       </mesh>
     </group>
+  );
+}
+
+/** Soft cyan pool of light under a floating object: grounds it without a floor. */
+export function GroundGlow({
+  radius = 1.1,
+  opacity = 0.22,
+  position = [0, 0, 0],
+}: {
+  radius?: number;
+  opacity?: number;
+  position?: [number, number, number];
+}) {
+  const texture = useMemo(() => makeGlowTexture(), []);
+  if (!texture) return null;
+  return (
+    <sprite position={position} scale={[radius * 2, radius * 2, 1]} renderOrder={1}>
+      <spriteMaterial map={texture} color={CYAN} transparent opacity={opacity} depthWrite={false} toneMapped={false} />
+    </sprite>
   );
 }
