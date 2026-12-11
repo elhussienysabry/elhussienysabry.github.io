@@ -41,56 +41,61 @@
   font-display: swap;
 }
 
+/* ---------------------------------------------------------------------------
+   The palette is a warm press sheet: bone paper, near-black ink, one oxide
+   red for signal, and hairline rules instead of shadows. Contrast comes from
+   type scale and space, not from glow.
+   --------------------------------------------------------------------------- */
 @theme {
-  /* Light editorial canvas */
-  --color-paper: #f7f4ec;
-  --color-paper-deep: #eee8dc;
-  --color-cream: #fffdf8;
-  --color-ink: #15161f;
-  --color-ink-soft: #3e4051;
-  --color-muted: #6b6b77;
-  --color-line: #e3ded2;
-  --color-line-strong: #c8c1b2;
+  --color-paper: #efeae0;
+  --color-paper-deep: #e4ded0;
+  --color-cream: #f6f2e7;
+  --color-ink: #16160f;
+  --color-ink-soft: #3b3a30;
+  --color-muted: #6b685b;
+  --color-line: #d7d0c0;
+  --color-line-strong: #b3aa95;
 
-  /* Kept for dark surfaces (footer, modals, code cards) */
-  --color-navy-950: #111219;
-  --color-navy-900: #191b24;
-  --color-navy-800: #232634;
-  --color-surface: #ffffff;
-  --color-surface-hover: #fffcf5;
-  --color-border: #e3ded2;
-  --color-border-bright: #c8c1b2;
+  --color-navy-950: #101009;
+  --color-navy-900: #17170f;
+  --color-navy-800: #22221a;
+  --color-surface: #f6f2e7;
+  --color-surface-hover: #fbf8ef;
+  --color-border: #d7d0c0;
+  --color-border-bright: #b3aa95;
 
-  /* Inverse surfaces stay dark in both themes (footer, panels, tooltips) */
-  --color-panel: #15161f;
-  --color-panel-soft: #1e202c;
-  --color-on-panel: #fffdf8;
+  --color-panel: #14140e;
+  --color-panel-soft: #1e1e15;
+  --color-on-panel: #f2eddf;
 
-  /* Electric, joyful accents */
-  --color-accent-blue: #2f55ff;
-  --color-accent-cyan: #00a6c4;
-  --color-accent-purple: #7357ff;
-  --color-accent-violet: #9a7bff;
-  --color-accent-green: #0a7d5c;
-  --color-green-ink: #086a4f;
-  --color-coral-ink: #c23b3b;
-  --color-accent-orange: #ff7a2f;
-  --color-accent-coral: #f25555;
-  --color-accent-pink: #e8478c;
-  --color-accent-yellow: #e3ac1f;
+  --color-oxide: #a63a20;
+  --color-brass: #8d7226;
+  --color-verdigris: #2f5e52;
 
-  --color-text-primary: #15161f;
-  --color-text-secondary: #3e4051;
-  --color-text-muted: #6b6b77;
+  --color-accent-blue: #2f5e52;
+  --color-accent-cyan: #46686d;
+  --color-accent-purple: #5a4a63;
+  --color-accent-violet: #776484;
+  --color-accent-green: #3f6b4e;
+  --color-green-ink: #2e5943;
+  --color-coral-ink: #96331d;
+  --color-accent-orange: #a63a20;
+  --color-accent-coral: #a63a20;
+  --color-accent-pink: #8a3b4c;
+  --color-accent-yellow: #8d7226;
+
+  --color-text-primary: #16160f;
+  --color-text-secondary: #3b3a30;
+  --color-text-muted: #6b685b;
 
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --shadow-soft: 0 1px 2px rgba(21, 22, 31, 0.04), 0 14px 34px -20px rgba(21, 22, 31, 0.28);
-  --shadow-lift: 0 2px 4px rgba(21, 22, 31, 0.05), 0 28px 60px -24px rgba(21, 22, 31, 0.32);
-  --shadow-pop: 0 18px 40px -18px rgba(47, 85, 255, 0.45);
+  --shadow-soft: 0 1px 1px rgba(22, 22, 15, 0.03), 0 18px 40px -34px rgba(22, 22, 15, 0.55);
+  --shadow-lift: 0 2px 2px rgba(22, 22, 15, 0.04), 0 40px 80px -48px rgba(22, 22, 15, 0.5);
+  --shadow-pop: 0 12px 28px -18px rgba(166, 58, 32, 0.45);
 }
 
 @layer base {
@@ -101,8 +106,6 @@
 
   html {
     position: relative;
-    /* Entrance animations start a few pixels off-screen. Clipping here stops
-       them from adding a horizontal scrollbar. */
     overflow-x: clip;
     scroll-behavior: smooth;
     background-color: var(--color-paper);
@@ -121,22 +124,23 @@
   }
 
   ::selection {
-    background-color: rgba(47, 85, 255, 0.2);
+    background-color: rgba(166, 58, 32, 0.18);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-blue);
+    outline: 1.5px solid var(--color-oxide);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.018em;
     text-wrap: balance;
   }
 
@@ -147,51 +151,39 @@
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(110deg, #2f55ff 0%, #7357ff 42%, #e8478c 78%, #ff7a2f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--color-oxide);
   }
 
   .text-gradient-cool {
-    background: linear-gradient(110deg, #2f55ff, #00a6c4 55%, #0b9e73);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--color-verdigris);
   }
 
   .text-gradient-warm {
-    background: linear-gradient(110deg, #e8478c, #f25555 45%, #ff7a2f);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--color-oxide);
   }
 
   .bg-dots {
-    background-image: radial-gradient(rgba(21, 22, 31, 0.14) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background-image: radial-gradient(rgba(22, 22, 15, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
   .bg-grid {
     background-image:
-      linear-gradient(rgba(47, 85, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(47, 85, 255, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
+      linear-gradient(rgba(22, 22, 15, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22, 22, 15, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   .bg-grid-dark {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
+      linear-gradient(rgba(242, 237, 223, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242, 237, 223, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
   .bg-signal-grid {
     background-image:
-      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
+      radial-gradient(circle at 1px 1px, rgba(242, 237, 223, 0.12) 1px, transparent 1.4px);
     background-size: 22px 22px;
   }
 
@@ -229,8 +221,8 @@
   .bg-stripes {
     background-image: repeating-linear-gradient(
       -45deg,
-      rgba(21, 22, 31, 0.07) 0,
-      rgba(21, 22, 31, 0.07) 1px,
+      rgba(22, 22, 15, 0.07) 0,
+      rgba(22, 22, 15, 0.07) 1px,
       transparent 1px,
       transparent 9px
     );
@@ -245,17 +237,17 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.38;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
     mix-blend-mode: multiply;
   }
 
   .marker-yellow {
-    background-image: linear-gradient(transparent 58%, rgba(245, 200, 75, 0.55) 58%, rgba(245, 200, 75, 0.55) 92%, transparent 92%);
+    background-image: linear-gradient(transparent 62%, rgba(166, 58, 32, 0.16) 62%, rgba(166, 58, 32, 0.16) 94%, transparent 94%);
   }
 
   .marker-blue {
-    background-image: linear-gradient(transparent 58%, rgba(47, 85, 255, 0.18) 58%, rgba(47, 85, 255, 0.18) 92%, transparent 92%);
+    background-image: linear-gradient(transparent 62%, rgba(47, 94, 82, 0.16) 62%, rgba(47, 94, 82, 0.16) 94%, transparent 94%);
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -281,8 +273,6 @@
 
   .animate-blob {
     animation: blob 20s ease-in-out infinite;
-    /* Keep the large blurred glow on its own compositor layer, so a theme
-       repaint does not re-raster it together with the whole page. */
     will-change: transform;
   }
 
@@ -301,7 +291,6 @@
   .animate-pop {
     animation: pop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
-
 }
 
 @keyframes float {
@@ -383,7 +372,8 @@
    Theme system
    Light is the default palette above. Dark mode re-points the same semantic
    tokens, so every bg-paper / bg-cream / text-ink / border-line class follows
-   without a second set of component styles.
+   without a second set of component styles. Dark is a lamp-lit room, not neon:
+   warm charcoal paper, bone ink, the same oxide signal.
    --------------------------------------------------------------------------- */
 
 html {
@@ -393,102 +383,103 @@ html {
 html[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-paper: #101116;
-  --color-paper-deep: #0b0c12;
-  --color-cream: #171923;
-  --color-ink: #f2efe6;
-  --color-ink-soft: #cfcbc1;
-  --color-muted: #a09e97;
-  --color-line: #2a2c38;
-  --color-line-strong: #3c3f4f;
+  --color-paper: #12120c;
+  --color-paper-deep: #0b0b07;
+  --color-cream: #1a1a12;
+  --color-ink: #eee9dc;
+  --color-ink-soft: #c7c1b1;
+  --color-muted: #98927f;
+  --color-line: #2c2b21;
+  --color-line-strong: #454333;
 
-  --color-navy-950: #0c0d13;
-  --color-navy-900: #12141c;
-  --color-navy-800: #1a1d28;
+  --color-navy-950: #0a0a06;
+  --color-navy-900: #10100a;
+  --color-navy-800: #1a1a12;
 
-  --color-surface: #171923;
-  --color-surface-hover: #1d2030;
-  --color-border: #2a2c38;
-  --color-border-bright: #3c3f4f;
+  --color-surface: #1a1a12;
+  --color-surface-hover: #212118;
+  --color-border: #2c2b21;
+  --color-border-bright: #454333;
 
-  --color-panel: #0c0d13;
-  --color-panel-soft: #191c26;
-  --color-on-panel: #f8f5ec;
+  --color-panel: #080804;
+  --color-panel-soft: #16160f;
+  --color-on-panel: #f2eddf;
 
-  --color-text-primary: #f2efe6;
-  --color-text-secondary: #cfcbc1;
-  --color-text-muted: #a09e97;
+  --color-oxide: #d9714d;
+  --color-brass: #c0a45c;
+  --color-verdigris: #6cae97;
 
-  /* Accents keep the brand hues, lifted for contrast on dark surfaces */
-  --color-accent-blue: #7d97ff;
-  --color-accent-cyan: #4fc7e0;
-  --color-accent-purple: #a992ff;
-  --color-accent-violet: #bda7ff;
-  --color-accent-green: #4ec99b;
-  --color-green-ink: #6fdcb3;
-  --color-coral-ink: #ff9b9b;
-  --color-accent-orange: #ffa06a;
-  --color-accent-coral: #ff8585;
-  --color-accent-pink: #f57ab0;
-  --color-accent-yellow: #f0c04a;
+  --color-accent-blue: #6cae97;
+  --color-accent-cyan: #82a6a9;
+  --color-accent-purple: #a596ae;
+  --color-accent-violet: #bdaec9;
+  --color-accent-green: #79b98f;
+  --color-green-ink: #93ccaa;
+  --color-coral-ink: #e58a6c;
+  --color-accent-orange: #d9714d;
+  --color-accent-coral: #d9714d;
+  --color-accent-pink: #c48292;
+  --color-accent-yellow: #c0a45c;
 
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 34px -20px rgba(0, 0, 0, 0.85);
-  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 64px -26px rgba(0, 0, 0, 0.9);
-  --shadow-pop: 0 18px 40px -18px rgba(125, 151, 255, 0.45);
+  --color-text-primary: #eee9dc;
+  --color-text-secondary: #c7c1b1;
+  --color-text-muted: #98927f;
+
+  --shadow-soft: 0 1px 1px rgba(0, 0, 0, 0.4), 0 18px 40px -34px rgba(0, 0, 0, 0.9);
+  --shadow-lift: 0 2px 3px rgba(0, 0, 0, 0.45), 0 40px 80px -48px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 12px 28px -18px rgba(217, 113, 77, 0.4);
 }
 
 html[data-theme='dark'] ::selection {
-  background-color: rgba(125, 151, 255, 0.32);
-  color: #fffdf8;
+  background-color: rgba(217, 113, 77, 0.28);
+  color: #f2eddf;
 }
 
-/* Texture and pattern utilities are ink-based, so dark mode re-inks them */
 html[data-theme='dark'] .bg-grid {
   background-image:
-    linear-gradient(rgba(125, 151, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125, 151, 255, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(238, 233, 220, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 233, 220, 0.06) 1px, transparent 1px);
 }
 
 html[data-theme='dark'] .bg-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(238, 233, 220, 0.14) 1px, transparent 1px);
 }
 
 html[data-theme='dark'] .bg-stripes {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.06) 0,
-    rgba(255, 255, 255, 0.06) 1px,
+    rgba(238, 233, 220, 0.07) 0,
+    rgba(238, 233, 220, 0.07) 1px,
     transparent 1px,
     transparent 9px
   );
 }
 
 html[data-theme='dark'] .bg-paper-noise::after {
-  opacity: 0.22;
+  opacity: 0.24;
   mix-blend-mode: screen;
 }
 
 html[data-theme='dark'] .marker-yellow {
   background-image: linear-gradient(
-    transparent 58%,
-    rgba(240, 192, 74, 0.26) 58%,
-    rgba(240, 192, 74, 0.26) 92%,
-    transparent 92%
+    transparent 62%,
+    rgba(217, 113, 77, 0.28) 62%,
+    rgba(217, 113, 77, 0.28) 94%,
+    transparent 94%
   );
 }
 
 html[data-theme='dark'] .marker-blue {
   background-image: linear-gradient(
-    transparent 58%,
-    rgba(125, 151, 255, 0.22) 58%,
-    rgba(125, 151, 255, 0.22) 92%,
-    transparent 92%
+    transparent 62%,
+    rgba(108, 174, 151, 0.24) 62%,
+    rgba(108, 174, 151, 0.24) 94%,
+    transparent 94%
   );
 }
 
 /* No global theme fade: transitioning colour on every element (thousands of
-   nodes, plus blur and backdrop layers) makes the switch feel frozen. Theme
-   colours change in one paint instead. */
+   nodes) makes the switch feel frozen. Theme colours change in one paint. */
 
 @keyframes confetti-fall {
   0% {

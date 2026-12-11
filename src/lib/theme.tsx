@@ -12,8 +12,8 @@ export type ThemeMode = 'light' | 'dark';
 
 const STORAGE_KEY = 'es-theme';
 const THEME_COLOR: Record<ThemeMode, string> = {
-  light: '#f7f4ec',
-  dark: '#101116',
+  light: '#efeae0',
+  dark: '#12120c',
 };
 
 interface ThemeContextValue {

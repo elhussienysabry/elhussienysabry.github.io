@@ -13,32 +13,30 @@ export function ThemeToggle() {
   const label = resolved === 'dark' ? 'Dark' : 'Light';
 
   return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={`Theme: ${label}. Switch to ${next} theme`}
-        title={`Switch to ${next} theme`}
-        className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-cream text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
-      >
-        <span className="relative grid h-[17px] w-[17px] place-items-center">
-          <Sun
-            size={17}
-            aria-hidden="true"
-            className={`absolute transition-all duration-200 ${
-              resolved === 'light' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'
-            }`}
-          />
-          <Moon
-            size={17}
-            aria-hidden="true"
-            className={`absolute transition-all duration-200 ${
-              resolved === 'dark' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-50 opacity-0'
-            }`}
-          />
-        </span>
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={`Theme: ${label}. Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
+      className="nav-icon"
+    >
+      <span className="relative grid h-[15px] w-[15px] place-items-center">
+        <Sun
+          size={15}
+          aria-hidden="true"
+          className={`absolute transition-all duration-200 ${
+            resolved === 'light' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'
+          }`}
+        />
+        <Moon
+          size={15}
+          aria-hidden="true"
+          className={`absolute transition-all duration-200 ${
+            resolved === 'dark' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-50 opacity-0'
+          }`}
+        />
+      </span>
+    </button>
   );
 }
 
@@ -49,7 +47,7 @@ export function ThemeSwitcher({ className = '' }: { className?: string }) {
     <div
       role="group"
       aria-label="Colour theme"
-      className={`grid grid-cols-2 gap-1 rounded-xl border border-line bg-paper/70 p-1 ${className}`}
+      className={`grid grid-cols-2 gap-px border border-line bg-line ${className}`}
     >
       {options.map((option) => {
         const Icon = option.icon;
@@ -60,11 +58,11 @@ export function ThemeSwitcher({ className = '' }: { className?: string }) {
             type="button"
             onClick={() => setMode(option.value)}
             aria-pressed={checked}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold transition-colors ${
-              checked ? 'bg-cream text-ink shadow-soft' : 'text-muted hover:text-ink'
+            className={`inline-flex items-center justify-center gap-2 bg-paper px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] transition-colors ${
+              checked ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
           >
-            <Icon size={13} aria-hidden="true" />
+            <Icon size={12} aria-hidden="true" />
             {option.label}
           </button>
         );

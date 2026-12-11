@@ -3244,3 +3244,86 @@
     break-inside: avoid;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Portfolio identity — the blog is the same press sheet, not a second product.
+   Colour tokens are re-pointed here so every existing rule follows; only type
+   and the page ground need a small correction for the serif display face.
+   --------------------------------------------------------------------------- */
+
+.blog-shell {
+  --blog-paper: #efeae0;
+  --blog-cream: #f6f2e7;
+  --blog-ink: #16160f;
+  --blog-soft: #3b3a30;
+  --blog-muted: #6b685b;
+  --blog-line: #d7d0c0;
+  --blog-line-strong: #b3aa95;
+  --blog-blue: #a63a20;
+  --blog-purple: #5a4a63;
+  --blog-green: #2f5e52;
+  --blog-orange: #a63a20;
+  --blog-pink: #8a3b4c;
+  background: var(--blog-paper);
+}
+
+html[data-theme='dark'] .blog-shell {
+  --blog-paper: #12120c;
+  --blog-cream: #1a1a12;
+  --blog-ink: #eee9dc;
+  --blog-soft: #c7c1b1;
+  --blog-muted: #98927f;
+  --blog-line: #2c2b21;
+  --blog-line-strong: #454333;
+  --blog-blue: #d9714d;
+  --blog-purple: #a596ae;
+  --blog-green: #6cae97;
+  --blog-orange: #d9714d;
+  --blog-pink: #c48292;
+}
+
+.blog-shell :is(h1, h2, h3, h4) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+}
+
+.blog-shell .blog-eyebrow {
+  letter-spacing: 0.22em;
+}
+
+.blog-shell .blog-post-num,
+.blog-shell .blog-year-label,
+.blog-shell .blog-kicker {
+  font-family: var(--font-mono);
+}
+
+.blog-shell ::selection {
+  background: rgba(166, 58, 32, 0.18);
+}
+
+html[data-theme='dark'] .blog-shell ::selection {
+  background: rgba(217, 113, 77, 0.26);
+}
+
+/* Square the controls so they match the portfolio's hairline language. */
+.blog-shell :is(.blog-search, .blog-filter, .blog-reset, .blog-button, .blog-search-clear) {
+  border-radius: 2px;
+}
+
+/* Category tags are catalogue labels, not colour chips. */
+.blog-shell .blog-category-pill {
+  border-radius: 2px;
+  border-color: var(--blog-line-strong);
+  background: transparent;
+  color: var(--blog-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.blog-shell .blog-category-pill::before {
+  background: var(--blog-line-strong);
+}

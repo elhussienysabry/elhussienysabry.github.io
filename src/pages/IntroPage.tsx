@@ -1,60 +1,88 @@
 import React from 'react';
-import { useTheme } from '@/lib/theme';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { siteConfig } from '@/data/portfolio';
-import './../styles/intro.css';
+import '@/styles/site.css';
 
 /**
- * The story page. It holds the personal narrative that the home page links to.
- * The opening animation lives on the home page (see WelcomeIntro).
+ * The story page. It holds the short version of the narrative and links back
+ * into the portfolio. The opening animation lives on the home page.
  */
 export function IntroPage() {
-  const theme = useTheme();
-
   return (
-    <div className="intro" data-theme={theme}>
-      <div className="intro-sky" aria-hidden="true" />
-      <div className="intro-sun" aria-hidden="true" />
-      <div className="intro-cloud intro-cloud--1" aria-hidden="true" />
-      <div className="intro-cloud intro-cloud--2" aria-hidden="true" />
-      <div className="intro-cloud intro-cloud--3" aria-hidden="true" />
+    <div className="site-root">
+      <div className="site-grain" aria-hidden="true" />
 
-      <div className="intro-content">
-        <p className="intro-eyebrow">{siteConfig.title} · {siteConfig.location}</p>
+      <main className="shell" style={{ paddingBlock: 'clamp(48px, 9vw, 120px)' }}>
+        <div className="hero-top">
+          <span>
+            <span className="dot" aria-hidden="true" />
+            Story · 2026
+          </span>
+          <span>{siteConfig.location}</span>
+        </div>
 
-        <h1 className="intro-name">Elhussieny Sabry</h1>
+        <p className="hero-eyebrow" style={{ marginTop: 40 }}>
+          {siteConfig.title} · Elhussieny Sabry
+        </p>
 
-        <div className="intro-rule" aria-hidden="true" />
+        <h1 className="hero-title" style={{ maxWidth: '16ch' }}>
+          Data systems
+          <br />
+          that <em>hold up.</em>
+        </h1>
 
-        <h2 className="intro-title">
-          Data systems that <em>hold up.</em>
-        </h2>
-
-        <p className="intro-lead">
+        <p className="hero-lede" style={{ maxWidth: '52ch' }}>
           I care about what happens beneath the query. I build pipelines with schema checks,
           idempotent loads and quality gates — and study the database internals that make them
           trustworthy.
         </p>
 
-        <div className="intro-actions">
-          <Link href="/#projects" className="intro-cta intro-cta--primary">
-            Explore my work
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="intro-arrow">
-              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+        <div className="hero-actions">
+          <Link href="/#projects" className="btn btn--ink">
+            Explore the work
+            <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
-          <Link href="/#contact" className="intro-cta intro-cta--ghost">
+          <Link href="/#contact" className="btn btn--line">
             Get in touch
           </Link>
-          <Link href="/" className="intro-cta intro-cta--ghost">
+          <Link href="/" className="link-u">
             Back to the portfolio
           </Link>
         </div>
-      </div>
 
-      <p className="intro-meta">
-        elhussieny.site · pipelines, storage, distributed compute
-      </p>
+        <div className="hero-foot" style={{ marginTop: 56 }}>
+          <div className="hf">
+            <b>09</b>
+            <span>Toolkit layers</span>
+          </div>
+          <div className="hf">
+            <b>14</b>
+            <span>Tools catalogued</span>
+          </div>
+          <div className="hf">
+            <b>05</b>
+            <span>Projects shipped</span>
+          </div>
+          <div className="hf">
+            <b>81</b>
+            <span>Spark lab notebooks</span>
+          </div>
+        </div>
+
+        <p
+          style={{
+            marginTop: 24,
+            fontFamily: 'var(--font-mono)',
+            fontSize: 9,
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: 'var(--color-muted)',
+          }}
+        >
+          elhussieny.site · pipelines, storage, distributed compute
+        </p>
+      </main>
     </div>
   );
 }

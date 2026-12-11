@@ -3,54 +3,53 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 interface SectionProps {
   id: string;
+  index: string;
+  kicker: string;
+  title: React.ReactNode;
+  lede?: React.ReactNode;
+  meta?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
-  label?: string;
-  title?: React.ReactNode;
-  subtitle?: React.ReactNode;
-  align?: 'left' | 'center';
 }
 
-export function Section({ id, children, className = '', label, title, subtitle, align = 'left' }: SectionProps) {
+/**
+ * Section frame: an index, a kicker, a serif title and a right-hand catalogue
+ * note. Every section shares it, so the page reads as one document.
+ */
+export function Section({
+  id,
+  index,
+  kicker,
+  title,
+  lede,
+  meta,
+  children,
+  className = '',
+}: SectionProps) {
   const reduced = useReducedMotion();
 
   return (
-    <section id={id} className={`relative scroll-mt-20 py-20 sm:py-24 lg:py-28 ${className}`}>
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        {(label || title) && (
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 28 }}
-            whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-90px' }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className={`mb-10 sm:mb-14 md:mb-16 ${align === 'center' ? 'text-center' : ''}`}
-          >
-            {label && (
-              <span className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-line bg-cream/80 px-3.5 py-1.5 text-[11px] font-mono font-medium uppercase tracking-[0.16em] text-ink-soft shadow-soft">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-blue" />
-                {label}
-              </span>
-            )}
-            {title && (
-              <h2 className="max-w-4xl text-[2.35rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-ink sm:text-5xl lg:text-[3.9rem]">
-                {title}
-              </h2>
-            )}
-            {subtitle && (
-              <p className={`mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg ${align === 'center' ? 'mx-auto' : ''}`}>
-                {subtitle}
-              </p>
-            )}
-          </motion.div>
-        )}
+    <section id={id} className={`sec ${className}`}>
+      <div className="shell">
+        <motion.header
+          className="sec-head"
+          initial={reduced ? false : { opacity: 0, y: 18 }}
+          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="sec-num">§ {index}</p>
+          <div>
+            <p className="sec-kicker">{kicker}</p>
+            <h2 className="sec-title">{title}</h2>
+            {lede && <p className="sec-lede">{lede}</p>}
+          </div>
+          {meta && <p className="sec-meta">{meta}</p>}
+        </motion.header>
         {children}
       </div>
     </section>
   );
-}
-
-export function AnchorHolder() {
-  return null;
 }
 
 export function FadeInView({
@@ -65,19 +64,19 @@ export function FadeInView({
   direction?: 'up' | 'down' | 'left' | 'right';
 }) {
   const reduced = useReducedMotion();
-  const dirMap = {
-    up: { y: 26 },
-    down: { y: -26 },
-    left: { x: 26 },
-    right: { x: -26 },
+  const offset = {
+    up: { y: 18 },
+    down: { y: -18 },
+    left: { x: 18 },
+    right: { x: -18 },
   };
 
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, ...dirMap[direction] }}
+      initial={reduced ? false : { opacity: 0, ...offset[direction] }}
       whileInView={reduced ? undefined : { opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -85,29 +84,8 @@ export function FadeInView({
   );
 }
 
-export function Card({
-  children,
-  className = '',
-  hover = true,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  hover?: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-[1.75rem] border border-line bg-cream shadow-soft ${
-        hover ? 'transition duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift' : ''
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 export function Badge({
   children,
-  color = '#2f55ff',
   className = '',
 }: {
   children: React.ReactNode;
@@ -116,34 +94,9 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border bg-cream/80 px-2.5 py-1 text-[11px] font-medium text-ink-soft ${className}`}
-      style={{ borderColor: `${color}38` }}
+      className={`inline-flex items-center gap-1.5 border border-line-strong px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted ${className}`}
     >
-      <span className="h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: color }} />
       {children}
     </span>
-  );
-}
-
-export function SectionDivider({ insight }: { insight?: string }) {
-  return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-      <div className="flex flex-col items-center gap-2 py-1">
-        <div className="flex w-full items-center gap-2.5">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-line-strong to-line-strong/40" />
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-blue" />
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-purple" />
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-coral" />
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-orange" />
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-green" />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-line-strong to-line-strong/40" />
-        </div>
-        {insight && (
-          <p className="max-w-md text-center font-serif text-[13px] italic leading-relaxed text-muted">
-            {insight}
-          </p>
-        )}
-      </div>
-    </div>
   );
 }

@@ -9,8 +9,8 @@ import { CertificationsSection } from '@/components/sections/CertificationsSecti
 import { ContactSection } from '@/components/sections/ContactSection';
 import { IntroPage } from '@/pages/IntroPage';
 import { WelcomeIntro } from '@/components/intro/WelcomeIntro';
-import { SectionDivider } from '@/components/ui/Components';
 import { AboutSection } from '@/components/sections/AboutSection';
+import '@/styles/site.css';
 
 const BlogApp = React.lazy(() =>
   import('@/blog/BlogApp').then((module) => ({ default: module.BlogApp })),
@@ -89,23 +89,18 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink selection:bg-accent-blue/20 selection:text-ink">
+    <div className="site-root">
+      <div className="site-grain" aria-hidden="true" />
       <WelcomeIntro />
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <HeroSection />
-        <SectionDivider />
         <AboutSection />
-        <SectionDivider insight="The layers below are the tools behind that work." />
         <SkillsSection />
-        <SectionDivider insight="These tools power the projects below." />
         <ProjectsSection />
-        <SectionDivider />
         <CaseStudiesSection />
-        <SectionDivider insight="Credentials that back the engineering work." />
         <CertificationsSection />
-        <SectionDivider insight="Every technology learned opens the path to the next." />
         <ContactSection />
       </main>
 
