@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { siteConfig } from '@/data/portfolio';
-import { DataStage } from '@/three/monolith/DataStage';
+import { InfraStage } from '@/three/hero/InfraStage';
 import '@/styles/site.css';
 
 const tools = [
@@ -142,7 +142,7 @@ export function HeroSection() {
             transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <motion.div style={{ y: stageShift }}>
-              <DataStage />
+              <InfraStage />
             </motion.div>
           </motion.div>
         </div>

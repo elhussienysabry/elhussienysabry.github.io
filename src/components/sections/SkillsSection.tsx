@@ -17,7 +17,7 @@ export function SkillsSection() {
           Tools I use, <em>and why.</em>
         </>
       }
-      lede="Nine layers of one data ecosystem, from ingestion to serving. Open a layer to read the technologies and what each one actually does."
+      lede="Nine layers of one data ecosystem, from ingestion to serving. Scroll to travel the stack, then hover or click a technology on the model to read its role."
       meta={
         <>
           {String(toolkitLayers.length).padStart(2, '0')} layers
