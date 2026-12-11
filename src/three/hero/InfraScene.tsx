@@ -437,11 +437,11 @@ function Rig({
     look.current.lerp(desiredLook, 1 - Math.exp(-3.2 * delta));
 
     const scroll = scrollRef.current;
-    const distance = (focus ? 0.66 : 1) * (compact ? 1.16 : 1);
+    const distance = (focus ? 0.72 : 1) * (compact ? 1.12 : 1);
     const offset = new THREE.Vector3(
-      (compact ? 0.7 : 1.15) + pointer.x * 0.5,
-      (compact ? 1.5 : 1.75) - pointer.y * 0.34 + scroll * 0.9,
-      (compact ? 9.4 : 8.5) + scroll * 1.5 + orbit.current.x * 2.4,
+      (compact ? 0.55 : 0.95) + pointer.x * 0.4,
+      (compact ? 1.45 : 1.7) - pointer.y * 0.3 + scroll * 0.8,
+      (compact ? 10.8 : 10.6) + scroll * 1.4 + orbit.current.x * 2.2,
     );
     offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbit.current.y + pointer.x * 0.12);
 
@@ -510,7 +510,7 @@ export function InfraScene({
       dpr={[1, lowPower ? 1.3 : 1.75]}
       shadows={false}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.05 }}
-      camera={{ position: [2.1, 2.3, 8.6], fov: 38, near: 0.1, far: 60 }}
+      camera={{ position: [2.1, 2.3, 10.2], fov: 36, near: 0.1, far: 60 }}
       frameloop={paused ? 'never' : 'always'}
       style={{ touchAction: 'pan-y' }}
       onPointerMissed={() => onSelect(null)}
