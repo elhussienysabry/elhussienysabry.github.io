@@ -17,7 +17,24 @@ export function ToolkitIndex() {
   };
 
   return (
-    <div className="tki">
+    <div className="tki-layout">
+      <aside className="tki-tower" aria-hidden="true">
+        <div className="tki-tower-inner">
+          {toolkitLayers.map((layer, index) => (
+            <span
+              key={layer.id}
+              className="tki-tower-plate"
+              data-on={openId === layer.id ? 'true' : 'false'}
+              style={{ '--i': index } as React.CSSProperties}
+            >
+              <i>{layer.number}</i>
+            </span>
+          ))}
+        </div>
+        <p className="tki-tower-label">{toolkitLayers.length} layers · exploded view</p>
+      </aside>
+
+      <div className="tki">
       {toolkitLayers.map((layer) => {
         const techs = layerTechs(layer);
         const open = openId === layer.id;
@@ -89,7 +106,8 @@ export function ToolkitIndex() {
             </div>
           </div>
         );
-      })}
+        })}
+      </div>
     </div>
   );
 }

@@ -3283,10 +3283,10 @@ html[data-theme='dark'] .blog-shell {
 }
 
 .blog-shell :is(h1, h2, h3, h4) {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.022em;
-  line-height: 1.04;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
 }
 
 .blog-shell .blog-eyebrow {
@@ -3326,4 +3326,18 @@ html[data-theme='dark'] .blog-shell ::selection {
 
 .blog-shell .blog-category-pill::before {
   background: var(--blog-line-strong);
+}
+
+/* Square the archive surfaces: hairline plates, not rounded cards. */
+.blog-shell :is(.blog-card, .blog-card-media, .blog-card-media img, .blog-post, .blog-empty, .blog-article-hero, .blog-article-cover) {
+  border-radius: 2px;
+}
+
+.blog-shell .blog-card {
+  border-color: var(--blog-line);
+  background: var(--blog-cream);
+}
+
+.blog-shell .blog-card:hover {
+  border-color: var(--blog-line-strong);
 }

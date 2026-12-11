@@ -13,8 +13,9 @@ interface SectionProps {
 }
 
 /**
- * Section frame: an index, a kicker, a serif title and a right-hand catalogue
- * note. Every section shares it, so the page reads as one document.
+ * Section frame: an index, a kicker, a display title and a catalogue note.
+ * The title rises out of a mask when the header enters the viewport. Variants
+ * live on the header, because a clipped child never reports an intersection.
  */
 export function Section({
   id,
@@ -33,18 +34,58 @@ export function Section({
       <div className="shell">
         <motion.header
           className="sec-head"
-          initial={reduced ? false : { opacity: 0, y: 18 }}
-          whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+          initial={reduced ? false : 'hidden'}
+          whileInView={reduced ? undefined : 'show'}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="sec-num">§ {index}</p>
+          <motion.p
+            className="sec-num"
+            variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } }}
+          >
+            § {index}
+          </motion.p>
           <div>
-            <p className="sec-kicker">{kicker}</p>
-            <h2 className="sec-title">{title}</h2>
-            {lede && <p className="sec-lede">{lede}</p>}
+            <motion.p
+              className="sec-kicker"
+              variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } }}
+            >
+              {kicker}
+            </motion.p>
+            <h2 className="sec-title">
+              <span className="sec-title-in">
+                <motion.span
+                  variants={{
+                    hidden: { y: '105%' },
+                    show: {
+                      y: '0%',
+                      transition: { duration: 0.95, ease: [0.16, 1, 0.3, 1] },
+                    },
+                  }}
+                >
+                  {title}
+                </motion.span>
+              </span>
+            </h2>
+            {lede && (
+              <motion.p
+                className="sec-lede"
+                variants={{
+                  hidden: { opacity: 0, y: 10 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.12 } },
+                }}
+              >
+                {lede}
+              </motion.p>
+            )}
           </div>
-          {meta && <p className="sec-meta">{meta}</p>}
+          {meta && (
+            <motion.p
+              className="sec-meta"
+              variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6, delay: 0.1 } } }}
+            >
+              {meta}
+            </motion.p>
+          )}
         </motion.header>
         {children}
       </div>

@@ -13,8 +13,8 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #efeae0;
-  color: #16160f;
+  background: var(--color-paper, #efeae0);
+  color: var(--color-ink, #16160f);
   cursor: pointer;
 }
 
@@ -35,7 +35,7 @@
     radial-gradient(circle at 72% 22%, rgba(166, 58, 32, 0.09), rgba(166, 58, 32, 0) 52%),
     radial-gradient(circle at 22% 30%, rgba(47, 94, 82, 0.07), rgba(47, 94, 82, 0) 50%),
     radial-gradient(ellipse 90% 70% at 50% 110%, rgba(22, 22, 15, 0.1), rgba(22, 22, 15, 0) 70%),
-    #efeae0;
+    var(--color-paper, #efeae0);
 }
 
 .wi-night::after {
@@ -113,13 +113,14 @@
 
 .wi-name {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(2.4rem, 9vw, 7.4rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   white-space: nowrap;
-  color: #16160f;
+  color: var(--color-ink, #16160f);
   will-change: transform;
   animation: wi-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
@@ -228,7 +229,8 @@
 @media (max-width: 640px) {
   .wi-name {
     white-space: normal;
-    line-height: 1.05;
+    line-height: 1.02;
+    font-size: clamp(2.6rem, 12vw, 4.6rem);
   }
 
   .wi .wi-skip {
