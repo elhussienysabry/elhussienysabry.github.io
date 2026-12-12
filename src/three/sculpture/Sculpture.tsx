@@ -338,16 +338,17 @@ function Scene({
     <Canvas
       dpr={[1, compact ? 1.2 : 1.7]}
       shadows={false}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.05 }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.15 }}
       camera={{ position: [0, 0.35, kind === 'engine' ? 5.4 : 6], fov: kind === 'engine' ? 32 : 34 }}
       frameloop={paused ? 'never' : 'always'}
       style={{ touchAction: 'pan-y', pointerEvents: 'auto' }}
       onPointerMissed={() => onHover(null)}
     >
-      <Env intensity={1.25} />
-      <hemisphereLight args={['#e6f7fb', '#2a2a22', 1]} />
-      <directionalLight position={[3, 5, 4]} intensity={2} color="#ffffff" />
-      <directionalLight position={[-4, 2, -3]} intensity={1.2} color="#a9d8e4" />
+      <Env intensity={1.1} />
+      <hemisphereLight args={['#8ca6b8', '#101419', 0.8]} />
+      <directionalLight position={[3, 5, 4]} intensity={2.2} color="#e8edf2" />
+      <directionalLight position={[-4, 2, -3]} intensity={1.4} color="#8ca6b8" />
+      <pointLight position={[1.6, 0.4, 2.6]} intensity={4.5} distance={8} color="#c5a875" />
       <AnimatedGroup kind={kind} hovered={hovered} onHover={onHover} />
     </Canvas>
   );
@@ -369,13 +370,19 @@ export function Sculpture({
 
   return (
     <div className={`sculpture ${className}`} ref={ref} aria-hidden="true">
-      {live ? (
+      {live && inView ? (
         <div className="sculpture-canvas">
           <Suspense fallback={null}>
-            <Scene kind={kind} hovered={hovered} onHover={setHovered} paused={!inView} compact={compact} />
+            <Scene kind={kind} hovered={hovered} onHover={setHovered} paused={false} compact={compact} />
           </Suspense>
         </div>
-      ) : null}
+      ) : (
+        <div className="artifact-fallback" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
       <p className="sculpture-caption" data-on={caption ? 'true' : 'false'}>
         {caption ??
           (kind === 'engine'

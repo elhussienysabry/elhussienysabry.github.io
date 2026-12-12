@@ -42,7 +42,7 @@ export function TrajectorySection() {
     <section id="trajectory" className="traj">
       <div className="shell">
         <header className="traj-head">
-          <p className="traj-num">§ 03</p>
+          <p className="traj-num">§ 02</p>
           <div className="traj-intro">
             <p className="traj-kicker">Trajectory</p>
             <h2 className="traj-title">

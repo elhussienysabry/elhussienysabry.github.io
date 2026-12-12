@@ -30,6 +30,14 @@ const principles = [
   },
 ];
 
+/* One row = one business question and the engineering answer to it. Every
+   answer is already described in the principles above; nothing is invented. */
+const bridge = [
+  { question: 'A number looks wrong', answer: 'Quality gates before publish' },
+  { question: 'A backfill must be safe', answer: 'Idempotent loads and dedup' },
+  { question: 'A report must be explained', answer: 'Tests, docs and lineage' },
+];
+
 const facts = [
   { value: '03', label: 'Year of study' },
   { value: '05', label: 'End-to-end projects' },
@@ -114,6 +122,22 @@ export function AboutSection() {
                     <h4>{item.title}</h4>
                     <p>{item.body}</p>
                   </div>
+                </div>
+              ))}
+            </div>
+          </FadeInView>
+
+          <FadeInView delay={0.14}>
+            <div className="about-bridge">
+              <div className="about-bridge-head">
+                <span>Business question</span>
+                <span>Data system</span>
+              </div>
+              {bridge.map((row) => (
+                <div className="about-bridge-row" key={row.question}>
+                  <span>{row.question}</span>
+                  <i aria-hidden="true" />
+                  <span>{row.answer}</span>
                 </div>
               ))}
             </div>

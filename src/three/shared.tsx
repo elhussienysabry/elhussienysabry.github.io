@@ -7,26 +7,28 @@ import { makeGlowTexture, makeTagTexture } from './textures';
  * Shared 3D parts for the free-standing scenes: nameplates, data paths,
  * travelling points, the selection halo and the soft ground glow.
  *
- * The palette is cool on purpose. The page is warm paper and oxide red; the
- * objects are smoked glass, chrome and a controlled cyan signal, so they read
- * as a different material world sitting on the same sheet.
+ * One material system for the whole site: brushed aluminium, smoked glass and
+ * a silver-blue edge light, with muted gold for the one selected mark. Nothing
+ * in a scene may use a colour outside the page palette.
  */
 
-export const CYAN = '#7fe3f2';
-export const ICE = '#cfeef4';
-export const BLUE = '#4a8fd8';
-export const CHROME = '#e8f1f3';
-export const DARK = '#1d2224';
-export const BONE = '#efe9d9';
+export const CYAN = '#8ca6b8';
+export const ICE = '#e8edf2';
+export const BLUE = '#263746';
+export const CHROME = '#dde6ee';
+export const DARK = '#1b2430';
+export const BONE = '#e8edf2';
+export const GOLD = '#c5a875';
+export const STEEL = '#263746';
 
 /* -------------------------------------------------------------------------- */
 /* Materials                                                                  */
 /* -------------------------------------------------------------------------- */
 
 export function GlassMat({
-  tone = ICE,
-  opacity = 0.24,
-  roughness = 0.06,
+  tone = CYAN,
+  opacity = 0.26,
+  roughness = 0.08,
 }: {
   tone?: string;
   opacity?: number;
@@ -35,31 +37,38 @@ export function GlassMat({
   return (
     <meshPhysicalMaterial
       color={tone}
-      metalness={0.06}
+      metalness={0.14}
       roughness={roughness}
       transparent
       opacity={opacity}
       clearcoat={1}
-      clearcoatRoughness={0.05}
-      envMapIntensity={2.4}
+      clearcoatRoughness={0.08}
+      envMapIntensity={1.4}
       side={THREE.DoubleSide}
       depthWrite={false}
     />
   );
 }
 
-export function ChromeMat({ tone = CHROME, roughness = 0.1 }: { tone?: string; roughness?: number }) {
-  return <meshStandardMaterial color={tone} metalness={1} roughness={roughness} envMapIntensity={1.8} />;
+/** Brushed aluminium: a wide, soft highlight rather than a mirror. */
+export function ChromeMat({ tone = CHROME, roughness = 0.2 }: { tone?: string; roughness?: number }) {
+  return <meshStandardMaterial color={tone} metalness={1} roughness={roughness} envMapIntensity={1.5} />;
 }
 
-export function DarkMat({ tone = DARK, roughness = 0.3 }: { tone?: string; roughness?: number }) {
-  return <meshStandardMaterial color={tone} metalness={0.9} roughness={roughness} envMapIntensity={1.3} />;
+/** Dark anodised steel for plinths and undersides. */
+export function DarkMat({ tone = '#2a3b4b', roughness = 0.38 }: { tone?: string; roughness?: number }) {
+  return <meshStandardMaterial color={tone} metalness={0.7} roughness={roughness} envMapIntensity={1.1} />;
 }
 
 export function SignalMat({ tone = CYAN, opacity = 1 }: { tone?: string; opacity?: number }) {
   return (
     <meshBasicMaterial color={tone} transparent opacity={opacity} toneMapped={false} depthWrite={false} />
   );
+}
+
+/** The single gold mark in a scene. Use it once per object, never as a fill. */
+export function GoldMat({ opacity = 1 }: { opacity?: number }) {
+  return <meshBasicMaterial color={GOLD} transparent opacity={opacity} toneMapped={false} depthWrite={false} />;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -92,7 +101,7 @@ export function Tag({
   if (!texture) return null;
 
   return (
-    <sprite ref={ref} position={position} scale={[1.5 * scale, 0.296 * scale, 1]} renderOrder={20}>
+    <sprite ref={ref} position={position} scale={[1.7 * scale, 0.336 * scale, 1]} renderOrder={20}>
       <spriteMaterial map={texture} transparent depthTest={false} depthWrite={false} toneMapped={false} />
     </sprite>
   );

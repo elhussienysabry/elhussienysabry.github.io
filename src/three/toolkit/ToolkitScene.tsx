@@ -372,7 +372,7 @@ function TechItem({
           onSelect(selected === item.name ? null : item.name);
         }}
       >
-        <group scale={1.5}>
+        <group scale={1.18}>
           <Art kind={item.kind} active={active} />
         </group>
         {active ? <Tag code="TECH" label={short.toUpperCase()} position={[0, 0.62, 0]} scale={0.62} /> : null}
@@ -398,7 +398,7 @@ function DockNode({
 }) {
   const outline = useRef<THREE.LineBasicMaterial>(null);
   const glow = useRef<THREE.MeshBasicMaterial>(null);
-  const grid = useMemo(() => makeGridTexture(10, 'rgba(207, 238, 244, 0.16)', false), []);
+  const grid = useMemo(() => makeGridTexture(10, 'rgba(140, 166, 184, 0.22)', false), []);
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(2.1, 0.05, 2.1)), []);
 
   useFrame((_, delta) => {
@@ -429,7 +429,7 @@ function DockNode({
         <lineBasicMaterial ref={outline} color={CYAN} transparent opacity={0.24} />
       </lineSegments>
 
-      <Tag code={dock.number} label={dock.short.toUpperCase()} position={[-0.55, 0.26, 0.98]} scale={0.55} dim={!active} />
+      <Tag code={dock.number} label={dock.short.toUpperCase()} position={[-0.62, 0.24, 1.02]} scale={0.4} dim={!active} />
 
       {dock.items.map((item) => (
         <TechItem
@@ -543,7 +543,7 @@ function Rig({
     const targetY = dockY + (compact ? -0.5 : -0.16);
     look.current.lerp(new THREE.Vector3(0, targetY, 0), 1 - Math.exp(-3.4 * delta));
 
-    const distance = THREE.MathUtils.lerp(compact ? 8.6 : 9.6, 7.6, zoom);
+    const distance = THREE.MathUtils.lerp(compact ? 9 : 9.4, 8.2, zoom);
     const offset = new THREE.Vector3(
       (compact ? 1.9 : 2.3) + state.pointer.x * 0.34,
       (compact ? 0.9 : 0.7) - state.pointer.y * 0.22,
@@ -568,10 +568,11 @@ function Lights() {
   });
   return (
     <>
-      <hemisphereLight args={['#dff4f8', '#2a2a22', 0.9]} />
-      <directionalLight position={[5, 7, 6]} intensity={2.2} color="#ffffff" />
-      <directionalLight position={[-5, 3, -5]} intensity={1.4} color="#a9d8e4" />
-      <pointLight ref={sweep} color={CYAN} intensity={20} distance={16} decay={2} />
+      <hemisphereLight args={['#8ca6b8', '#101419', 0.7]} />
+      <directionalLight position={[5, 7, 6]} intensity={2.4} color="#e8edf2" />
+      <directionalLight position={[-5, 3, -5]} intensity={1.5} color="#8ca6b8" />
+      <pointLight ref={sweep} color={CYAN} intensity={14} distance={16} decay={2} />
+      <pointLight position={[2.6, 0.8, 3]} color="#c5a875" intensity={8} distance={11} decay={2} />
     </>
   );
 }
@@ -604,13 +605,13 @@ export function ToolkitScene({
     <Canvas
       dpr={[1, compact ? 1.25 : 1.7]}
       shadows={false}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.05 }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.15 }}
       camera={{ position: [4.6, 1.2, 12.2], fov: 34, near: 0.1, far: 60 }}
       frameloop={paused ? 'never' : 'always'}
       style={{ touchAction: 'pan-y' }}
       onPointerMissed={() => onSelect(null)}
     >
-      <Env intensity={1.15} />
+      <Env intensity={1.3} />
       <Lights />
       <Rig docks={DOCKS} active={active} compact={compact} scrollRef={scrollRef} />
       <Spine docks={DOCKS} />

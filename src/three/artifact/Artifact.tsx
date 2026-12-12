@@ -1,9 +1,9 @@
 import React, { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { CYAN, ChromeMat, DarkMat, GlassMat, GroundGlow, SignalMat } from '../shared';
+import { CYAN, ChromeMat, DarkMat, GOLD, GlassMat, GoldMat, GroundGlow, ICE, SignalMat } from '../shared';
 import { Env } from '../field/env';
-import { useField } from '../field/useField';
+import { useField, useScrollProgress } from '../field/useField';
 
 /**
  * Small free-standing objects that belong to the page composition.
@@ -62,12 +62,12 @@ function Rod({
 
 /** Smoked glass for the page objects: less mirror than the hero, so the
  *  object reads as a material on paper instead of a bright plastic toy. */
-function Smoke({ opacity = 0.4 }: { opacity?: number }) {
+function Smoke({ opacity = 0.46 }: { opacity?: number }) {
   return (
     <meshPhysicalMaterial
-      color="#7f9aa0"
-      metalness={0.18}
-      roughness={0.18}
+      color="#93aebe"
+      metalness={0.26}
+      roughness={0.1}
       transparent
       opacity={opacity}
       clearcoat={0.6}
@@ -376,12 +376,16 @@ function BTree() {
           <group key={`${level}-${x}`} position={[x, y, (i % 2) * 0.16 - 0.08]}>
             <mesh>
               <boxGeometry args={[keys[level], keys[level] * 0.52, keys[level] * 0.62]} />
-              <DarkMat roughness={0.3} />
+              <Smoke opacity={0.52} />
             </mesh>
-            <Edges size={[keys[level], keys[level] * 0.52, keys[level] * 0.62]} opacity={0.95} />
+            <mesh position={[0, -keys[level] * 0.255, 0]}>
+              <boxGeometry args={[keys[level] * 0.9, keys[level] * 0.04, keys[level] * 0.54]} />
+              <ChromeMat roughness={0.16} />
+            </mesh>
+            <Edges size={[keys[level], keys[level] * 0.52, keys[level] * 0.62]} opacity={0.9} />
             <mesh position={[0, keys[level] * 0.27, 0]}>
-              <boxGeometry args={[keys[level] * 0.72, 0.004, keys[level] * 0.04]} />
-              <SignalMat opacity={0.85} />
+              <boxGeometry args={[keys[level] * 0.72, 0.006, keys[level] * 0.05]} />
+              <GoldMat opacity={0.8} />
             </mesh>
           </group>
         )),
@@ -423,30 +427,34 @@ function Signal() {
   const group = useRef<THREE.Group>(null);
 
   useFrame((state) => {
-    if (group.current) group.current.rotation.y = state.clock.elapsedTime * 0.08;
+    if (group.current) group.current.rotation.y = state.clock.elapsedTime * 0.06;
   });
 
   return (
     <group ref={group} rotation={[0.28, 0, 0]}>
       <mesh>
+        <sphereGeometry args={[1.02, 48, 32]} />
+        <Smoke opacity={0.28} />
+      </mesh>
+      <mesh>
         <sphereGeometry args={[1.05, 18, 12]} />
-        <meshBasicMaterial color={CYAN} wireframe transparent opacity={0.22} toneMapped={false} />
+        <meshBasicMaterial color={ICE} wireframe transparent opacity={0.42} toneMapped={false} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[1.05, 0.004, 6, 128]} />
-        <SignalMat opacity={0.5} />
+        <torusGeometry args={[1.06, 0.006, 8, 128]} />
+        <ChromeMat roughness={0.14} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0.7, 0]}>
-        <torusGeometry args={[1.05, 0.004, 6, 128]} />
-        <SignalMat opacity={0.28} />
+        <torusGeometry args={[1.06, 0.004, 6, 128]} />
+        <SignalMat opacity={0.5} />
       </mesh>
       <mesh position={[0.58, 0.62, 0.6]}>
-        <sphereGeometry args={[0.06, 20, 20]} />
-        <SignalMat />
+        <sphereGeometry args={[0.055, 20, 20]} />
+        <GoldMat />
       </mesh>
       <mesh position={[0.58, 0.62, 0.6]}>
-        <sphereGeometry args={[0.18, 20, 20]} />
-        <meshBasicMaterial color={CYAN} transparent opacity={0.12} toneMapped={false} />
+        <sphereGeometry args={[0.2, 20, 20]} />
+        <meshBasicMaterial color={GOLD} transparent opacity={0.12} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -472,7 +480,7 @@ const CAMERA: Record<ArtifactKind, { position: [number, number, number]; fov: nu
   signal: { position: [0, 0.2, 5.4], fov: 30 },
 };
 
-function Spinner({ kind }: { kind: ArtifactKind }) {
+function Spinner({ kind, scroll }: { kind: ArtifactKind; scroll: React.MutableRefObject<number> }) {
   const group = useRef<THREE.Group>(null);
   const { pointer } = useThree();
   const Object = OBJECTS[kind];
@@ -482,7 +490,7 @@ function Spinner({ kind }: { kind: ArtifactKind }) {
     const t = state.clock.elapsedTime;
     group.current.rotation.y = THREE.MathUtils.damp(
       group.current.rotation.y,
-      Math.sin(t * 0.22) * 0.16 + pointer.x * 0.28,
+      Math.sin(t * 0.22) * 0.16 + pointer.x * 0.28 + scroll.current * 0.32,
       3,
       delta,
     );
@@ -503,22 +511,34 @@ function Spinner({ kind }: { kind: ArtifactKind }) {
   );
 }
 
-function Scene({ kind, paused, compact }: { kind: ArtifactKind; paused: boolean; compact: boolean }) {
+function Scene({
+  kind,
+  paused,
+  compact,
+  scroll,
+}: {
+  kind: ArtifactKind;
+  paused: boolean;
+  compact: boolean;
+  scroll: React.MutableRefObject<number>;
+}) {
   const camera = CAMERA[kind];
 
   return (
     <Canvas
       dpr={[1, compact ? 1.15 : 1.6]}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.06 }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.2 }}
       camera={camera}
       frameloop={paused ? 'never' : 'always'}
       style={{ touchAction: 'pan-y', pointerEvents: 'auto' }}
     >
-      <Env intensity={1.3} />
-      <hemisphereLight args={['#eef8fb', '#2b2a22', 1.1]} />
-      <directionalLight position={[3.5, 5, 4]} intensity={2.2} />
-      <directionalLight position={[-4, 1.5, -3]} intensity={1.1} color="#a9d8e4" />
-      <Spinner kind={kind} />
+      <Env intensity={1.4} />
+      <hemisphereLight args={['#8ca6b8', '#101419', 1]} />
+      <directionalLight position={[3.5, 5, 4]} intensity={2.8} color="#e8edf2" />
+      <directionalLight position={[-4, 1.5, -3]} intensity={1.8} color="#8ca6b8" />
+      <directionalLight position={[0, 0.5, 6]} intensity={1} color="#e8edf2" />
+      <pointLight position={[1.4, -0.4, 3]} intensity={6} distance={9} color="#c5a875" />
+      <Spinner kind={kind} scroll={scroll} />
     </Canvas>
   );
 }
@@ -534,16 +554,23 @@ export function Artifact({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { live, inView, compact } = useField(ref);
+  const scroll = useScrollProgress(ref);
 
   return (
     <div className={`artifact artifact--${kind} ${className}`} ref={ref} aria-hidden="true">
-      {live ? (
+      {live && inView ? (
         <div className="artifact-canvas">
           <Suspense fallback={null}>
-            <Scene kind={kind} paused={!inView} compact={compact} />
+            <Scene kind={kind} paused={false} compact={compact} scroll={scroll} />
           </Suspense>
         </div>
-      ) : null}
+      ) : (
+        <div className={`artifact-fallback artifact-fallback--${kind}`}>
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
       {caption ? <p className="artifact-caption">{caption}</p> : null}
     </div>
   );

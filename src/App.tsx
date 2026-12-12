@@ -12,6 +12,7 @@ import { WelcomeIntro } from '@/components/intro/WelcomeIntro';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { TrajectorySection } from '@/components/sections/TrajectorySection';
 import '@/styles/site.css';
+import '@/styles/digital.css';
 
 const BlogApp = React.lazy(() =>
   import('@/blog/BlogApp').then((module) => ({ default: module.BlogApp })),

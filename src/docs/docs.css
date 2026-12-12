@@ -3566,3 +3566,78 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   One palette with the portfolio. The documentation keeps its layout and its
+   dense reading rhythm; colour comes from the same six tokens as the site.
+   --------------------------------------------------------------------------- */
+
+.spark-docs,
+.spark-docs[data-theme='dark'] {
+  --sdoc-bg: #15191f;
+  --sdoc-bg-soft: #101419;
+  --sdoc-panel: #1a222b;
+  --sdoc-panel-2: #1b2430;
+  --sdoc-border: rgba(140, 166, 184, 0.16);
+  --sdoc-border-strong: rgba(140, 166, 184, 0.32);
+  --sdoc-text: #e8edf2;
+  --sdoc-text-2: #b7c3cf;
+  --sdoc-muted: #929da8;
+  --sdoc-faint: #74828f;
+  --sdoc-accent: #8ca6b8;
+  --sdoc-accent-2: #c5a875;
+  --sdoc-accent-contrast: #15191f;
+  --sdoc-accent-soft: rgba(140, 166, 184, 0.12);
+  --sdoc-green: #8ca6b8;
+  --sdoc-green-soft: rgba(140, 166, 184, 0.12);
+  --sdoc-amber: #c5a875;
+  --sdoc-amber-soft: rgba(197, 168, 117, 0.12);
+  --sdoc-red: #c5a875;
+  --sdoc-red-soft: rgba(197, 168, 117, 0.1);
+  --sdoc-purple: #8ca6b8;
+  --sdoc-purple-soft: rgba(140, 166, 184, 0.12);
+  --sdoc-code-bg: #0f1419;
+  --sdoc-code-bar: #1a222b;
+  --sdoc-code-border: rgba(140, 166, 184, 0.2);
+  --sdoc-code-text: #e8edf2;
+  --sdoc-code-muted: #929da8;
+  background: var(--sdoc-bg);
+  color: var(--sdoc-text);
+  color-scheme: dark;
+}
+
+
+/* Light mode: the documentation on the same ivory and steel system. */
+html[data-theme='light'] .spark-docs,
+html[data-theme='light'] .spark-docs[data-theme='light'] {
+  --sdoc-bg: #eef1f4;
+  --sdoc-bg-soft: #e7ecf1;
+  --sdoc-panel: #ffffff;
+  --sdoc-panel-2: #f5f8fa;
+  --sdoc-border: rgba(21, 25, 31, 0.14);
+  --sdoc-border-strong: rgba(21, 25, 31, 0.28);
+  --sdoc-text: #15191f;
+  --sdoc-text-2: #3b4b59;
+  --sdoc-muted: #5d6d7a;
+  --sdoc-faint: #6f7d8a;
+  --sdoc-accent: #42606f;
+  --sdoc-accent-2: #8a6a32;
+  --sdoc-accent-contrast: #ffffff;
+  --sdoc-accent-soft: rgba(66, 96, 111, 0.1);
+  --sdoc-green: #42606f;
+  --sdoc-green-soft: rgba(66, 96, 111, 0.1);
+  --sdoc-amber: #8a6a32;
+  --sdoc-amber-soft: rgba(138, 106, 50, 0.1);
+  --sdoc-red: #8a6a32;
+  --sdoc-red-soft: rgba(138, 106, 50, 0.08);
+  --sdoc-purple: #42606f;
+  --sdoc-purple-soft: rgba(66, 96, 111, 0.1);
+  --sdoc-code-bg: #f6f8fa;
+  --sdoc-code-bar: #e9eef2;
+  --sdoc-code-border: rgba(21, 25, 31, 0.16);
+  --sdoc-code-text: #15191f;
+  --sdoc-code-muted: #5d6d7a;
+  background: var(--sdoc-bg);
+  color: var(--sdoc-text);
+  color-scheme: light;
+}

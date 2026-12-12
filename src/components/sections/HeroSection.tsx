@@ -29,7 +29,7 @@ const figures = [
   { value: '81', label: 'Spark notebooks' },
 ];
 
-const lines = ['Data systems', 'that hold up.'];
+const lines = ['Data systems', 'built for business.'];
 
 export function HeroSection() {
   const reduced = useReducedMotion();
@@ -55,7 +55,7 @@ export function HeroSection() {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
               <span aria-hidden="true">01</span>
-              Elhussieny Sabry — {siteConfig.title}
+              Technology meets business
             </motion.p>
 
             <h1 className="hero-title">
@@ -75,7 +75,7 @@ export function HeroSection() {
                       line
                     ) : (
                       <>
-                        that <em>hold up.</em>
+                        built for <em>business.</em>
                       </>
                     )}
                   </motion.span>
@@ -89,8 +89,9 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
             >
-              I build pipelines with schema checks, idempotent loads and quality gates — and I
-              study the database internals that make them trustworthy.
+              I build pipelines with schema checks, idempotent loads and quality gates. I also
+              study the database internals that make them trustworthy — and the business question
+              behind every table.
             </motion.p>
 
             <motion.div

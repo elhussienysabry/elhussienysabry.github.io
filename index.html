@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
 
     <!-- Apply the saved theme before first paint so the wrong theme never flashes.
-         Light is the default. Only a saved choice of dark switches the first paint. -->
+         Dark is the default; a saved choice of light is painted first. -->
     <script>
       (function () {
         var root = document.documentElement;
-        var resolved = 'light';
+        var resolved = 'dark';
         try {
           var stored = window.localStorage.getItem('es-theme');
-          if (stored === 'dark') resolved = 'dark';
+          if (stored === 'light' || stored === 'dark') resolved = stored;
         } catch (error) {
-          resolved = 'light';
+          resolved = 'dark';
         }
         root.setAttribute('data-theme', resolved);
         root.style.colorScheme = resolved;
@@ -24,8 +24,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#efeae0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#15191f" />
+    <meta name="color-scheme" content="dark" />
 
     <title>Elhussieny Sabry</title>
 

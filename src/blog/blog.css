@@ -3341,3 +3341,141 @@ html[data-theme='dark'] .blog-shell ::selection {
 .blog-shell .blog-card:hover {
   border-color: var(--blog-line-strong);
 }
+
+/* ---------------------------------------------------------------------------
+   Digital intelligence tone for the research notebook. The blog keeps its
+   editorial layout; only the palette changes, so both theme modes stay on the
+   same charcoal, steel, silver and gold system as the portfolio.
+   --------------------------------------------------------------------------- */
+
+html[data-theme='dark'] .blog-shell {
+  --blog-paper: #15191f;
+  --blog-paper-deep: #101419;
+  --blog-cream: #1a222b;
+  --blog-ink: #e8edf2;
+  --blog-soft: #b7c3cf;
+  --blog-muted: #929da8;
+  --blog-line: rgba(140, 166, 184, 0.16);
+  --blog-line-strong: rgba(140, 166, 184, 0.32);
+  --blog-blue: #8ca6b8;
+  --blog-purple: #8ca6b8;
+  --blog-green: #8ca6b8;
+  --blog-orange: #c5a875;
+  --blog-pink: #929da8;
+  background:
+    radial-gradient(1200px 600px at 82% -10%, rgba(140, 166, 184, 0.1), transparent 65%),
+    radial-gradient(900px 500px at 5% 8%, rgba(38, 55, 70, 0.35), transparent 60%),
+    var(--blog-paper);
+  color: var(--blog-ink);
+}
+
+html[data-theme='dark'] .blog-shell ::selection {
+  background: rgba(197, 168, 117, 0.26);
+  color: #f2f6fa;
+}
+
+/* Diagram fills: steel plates with silver rules, not paper cards. */
+html[data-theme='dark'] .blog-shell .dg-box,
+html[data-theme='dark'] .blog-shell .dg-center {
+  fill: #1b2430;
+  stroke: #3e5568;
+}
+
+html[data-theme='dark'] .blog-shell .dg-chip,
+html[data-theme='dark'] .blog-shell .dg-band {
+  fill: #151b22;
+  stroke: #2c3d4c;
+}
+
+html[data-theme='dark'] .blog-shell .dg-layer-green,
+html[data-theme='dark'] .blog-shell .dg-box-green,
+html[data-theme='dark'] .blog-shell .dg-layer-orange,
+html[data-theme='dark'] .blog-shell .dg-box-warm,
+html[data-theme='dark'] .blog-shell .dg-header-blue,
+html[data-theme='dark'] .blog-shell .dg-box-accent {
+  fill: #22303d;
+  stroke: #3e5568;
+}
+
+/* Filter chips: steel glass, one gold dot per category. */
+html[data-theme='dark'] .blog-shell .blog-filter {
+  background: rgba(38, 55, 70, 0.3);
+  border-color: rgba(140, 166, 184, 0.2);
+  color: #b7c3cf;
+}
+
+html[data-theme='dark'] .blog-shell .blog-filter.is-active {
+  background: #e8edf2;
+  border-color: #e8edf2;
+  color: #15191f;
+}
+
+html[data-theme='dark'] .blog-shell .blog-filter.is-active > span:last-child {
+  color: rgba(21, 25, 31, 0.55);
+}
+
+
+/* Light mode: Silver Ivory notebook. */
+html[data-theme='light'] .blog-shell {
+  --blog-paper: #eef1f4;
+  --blog-paper-deep: #e4e9ee;
+  --blog-cream: #ffffff;
+  --blog-ink: #15191f;
+  --blog-soft: #3b4b59;
+  --blog-muted: #5d6d7a;
+  --blog-line: #d5dde4;
+  --blog-line-strong: #b9c6d0;
+  --blog-blue: #42606f;
+  --blog-purple: #42606f;
+  --blog-green: #42606f;
+  --blog-orange: #8a6a32;
+  --blog-pink: #5d6d7a;
+  background:
+    radial-gradient(1200px 600px at 82% -10%, rgba(140, 166, 184, 0.18), transparent 65%),
+    radial-gradient(900px 500px at 5% 8%, rgba(38, 55, 70, 0.06), transparent 60%),
+    var(--blog-paper);
+  color: var(--blog-ink);
+}
+
+html[data-theme='light'] .blog-shell ::selection {
+  background: rgba(138, 106, 50, 0.2);
+  color: #15191f;
+}
+
+html[data-theme='light'] .blog-shell .blog-filter {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--blog-line);
+  color: var(--blog-soft);
+}
+
+html[data-theme='light'] .blog-shell .blog-filter.is-active {
+  background: var(--blog-ink);
+  border-color: var(--blog-ink);
+  color: var(--blog-cream);
+}
+
+html[data-theme='light'] .blog-shell .blog-filter.is-active > span:last-child {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+html[data-theme='light'] .blog-shell .dg-box,
+html[data-theme='light'] .blog-shell .dg-center {
+  fill: #ffffff;
+  stroke: #c8d3dc;
+}
+
+html[data-theme='light'] .blog-shell .dg-chip,
+html[data-theme='light'] .blog-shell .dg-band {
+  fill: #e9eef2;
+  stroke: #d5dde4;
+}
+
+html[data-theme='light'] .blog-shell .dg-layer-green,
+html[data-theme='light'] .blog-shell .dg-box-green,
+html[data-theme='light'] .blog-shell .dg-layer-orange,
+html[data-theme='light'] .blog-shell .dg-box-warm,
+html[data-theme='light'] .blog-shell .dg-header-blue,
+html[data-theme='light'] .blog-shell .dg-box-accent {
+  fill: #eef2f5;
+  stroke: #c8d3dc;
+}

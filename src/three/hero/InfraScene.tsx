@@ -95,7 +95,7 @@ function Node({
       <Halo radius={node.radius + 0.2} active={active} position={[0, -0.5, 0]} />
       <group ref={inner} onPointerOver={enter} onPointerOut={leave} onClick={click}>
         <group scale={1.2}>{children}</group>
-        <Tag code={node.index} label={node.label.toUpperCase()} position={node.tag ?? [0, 0.9, 0]} />
+        <Tag code={node.index} label={node.label.toUpperCase()} position={node.tag ?? [0, 0.9, 0]} scale={0.82} />
         {active ? (
           <pointLight color={CYAN} intensity={6} distance={3.2} decay={2} position={[0, 1, 0.4]} />
         ) : null}
@@ -439,9 +439,9 @@ function Rig({
     const scroll = scrollRef.current;
     const distance = (focus ? 0.72 : 1) * (compact ? 1.12 : 1);
     const offset = new THREE.Vector3(
-      (compact ? 0.55 : 0.95) + pointer.x * 0.4,
-      (compact ? 1.45 : 1.7) - pointer.y * 0.3 + scroll * 0.8,
-      (compact ? 10.8 : 10.6) + scroll * 1.4 + orbit.current.x * 2.2,
+      (compact ? 0.55 : 0.9) + pointer.x * 0.4,
+      (compact ? 1.35 : 1.55) - pointer.y * 0.3 + scroll * 0.8,
+      (compact ? 10.2 : 9.4) + scroll * 1.4 + orbit.current.x * 2.2,
     );
     offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbit.current.y + pointer.x * 0.12);
 
@@ -468,11 +468,12 @@ function Lights() {
 
   return (
     <>
-      <hemisphereLight args={['#dff4f8', '#2a2a22', 1.1]} />
-      <directionalLight position={[5, 8, 6]} intensity={2.6} color="#ffffff" />
-      <directionalLight position={[-5, 4, -6]} intensity={1.8} color="#a9d8e4" />
-      <directionalLight position={[0, -3, 5]} intensity={0.7} color="#7fb6c8" />
-      <pointLight ref={sweep} color={CYAN} intensity={22} distance={14} decay={2} />
+      <hemisphereLight args={['#8ca6b8', '#101419', 0.8]} />
+      <directionalLight position={[5, 8, 6]} intensity={2.6} color="#e8edf2" />
+      <directionalLight position={[-5, 4, -6]} intensity={1.7} color="#8ca6b8" />
+      <directionalLight position={[0, -3, 5]} intensity={0.6} color="#263746" />
+      <pointLight ref={sweep} color={CYAN} intensity={16} distance={14} decay={2} />
+      <pointLight position={[2.4, 1.2, 2.6]} color="#c5a875" intensity={7} distance={9} decay={2} />
     </>
   );
 }
@@ -510,7 +511,7 @@ export function InfraScene({
       dpr={[1, lowPower ? 1.3 : 1.75]}
       shadows={false}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMappingExposure: 1.05 }}
-      camera={{ position: [2.1, 2.3, 10.2], fov: 36, near: 0.1, far: 60 }}
+      camera={{ position: [2.1, 2.3, 9.2], fov: 36, near: 0.1, far: 60 }}
       frameloop={paused ? 'never' : 'always'}
       style={{ touchAction: 'pan-y' }}
       onPointerMissed={() => onSelect(null)}
