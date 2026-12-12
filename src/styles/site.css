@@ -2933,6 +2933,19 @@ a.contact-cell:hover b {
   }
 }
 
+/* Mid sizes: keep the 3D field on the right, but give the headline and copy
+   enough room so the field never overlaps the text column. */
+@media (min-width: 820px) and (max-width: 1100px) {
+  .hero-copy {
+    max-width: clamp(480px, 55vw, 660px);
+  }
+
+  .hero-field {
+    width: clamp(240px, 30vw, 360px);
+    height: clamp(300px, 34vw, 380px);
+  }
+}
+
 @media (max-width: 819px) {
   .hero-field {
     position: relative;
@@ -2974,4 +2987,923 @@ a.contact-cell:hover b {
   .hero-legend {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ===========================================================================
+   Composition pass — objects on the page, not in boxes
+
+   The hero veil only needs to sit behind the copy. A later rule placed it over
+   the copy, so it stays off. The band, the project objects and the notes
+   column are laid out here as new page compositions.
+   =========================================================================== */
+
+.hero-veil {
+  display: none;
+}
+
+.hero-field {
+  top: clamp(78px, 9vw, 132px);
+  right: clamp(-20px, -1.4vw, 0px);
+  width: clamp(300px, 38vw, 520px);
+  height: clamp(360px, 41vw, 530px);
+}
+
+.sec,
+.traj {
+  scroll-margin-top: 62px;
+}
+
+/* ---- Shared artifact ---------------------------------------------------- */
+
+.artifact {
+  position: relative;
+  width: 100%;
+  height: clamp(230px, 28vw, 330px);
+}
+
+.artifact-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.artifact-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.artifact-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ---- Trajectory: the one full-bleed ink band ---------------------------- */
+
+.traj {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(56px, 8vw, 110px);
+  padding-block: clamp(52px, 7vw, 92px) clamp(40px, 5vw, 64px);
+  background: var(--color-ink);
+  color: var(--color-on-panel);
+}
+
+.traj::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(to right, rgba(242, 237, 223, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 237, 223, 0.04) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 70% 80% at 78% 40%, #000, transparent 75%);
+}
+
+.traj .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.traj-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
+}
+
+.traj-num {
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(242, 237, 223, 0.5);
+}
+
+.traj-kicker {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #df8a66;
+}
+
+.traj-title {
+  margin-top: 14px;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #f7f2e6;
+}
+
+.traj-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #df8a66;
+}
+
+.traj-lede {
+  margin-top: 18px;
+  max-width: 54ch;
+  font-size: 15px;
+  line-height: 1.68;
+  color: rgba(242, 237, 223, 0.62);
+}
+
+.traj-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 223, 0.46);
+}
+
+.traj-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.traj-legend i,
+.traj-state i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(242, 237, 223, 0.4);
+}
+
+.traj-legend i[data-status='completed'],
+.traj-state[data-status='completed'] i {
+  background: #8fb6bd;
+}
+
+.traj-legend i[data-status='current'],
+.traj-state[data-status='current'] i {
+  background: #7fe3f2;
+  box-shadow: 0 0 0 3px rgba(127, 227, 242, 0.16);
+}
+
+.traj-legend i[data-status='next'],
+.traj-state[data-status='next'] i {
+  background: transparent;
+  border: 1px solid #7fe3f2;
+}
+
+.traj-legend i[data-status='planned'],
+.traj-state[data-status='planned'] i {
+  background: transparent;
+  border: 1px solid rgba(242, 237, 223, 0.35);
+}
+
+.traj-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(28px, 5vw, 84px);
+  align-items: start;
+  margin-top: clamp(34px, 4.5vw, 58px);
+}
+
+.traj-list {
+  border-top: 1px solid rgba(242, 237, 223, 0.16);
+}
+
+.traj-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 118px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 10px 14px 0;
+  border-bottom: 1px solid rgba(242, 237, 223, 0.13);
+  text-align: left;
+  color: inherit;
+  transition: background-color 200ms ease, padding-left 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.traj-row[data-on='true'] {
+  padding-left: 12px;
+  background: linear-gradient(90deg, rgba(127, 227, 242, 0.09), transparent 72%);
+}
+
+.traj-phase {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 223, 0.4);
+}
+
+.traj-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 1.75vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: rgba(242, 237, 223, 0.78);
+  transition: color 180ms ease;
+}
+
+.traj-row[data-on='true'] .traj-name {
+  color: #fbf7ec;
+}
+
+.traj-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 223, 0.45);
+  white-space: nowrap;
+}
+
+.traj-read {
+  position: sticky;
+  top: 96px;
+}
+
+.traj-object {
+  width: min(100%, 460px);
+  height: clamp(220px, 24vw, 300px);
+  margin: -30px 0 6px auto;
+}
+
+.traj .artifact-caption {
+  color: rgba(242, 237, 223, 0.46);
+}
+
+.traj-read-body {
+  padding-top: 16px;
+  border-top: 1px solid rgba(242, 237, 223, 0.16);
+}
+
+.traj-read-kicker {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7fe3f2;
+}
+
+.traj-read h3 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #f7f2e6;
+}
+
+.traj-read-text {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(242, 237, 223, 0.66);
+}
+
+.traj-read-evidence {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(223, 138, 102, 0.6);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(242, 237, 223, 0.52);
+}
+
+.traj-read-skills {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 223, 0.4);
+}
+
+.traj-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(34px, 4vw, 52px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(242, 237, 223, 0.16);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 223, 0.46);
+}
+
+.traj-foot b {
+  color: #f7f2e6;
+  font-weight: 500;
+}
+
+.traj-foot .link-u {
+  color: rgba(242, 237, 223, 0.8);
+  border-color: rgba(242, 237, 223, 0.3);
+}
+
+.traj-foot .link-u:hover {
+  color: #7fe3f2;
+  border-color: #7fe3f2;
+}
+
+/* ---- Project objects ---------------------------------------------------- */
+
+.proj-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 23vw, 320px);
+  gap: clamp(20px, 3.4vw, 48px);
+}
+
+.proj-visual {
+  position: relative;
+  padding: 6px 0 34px;
+}
+
+.proj-visual-kicker {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-oxide);
+}
+
+.proj-visual .artifact {
+  height: clamp(210px, 21vw, 280px);
+  margin: 2px -14px 0;
+  width: calc(100% + 28px);
+}
+
+.proj-visual .artifact-caption {
+  left: 14px;
+  bottom: 4px;
+}
+
+.proj-visual-note {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-line-strong);
+}
+
+/* ---- Notes: a list with its own object --------------------------------- */
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.58fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.notes-aside {
+  position: sticky;
+  top: 96px;
+}
+
+.notes-object {
+  width: calc(100% + 44px);
+  margin-left: -22px;
+  margin-top: -16px;
+  height: clamp(220px, 24vw, 300px);
+}
+
+.notes-aside-note {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 1px solid var(--color-oxide);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.notes-aside .link-u {
+  margin-top: 16px;
+}
+
+/* ---- Contact: a full-bleed band, not a plate --------------------------- */
+
+.sec-contact {
+  padding-bottom: 0;
+}
+
+.contact-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(28px, 4vw, 44px);
+  background: var(--color-ink);
+  color: var(--color-on-panel);
+}
+
+.contact-band::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -6%;
+  height: 62%;
+  background-image:
+    linear-gradient(to right, rgba(237, 231, 217, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 231, 217, 0.2) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(760px) rotateX(66deg);
+  transform-origin: 50% 0%;
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000, transparent 78%);
+  pointer-events: none;
+}
+
+.contact-band-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(34px, 5vw, 64px) clamp(30px, 4vw, 52px);
+}
+
+.contact-object {
+  position: absolute;
+  top: -34px;
+  right: max(12px, 2vw);
+  width: clamp(260px, 30vw, 420px);
+  height: clamp(260px, 30vw, 420px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.contact-band .artifact-caption {
+  display: none;
+}
+
+.contact-copy {
+  position: relative;
+  z-index: 2;
+  max-width: min(100%, 720px);
+}
+
+.contact-band .contact-top {
+  padding-bottom: 16px;
+}
+
+.contact-band .contact-lede {
+  margin-top: 20px;
+}
+
+.contact-band .contact-mail {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem);
+  line-height: 1.2;
+  color: #f7f2e6;
+  border-bottom: 1px solid rgba(242, 237, 223, 0.28);
+}
+
+.contact-band .contact-actions {
+  margin-top: 26px;
+}
+
+.contact-band .contact-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(34px, 4vw, 56px);
+  border-top: 1px solid rgba(242, 237, 223, 0.14);
+}
+
+.contact-band .contact-cell {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px 0 0;
+  border-right: 1px solid rgba(242, 237, 223, 0.12);
+}
+
+.contact-band .contact-cell:not(:first-child) {
+  padding-left: 18px;
+}
+
+.contact-band .contact-cell:last-child {
+  border-right: 0;
+}
+
+.contact-band .contact-cell span {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 223, 0.4);
+}
+
+.contact-band .contact-cell b,
+.contact-band .contact-cell a {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(242, 237, 223, 0.88);
+  overflow-wrap: anywhere;
+}
+
+.contact-band .contact-cell a:hover {
+  color: #7fe3f2;
+}
+
+/* ---- Footer: one ink close --------------------------------------------- */
+
+.foot {
+  background: var(--color-ink);
+  color: rgba(242, 237, 223, 0.58);
+  border-top: 1px solid rgba(242, 237, 223, 0.12);
+  padding-block: clamp(28px, 3.4vw, 44px);
+}
+
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+
+.foot-brand b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #f7f2e6;
+}
+
+.foot-brand span {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foot-nav a {
+  color: rgba(242, 237, 223, 0.72);
+  transition: color 180ms ease;
+}
+
+.foot-nav a:hover {
+  color: #7fe3f2;
+}
+
+.foot-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.foot-note button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(242, 237, 223, 0.72);
+}
+
+.foot-note button:hover {
+  color: #7fe3f2;
+}
+
+/* ---- Responsive -------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .hero-copy {
+    max-width: clamp(470px, 54vw, 640px);
+  }
+
+  .hero-field {
+    width: clamp(250px, 31vw, 380px);
+    height: clamp(310px, 35vw, 410px);
+    top: clamp(96px, 11vw, 140px);
+  }
+
+  .traj-head {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .traj-legend {
+    grid-column: 2;
+  }
+
+  .traj-body {
+    gap: 32px;
+  }
+
+  .proj-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .proj-visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 30px;
+  }
+
+  .proj-visual .artifact {
+    height: 240px;
+    width: calc(100% + 20px);
+    margin-left: -10px;
+  }
+
+  .proj-visual-note {
+    position: static;
+    margin-top: 6px;
+  }
+
+  .notes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes-aside {
+    position: static;
+    max-width: 520px;
+    padding-top: 12px;
+  }
+
+  .notes-object {
+    width: 100%;
+    margin: 0;
+    height: 240px;
+  }
+
+  .contact-object {
+    opacity: 0.6;
+    right: -40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .traj-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .traj-read {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: center;
+    order: -1;
+  }
+
+  .traj-object {
+    margin: -10px 0 0;
+    height: 230px;
+  }
+
+  .traj-read-body {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .traj-row {
+    grid-template-columns: 84px minmax(0, 1fr) 104px;
+  }
+
+  .contact-grid,
+  .contact-band .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-band .contact-cell {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid rgba(242, 237, 223, 0.1);
+  }
+
+  .contact-band .contact-cell:nth-child(2n) {
+    border-right: 0;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 819px) {
+  .hero-field {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 330px;
+    margin: 20px 0 0;
+  }
+
+  .traj {
+    margin-top: 48px;
+  }
+
+  .traj-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .traj-num {
+    padding-top: 0;
+  }
+
+  .traj-legend {
+    grid-column: 1;
+  }
+
+  .traj-read {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .traj-read-body {
+    padding-top: 14px;
+    border-top: 1px solid rgba(242, 237, 223, 0.16);
+  }
+
+  .traj-object {
+    margin: 0 auto;
+    width: min(100%, 380px);
+  }
+
+  .traj-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding-block: 13px;
+  }
+
+  .traj-phase {
+    grid-column: 1;
+  }
+
+  .traj-name {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .traj-state {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .contact-object {
+    top: auto;
+    bottom: -20px;
+    right: -70px;
+    width: 300px;
+    height: 300px;
+    opacity: 0.4;
+  }
+
+  .contact-band .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-band .contact-cell,
+  .contact-band .contact-cell:not(:first-child),
+  .contact-band .contact-cell:nth-child(2n) {
+    padding: 13px 0;
+    border-right: 0;
+  }
+
+  .foot-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile object sizes: keep the objects close to their copy and out of the way. */
+@media (max-width: 819px) {
+  .hero-field {
+    height: 300px;
+    margin-top: 8px;
+  }
+
+  .traj-object {
+    height: 210px;
+  }
+
+  .contact-object {
+    top: -48px;
+    bottom: auto;
+    right: -84px;
+    width: 230px;
+    height: 230px;
+    opacity: 0.3;
+  }
+
+  .proj-visual .artifact {
+    height: 220px;
+  }
+}
+
+/* The contact object is a signal field, not a globe: keep it below headline
+   weight and let the email stay the loudest element. */
+@media (min-width: 901px) {
+  .contact-object {
+    width: clamp(240px, 27vw, 370px);
+    height: clamp(240px, 27vw, 370px);
+    opacity: 0.78;
+    top: -48px;
+    right: max(4px, 1vw);
+  }
+}
+
+/* The page closes on one ink field: footer joins the contact band. */
+.foot {
+  margin-top: 0;
+  border-top: 0;
+  padding-block: clamp(26px, 3vw, 40px);
+}
+
+.foot-inner {
+  padding-block: 0;
+}
+
+/* A quiet, almost opaque press bar. Content must not ghost through it. */
+.nav-inner {
+  background: color-mix(in srgb, var(--color-paper) 96%, transparent);
+}
+
+/* The ink fields are a material, not a theme token: they stay dark in both
+   themes, so their light type keeps its contrast. */
+.traj,
+.contact-band,
+.foot {
+  background: #14140e;
+  color: #f2eddf;
+  border-color: rgba(242, 237, 223, 0.14);
+}
+
+.traj {
+  border-top: 1px solid rgba(242, 237, 223, 0.14);
+  border-bottom: 1px solid rgba(242, 237, 223, 0.14);
+}
+
+/* Credentials: the document sits on the sheet, not inside a card. */
+.cred-feature {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.cred-feature img {
+  height: clamp(220px, 26vw, 320px);
+  object-position: center 30%;
+  box-shadow: 0 24px 60px -44px rgba(22, 22, 15, 0.8);
+}
+
+.cred-feature button {
+  border: 1px solid var(--color-line);
+}
+
+.cred-caption {
+  padding-inline: 0;
+}
+
+.creds {
+  border-top-color: var(--color-ink);
+}
+
+.cred-year {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 0;
+  color: var(--color-oxide);
 }

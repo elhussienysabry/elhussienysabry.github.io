@@ -1,43 +1,36 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-interface SectionProps {
-  id: string;
+interface SectionHeaderProps {
   index: string;
   kicker: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   meta?: React.ReactNode;
+}
+
+interface SectionProps extends SectionHeaderProps {
+  id: string;
   children: React.ReactNode;
   className?: string;
 }
 
 /**
- * Section frame: an index, a kicker, a display title and a catalogue note.
+ * Section header: an index, a kicker, a display title and a catalogue note.
  * The title rises out of a mask when the header enters the viewport. Variants
  * live on the header, because a clipped child never reports an intersection.
+ * Exported on its own so a section can leave the shell for a full-bleed band.
  */
-export function Section({
-  id,
-  index,
-  kicker,
-  title,
-  lede,
-  meta,
-  children,
-  className = '',
-}: SectionProps) {
+export function SectionHeader({ index, kicker, title, lede, meta }: SectionHeaderProps) {
   const reduced = useReducedMotion();
 
   return (
-    <section id={id} className={`sec ${className}`}>
-      <div className="shell">
-        <motion.header
-          className="sec-head"
-          initial={reduced ? false : 'hidden'}
-          whileInView={reduced ? undefined : 'show'}
-          viewport={{ once: true, margin: '-80px' }}
-        >
+    <motion.header
+      className="sec-head"
+      initial={reduced ? false : 'hidden'}
+      whileInView={reduced ? undefined : 'show'}
+      viewport={{ once: true, margin: '-80px' }}
+    >
           <motion.p
             className="sec-num"
             variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } }}
@@ -86,7 +79,24 @@ export function Section({
               {meta}
             </motion.p>
           )}
-        </motion.header>
+    </motion.header>
+  );
+}
+
+export function Section({
+  id,
+  index,
+  kicker,
+  title,
+  lede,
+  meta,
+  children,
+  className = '',
+}: SectionProps) {
+  return (
+    <section id={id} className={`sec ${className}`}>
+      <div className="shell">
+        <SectionHeader index={index} kicker={kicker} title={title} lede={lede} meta={meta} />
         {children}
       </div>
     </section>

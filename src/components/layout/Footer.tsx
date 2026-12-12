@@ -5,6 +5,7 @@ import { navigate, useLocation } from '@/lib/router';
 
 const footerNav = [
   { label: 'About', href: '#about' },
+  { label: 'Trajectory', href: '#trajectory' },
   { label: 'Toolkit', href: '#skills' },
   { label: 'Work', href: '#projects' },
   { label: 'Notes', href: '#case-studies' },

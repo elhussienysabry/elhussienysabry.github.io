@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, BookOpen, Github, Plus } from 'lucide-react';
 import { Section } from '@/components/ui/Components';
 import { projects } from '@/data/portfolio';
-import { Sculpture } from '@/three/sculpture/Sculpture';
+import { Artifact, type ArtifactKind } from '@/three/artifact/Artifact';
 import { Link } from '@/lib/router';
 
 const categoryLabels: Record<string, string> = {
@@ -16,10 +16,18 @@ const categoryLabels: Record<string, string> = {
 const filters = ['all', 'data-engineering', 'learning', 'analytics', 'tools'];
 
 /**
- * Selected work as an index, not a wall of cards. One row per project, in the
- * order the work was built; opening a row shows the full case study in place,
- * so nothing is hidden behind a modal on a phone.
+ * Every project carries its own object. The geometry is chosen from the
+ * engineering idea behind the project, not from a shared template: a lakehouse
+ * stack, an executor cluster, a columnar store, a merge, a socket pair.
  */
+const identities: Record<string, { kind: ArtifactKind; caption: string }> = {
+  'retailflow-pipeline': { kind: 'lakehouse', caption: 'Medallion layers · one storage spine' },
+  'spark-docker': { kind: 'cluster', caption: 'One shard · nine executors · one driver' },
+  salespulse: { kind: 'columns', caption: 'Columnar store · five measures' },
+  mergemate: { kind: 'merge', caption: 'Two schemas · one consolidated table' },
+  termchat: { kind: 'socket', caption: 'Two sockets · one open channel' },
+};
+
 export function ProjectsSection() {
   const [filter, setFilter] = useState('all');
   const [openId, setOpenId] = useState<string | null>(projects[0].id);
@@ -29,7 +37,7 @@ export function ProjectsSection() {
   return (
     <Section
       id="projects"
-      index="03"
+      index="04"
       kicker="Selected work"
       title={
         <>
@@ -48,8 +56,6 @@ export function ProjectsSection() {
         </>
       }
     >
-      <Sculpture kind="plan" className="work-sculpture" />
-
       <div className="work-filter" role="group" aria-label="Filter projects by category">
         {filters.map((key) => {
           const count =
@@ -77,6 +83,7 @@ export function ProjectsSection() {
         {visible.map((project) => {
           const index = projects.findIndex((p) => p.id === project.id);
           const open = openId === project.id;
+          const identity = identities[project.id];
 
           return (
             <article className="proj" key={project.id} data-open={open ? 'true' : 'false'}>
@@ -100,7 +107,7 @@ export function ProjectsSection() {
               </button>
 
               <div className="proj-body" id={`project-${project.id}`} inert={!open}>
-                <div>
+                <div className="proj-inner">
                   <div className="proj-detail">
                     <div className="proj-block">
                       <h4>Overview</h4>
@@ -148,6 +155,16 @@ export function ProjectsSection() {
                       )}
                     </div>
                   </div>
+
+                  {identity ? (
+                    <div className="proj-visual">
+                      <p className="proj-visual-kicker">
+                        {String(index + 1).padStart(2, '0')} · System object
+                      </p>
+                      <Artifact kind={identity.kind} caption={identity.caption} />
+                      <p className="proj-visual-note">{project.tech.slice(0, 3).join(' · ')}</p>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </article>

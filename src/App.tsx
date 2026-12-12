@@ -10,6 +10,7 @@ import { ContactSection } from '@/components/sections/ContactSection';
 import { IntroPage } from '@/pages/IntroPage';
 import { WelcomeIntro } from '@/components/intro/WelcomeIntro';
 import { AboutSection } from '@/components/sections/AboutSection';
+import { TrajectorySection } from '@/components/sections/TrajectorySection';
 import '@/styles/site.css';
 
 const BlogApp = React.lazy(() =>
@@ -97,6 +98,7 @@ export default function App() {
       <main id="main-content">
         <HeroSection />
         <AboutSection />
+        <TrajectorySection />
         <SkillsSection />
         <ProjectsSection />
         <CaseStudiesSection />

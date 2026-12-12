@@ -72,7 +72,7 @@ export function CertificationsSection() {
   return (
     <Section
       id="certifications"
-      index="05"
+      index="06"
       kicker="Credentials"
       title={
         <>

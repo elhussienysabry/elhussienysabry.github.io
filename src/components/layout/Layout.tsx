@@ -8,11 +8,12 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const sections = [
   { label: 'About', href: '#about', n: '01' },
-  { label: 'Toolkit', href: '#skills', n: '02' },
-  { label: 'Work', href: '#projects', n: '03' },
-  { label: 'Notes', href: '#case-studies', n: '04' },
-  { label: 'Credentials', href: '#certifications', n: '05' },
-  { label: 'Contact', href: '#contact', n: '06' },
+  { label: 'Trajectory', href: '#trajectory', n: '02' },
+  { label: 'Toolkit', href: '#skills', n: '03' },
+  { label: 'Work', href: '#projects', n: '04' },
+  { label: 'Notes', href: '#case-studies', n: '05' },
+  { label: 'Credentials', href: '#certifications', n: '06' },
+  { label: 'Contact', href: '#contact', n: '07' },
 ];
 
 const barLinks = sections;

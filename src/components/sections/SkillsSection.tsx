@@ -10,7 +10,7 @@ export function SkillsSection() {
   return (
     <Section
       id="skills"
-      index="02"
+      index="03"
       kicker="Toolkit"
       title={
         <>
