@@ -2,18 +2,18 @@ import React from 'react';
 
 /**
  * Single source of truth for the portfolio colour theme.
- * There are two themes: light and dark. The choice is stored under `es-theme`.
- * Light is the default. On a first visit (no stored choice) the site starts in
- * light mode, and `index.html` applies the same rule before paint so the first
- * frame never shows the wrong theme.
+ * The site has two modes: dark (Deep Charcoal, the default) and light (Silver
+ * Ivory). Both use the same palette. The choice is stored under `es-theme`, and
+ * `index.html` paints it before the first frame so the page never flashes the
+ * wrong theme.
  */
 
 export type ThemeMode = 'light' | 'dark';
 
 const STORAGE_KEY = 'es-theme';
 const THEME_COLOR: Record<ThemeMode, string> = {
-  light: '#efeae0',
-  dark: '#12120c',
+  light: '#eef1f4',
+  dark: '#15191f',
 };
 
 interface ThemeContextValue {
@@ -27,11 +27,12 @@ const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 
 function readInitialMode(): ThemeMode {
   try {
-    if (window.localStorage.getItem(STORAGE_KEY) === 'dark') return 'dark';
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
   } catch {
     // Storage can be unavailable in private modes.
   }
-  return 'light';
+  return 'dark';
 }
 
 function applyTheme(mode: ThemeMode): void {

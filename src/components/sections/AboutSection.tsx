@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Section, FadeInView } from '@/components/ui/Components';
 import { siteConfig } from '@/data/portfolio';
+import { Sculpture } from '@/three/sculpture/Sculpture';
 
 const specs = [
   { label: 'Based in', value: siteConfig.location },
@@ -27,6 +28,14 @@ const principles = [
     title: 'Gates before the report',
     body: 'Null rates and constraint checks stop a pipeline before bad data reaches a dashboard. The gate is part of the pipeline, not an afterthought.',
   },
+];
+
+/* One row = one business question and the engineering answer to it. Every
+   answer is already described in the principles above; nothing is invented. */
+const bridge = [
+  { question: 'A number looks wrong', answer: 'Quality gates before publish' },
+  { question: 'A backfill must be safe', answer: 'Idempotent loads and dedup' },
+  { question: 'A report must be explained', answer: 'Tests, docs and lineage' },
 ];
 
 const facts = [
@@ -57,6 +66,7 @@ export function AboutSection() {
           Open to remote work
         </>
       }
+      className="sec-about"
     >
       <div className="about-grid">
         <aside className="about-side">
@@ -83,6 +93,8 @@ export function AboutSection() {
             Start a conversation
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
+
+          <Sculpture kind="engine" className="about-sculpture" />
         </aside>
 
         <div>
@@ -127,6 +139,22 @@ export function AboutSection() {
                     <h4>{item.title}</h4>
                     <p>{item.body}</p>
                   </div>
+                </div>
+              ))}
+            </div>
+          </FadeInView>
+
+          <FadeInView delay={0.14}>
+            <div className="about-bridge">
+              <div className="about-bridge-head">
+                <span>Business question</span>
+                <span>Data system</span>
+              </div>
+              {bridge.map((row) => (
+                <div className="about-bridge-row" key={row.question}>
+                  <span>{row.question}</span>
+                  <i aria-hidden="true" />
+                  <span>{row.answer}</span>
                 </div>
               ))}
             </div>
