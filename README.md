@@ -11,6 +11,31 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 
 ## Highlights
 
+- **Separate pages** for Projects (`/projects`), About (`/about`), Resume (`/resume`), Notes
+  (`/notes`), Guestbook (`/guestbook`), the Console (`/console`) and Settings (`/settings`), all in
+  the chalkboard style.
+- **Settings — site preferences** at `/settings`: theme, sound, page tone, master volume and reading
+  font. Every choice is saved in `localStorage` under `es-settings-v1`. A short synthesised tone
+  plays when a new page opens; browsers stay silent until the visitor clicks or presses a key.
+- **Interactive console — a small simulator**: type `help`, `pipeline run`, `query select`, `projects`,
+  `todo` or `open notes`. It simulates the RetailFlow and Spark runs, reads the site content, and
+  navigates without a server. A status strip under the log shows the profile and the session: the
+  command count, the last command, the theme and the clock. It sits in the home hero and on its own
+  page.
+- **Notes — a working desk** on the home page and at `/notes`: six engineering notes and three
+  dated to-dos. Visitors read the home list. The owner unlocks an editor on `/notes` with a
+  passphrase, then edits in the browser; save the text into `src/data/notes.ts` to publish it to
+  every reader. Set `VITE_NOTES_KEY` to change the passphrase (default: `elhussieny`). The lock is
+  a local guard, not server security.
+- **Guestbook — “Pass me a note”**: a public sticky-note wall on its own page at `/guestbook`.
+  Notes are stored as GitHub issues by a small serverless function; without that function the wall
+  falls back to notes saved in the visitor's browser.
+- **Page tone**: each route change plays one short sound from the browser's own audio engine. The
+  set is modelled on a small desk studio: marimba and bell notes in D major pentatonic, plus
+  filtered-noise paper and wood sounds. No audio file is downloaded, and Settings can turn the tone
+  or all sound off.
+- **One visual system**: the blog and the Spark docs keep their own layouts but now sit on the same
+  chalkboard, with the notebook and the manual printed on paper sheets.
 - **Bento project gallery** with category filters and accessible detail dialogs.
 - **Case studies** covering schema drift, idempotent loads, data quality gates, and observability.
 - **Certifications** with real certificate previews and a keyboard-friendly lightbox.

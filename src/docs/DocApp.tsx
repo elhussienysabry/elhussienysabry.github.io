@@ -1,5 +1,6 @@
 import React from 'react';
 import './docs.css';
+import '@/styles/notebook-docs.css';
 import {
   ArrowLeft,
   ArrowRight,
@@ -661,7 +662,7 @@ export function SparkDocsApp() {
             </button>
             <button
               type="button"
-              className="docs-header-icon"
+              className="docs-header-icon docs-theme-toggle"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}

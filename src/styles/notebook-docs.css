@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Spark documentation on the chalkboard.
+
+   The sidebar, header and table of contents use the board and chalk. The
+   reading column becomes a paper sheet, so long technical pages keep their
+   contrast and code blocks stay readable.
+   ========================================================================== */
+
+.spark-docs,
+.spark-docs[data-theme='light'],
+.spark-docs[data-theme='dark'] {
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', system-ui, sans-serif;
+  --font-script: 'Caveat', 'Patrick Hand', cursive;
+  --font-read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-code: 'Fira Code', ui-monospace, monospace;
+  --chalk: #f4f0e4;
+  --chalk-dim: rgba(244, 240, 228, 0.72);
+  --chalk-faint: rgba(244, 240, 228, 0.38);
+  --chalk-line: rgba(244, 240, 228, 0.2);
+  --chalk-yellow: #f0d477;
+  --chalk-green: #a8d9b4;
+  --paper: #f2ecdc;
+  --ink: #2b2620;
+
+  /* A paper palette for everything inside the reading sheet. */
+  --sdoc-bg: #f2ecdc;
+  --sdoc-bg-soft: #ece4d3;
+  --sdoc-panel: #f7f2e4;
+  --sdoc-panel-2: #efe8d7;
+  --sdoc-border: rgba(43, 38, 32, 0.18);
+  --sdoc-border-strong: rgba(43, 38, 32, 0.35);
+  --sdoc-text: #2b2620;
+  --sdoc-text-2: #443c32;
+  --sdoc-muted: #635749;
+  --sdoc-faint: #7a6c5c;
+  --sdoc-accent: #8a3a22;
+  --sdoc-accent-2: #4a6c8c;
+  --sdoc-accent-contrast: #f2ecdc;
+  --sdoc-accent-soft: rgba(166, 58, 32, 0.08);
+  --sdoc-green: #2f6b4b;
+  --sdoc-green-soft: rgba(47, 107, 75, 0.1);
+  --sdoc-amber: #8d7226;
+  --sdoc-amber-soft: rgba(141, 114, 38, 0.1);
+  --sdoc-red: #a8422a;
+  --sdoc-red-soft: rgba(168, 66, 42, 0.09);
+  --sdoc-purple: #5a4a63;
+  --sdoc-purple-soft: rgba(90, 74, 99, 0.1);
+  --sdoc-code-bg: #24211e;
+  --sdoc-code-bar: #2b2823;
+  --sdoc-code-border: rgba(255, 255, 255, 0.1);
+  --sdoc-code-text: #cfe3cb;
+  --sdoc-code-muted: #93a894;
+  --sdoc-mono: var(--font-code);
+
+  min-height: 100vh;
+  color: var(--chalk);
+  background-color: #2c5b46;
+  background-image:
+    radial-gradient(ellipse at 22% 6%, rgba(255, 255, 255, 0.06), transparent 58%),
+    radial-gradient(ellipse at 82% 32%, rgba(0, 0, 0, 0.18), transparent 62%),
+    linear-gradient(rgba(245, 242, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 242, 232, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 46px 46px, 46px 46px;
+  background-attachment: fixed;
+  font-family: var(--font-read);
+  font-size: 15px;
+  color-scheme: light;
+}
+
+[data-theme='dark'] .spark-docs {
+  background-color: #19281f;
+}
+
+/* Header */
+.docs-header {
+  border-bottom: 1px dashed var(--chalk-line);
+  background: rgba(35, 74, 57, 0.96);
+  backdrop-filter: blur(9px);
+}
+
+[data-theme='dark'] .docs-header {
+  background: rgba(19, 31, 24, 0.96);
+}
+
+.docs-brand {
+  color: var(--chalk);
+}
+
+.docs-brand-mark {
+  border: 2px solid var(--chalk);
+  border-radius: 50% 46% 54% 48%;
+  background: transparent;
+  transform: rotate(-4deg);
+}
+
+.docs-brand-mark span {
+  background: var(--chalk-yellow);
+}
+
+.docs-brand-mark span:nth-child(2) {
+  background: var(--chalk-green);
+}
+
+.docs-brand-text strong {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.docs-brand-text span {
+  font-family: var(--font-script);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--chalk-dim);
+}
+
+.docs-header-icon {
+  border: 1px dashed var(--chalk-line);
+  border-radius: 2px;
+  color: var(--chalk-dim);
+}
+
+.docs-header-icon:hover {
+  border-color: var(--chalk);
+  background: rgba(244, 240, 228, 0.08);
+  color: var(--chalk);
+}
+
+.docs-search-button {
+  border: 1px dashed var(--chalk-line);
+  border-radius: 2px;
+  background: rgba(244, 240, 228, 0.06);
+  color: var(--chalk-dim);
+}
+
+.docs-search-button:hover {
+  border-color: var(--chalk);
+  color: var(--chalk);
+}
+
+.docs-search-button kbd {
+  border: 1px solid var(--chalk-line);
+  border-radius: 2px;
+  background: rgba(244, 240, 228, 0.08);
+  color: var(--chalk-faint);
+}
+
+.docs-portfolio-link {
+  border: 1px dashed var(--chalk-line);
+  border-radius: 2px;
+  color: var(--chalk-dim);
+}
+
+.docs-portfolio-link:hover {
+  border-color: var(--chalk);
+  color: var(--chalk);
+}
+
+.docs-theme-toggle {
+  display: none;
+}
+
+/* Reading sheet */
+.docs-main {
+  margin: 22px auto 46px;
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 3.4vw, 44px);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 40px 64px -32px rgba(0, 0, 0, 0.92),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transform: rotate(-0.12deg);
+}
+
+.docs-main a {
+  text-underline-offset: 3px;
+}
+
+.docs-main :focus-visible {
+  outline-color: var(--sdoc-accent);
+}
+
+.docs-main .doc-section > h2,
+.docs-main .doc-page-header h1,
+.docs-main .doc-hero h1 {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.doc-eyebrow,
+.docs-page-body .doc-section-kicker {
+  font-family: var(--font-script);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--sdoc-accent);
+}
+
+.docs-main .doc-page-description,
+.docs-main .doc-prose p,
+.docs-main .doc-prose li {
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* Sidebar on the board */
+.docs-sidebar {
+  border-right: 1px dashed var(--chalk-line);
+  background: transparent;
+}
+
+.docs-nav-group-button {
+  color: var(--chalk-faint);
+  font-family: var(--font-code);
+}
+
+.docs-nav-group-button:hover {
+  color: var(--chalk);
+}
+
+.docs-nav-link {
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  color: var(--chalk-dim);
+  font-family: var(--font-read);
+  font-size: 13px;
+}
+
+.docs-nav-link:hover {
+  background: rgba(244, 240, 228, 0.07);
+  color: var(--chalk);
+}
+
+.docs-nav-link.is-active {
+  border-left-color: var(--chalk-yellow);
+  background: rgba(240, 212, 119, 0.1);
+  color: var(--chalk-yellow);
+}
+
+.docs-nav-footer {
+  border-top: 1px dashed var(--chalk-line);
+}
+
+.docs-nav-source {
+  color: var(--chalk-dim);
+}
+
+.docs-nav-source:hover {
+  color: var(--chalk-yellow);
+}
+
+.docs-nav-footer p {
+  font-family: var(--font-script);
+  font-size: 13px;
+  color: var(--chalk-faint);
+}
+
+/* Breadcrumbs and table of contents on the board */
+.docs-breadcrumbs,
+.docs-breadcrumbs a {
+  color: var(--chalk-dim);
+  font-family: var(--font-script);
+  font-size: 16px;
+}
+
+.docs-breadcrumbs a:hover {
+  color: var(--chalk-yellow);
+}
+
+.docs-breadcrumbs span[aria-current='page'] {
+  color: var(--chalk);
+}
+
+.docs-toc {
+  background: transparent;
+}
+
+.docs-toc-title {
+  color: var(--chalk-faint);
+  font-family: var(--font-code);
+}
+
+.docs-toc li a {
+  color: var(--chalk-dim);
+  font-family: var(--font-read);
+  font-size: 12px;
+}
+
+.docs-toc li a:hover {
+  color: var(--chalk);
+}
+
+.docs-toc li a.is-active {
+  border-left-color: var(--chalk-yellow);
+  color: var(--chalk-yellow);
+}
+
+.docs-toc-top {
+  color: var(--chalk-faint);
+  font-family: var(--font-script);
+  font-size: 15px;
+}
+
+.docs-toc-top:hover {
+  color: var(--chalk-yellow);
+}
+
+/* Mobile drawer and search */
+.docs-mobile-drawer {
+  background: #234a39;
+  color: var(--chalk);
+}
+
+[data-theme='dark'] .docs-mobile-drawer {
+  background: #131f18;
+}
+
+.docs-mobile-drawer-head {
+  border-bottom: 1px dashed var(--chalk-line);
+  color: var(--chalk);
+  font-family: var(--font-hand);
+}
+
+.docs-search-overlay {
+  background: rgba(9, 18, 13, 0.82);
+}
+
+.docs-search-dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 40px 70px -30px #000;
+}
+
+.docs-mobile-toc {
+  border: 1px dashed var(--sdoc-border);
+  border-radius: 2px;
+  background: var(--sdoc-panel);
+}
+
+@media (max-width: 1024px) {
+  .docs-main {
+    margin: 18px 16px 36px;
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .docs-brand-text strong {
+    font-size: 16px;
+  }
+
+  .docs-brand-text span {
+    font-size: 12px;
+  }
+
+  .docs-main {
+    margin: 10px 8px 28px;
+    padding: 22px 16px 30px;
+  }
+}
+
+@media print {
+  .spark-docs {
+    background: #fff;
+  }
+
+  .docs-header,
+  .docs-sidebar,
+  .docs-toc,
+  .docs-footer {
+    display: none !important;
+  }
+
+  .docs-main {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    transform: none;
+  }
+}

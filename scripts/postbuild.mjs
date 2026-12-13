@@ -186,7 +186,8 @@ const articleMeta = (article) => ({
 });
 
 const blogRoutes = ['blog', ...articles.map((article) => `blog/${article.slug}`)];
-const allRoutes = [...docsRoutes, ...blogRoutes];
+const portfolioRoutes = ['projects', 'about', 'resume', 'guestbook', 'console', 'notes', 'settings'];
+const allRoutes = [...docsRoutes, ...blogRoutes, ...portfolioRoutes];
 const template = readFileSync('dist/index.html', 'utf8');
 
 for (const route of allRoutes) {

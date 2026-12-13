@@ -40,7 +40,12 @@ export function ToolkitIndex() {
         const open = openId === layer.id;
 
         return (
-          <div className="tki-row" key={layer.id} data-open={open ? 'true' : 'false'}>
+          <div
+            className="tki-row"
+            key={layer.id}
+            data-open={open ? 'true' : 'false'}
+            style={{ '--layer': layer.color } as React.CSSProperties}
+          >
             <button
               type="button"
               className="tki-head"

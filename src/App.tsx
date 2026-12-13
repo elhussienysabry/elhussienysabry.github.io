@@ -4,13 +4,20 @@ import { useLocation } from '@/lib/router';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { SkillsSection } from '@/components/sections/SkillsSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
-import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { IntroPage } from '@/pages/IntroPage';
-import { WelcomeIntro } from '@/components/intro/WelcomeIntro';
+import { ProjectsPage } from '@/pages/ProjectsPage';
+import { AboutPage } from '@/pages/AboutPage';
+import { ResumePage } from '@/pages/ResumePage';
+import { GuestbookPage } from '@/pages/GuestbookPage';
+import { ConsolePage } from '@/pages/ConsolePage';
+import { NotesPage } from '@/pages/NotesPage';
+import { NotesSection } from '@/components/sections/NotesSection';
 import { AboutSection } from '@/components/sections/AboutSection';
-import '@/styles/site.css';
+import { SettingsPage } from '@/pages/SettingsPage';
+import { usePageTone } from '@/lib/settings';
+import '@/styles/sketchbook.css';
 
 const BlogApp = React.lazy(() =>
   import('@/blog/BlogApp').then((module) => ({ default: module.BlogApp })),
@@ -24,6 +31,7 @@ const SparkDocsApp = React.lazy(() =>
 
 export default function App() {
   const { pathname, hash } = useLocation();
+  usePageTone(pathname);
   const isDocs = pathname === '/spark' || pathname.startsWith('/spark/');
   const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 
@@ -74,6 +82,14 @@ export default function App() {
     );
   }
 
+  if (pathname === '/projects') return <ProjectsPage />;
+  if (pathname === '/about') return <AboutPage />;
+  if (pathname === '/resume') return <ResumePage />;
+  if (pathname === '/guestbook') return <GuestbookPage />;
+  if (pathname === '/console') return <ConsolePage />;
+  if (pathname === '/notes') return <NotesPage />;
+  if (pathname === '/settings') return <SettingsPage />;
+
   if (pathname === '/intro') {
     return (
       <React.Suspense
@@ -91,7 +107,6 @@ export default function App() {
   return (
     <div className="site-root">
       <div className="site-grain" aria-hidden="true" />
-      <WelcomeIntro />
       <Navbar />
 
       <main id="main-content">
@@ -99,8 +114,8 @@ export default function App() {
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
-        <CaseStudiesSection />
         <CertificationsSection />
+        <NotesSection />
         <ContactSection />
       </main>
 

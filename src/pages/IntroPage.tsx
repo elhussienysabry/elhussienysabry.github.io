@@ -2,7 +2,6 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { siteConfig } from '@/data/portfolio';
-import '@/styles/site.css';
 
 /**
  * The story page. It holds the short version of the narrative and links back
@@ -73,11 +72,11 @@ export function IntroPage() {
         <p
           style={{
             marginTop: 24,
-            fontFamily: 'var(--font-mono)',
+            fontFamily: 'var(--font-code)',
             fontSize: 9,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: 'var(--color-muted)',
+            color: 'var(--chalk-faint)',
           }}
         >
           elhussieny.site · pipelines, storage, distributed compute

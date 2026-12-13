@@ -60,6 +60,17 @@ export function AboutSection() {
     >
       <div className="about-grid">
         <aside className="about-side">
+          <figure className="about-portrait">
+            <span className="portrait-tape" aria-hidden="true" />
+            <img
+              src="/avatar.jpg"
+              alt="Portrait of Elhussieny Sabry"
+              width="240"
+              height="240"
+              loading="lazy"
+            />
+            <figcaption>Elhussieny · data engineer</figcaption>
+          </figure>
           <dl className="about-kv">
             {specs.map((spec) => (
               <div key={spec.label}>
@@ -80,6 +91,12 @@ export function AboutSection() {
               I build data pipelines that end in tables people can trust. That means checks at the
               door, loads that survive a retry, and gates that stop bad data before it reaches a
               report.
+            </p>
+            <p>
+              I care about the step between a raw event and the number a manager reads. A pipeline
+              is only useful when its output answers a real question, with the right grain and the
+              right latency. So I learn the business side of the data, not just the tools that move
+              it.
             </p>
             <p>
               I study Business Information Systems at Menoufia University, which keeps me close to

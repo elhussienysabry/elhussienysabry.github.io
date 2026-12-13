@@ -4,18 +4,22 @@ import { siteConfig } from '@/data/portfolio';
 import { navigate, useLocation } from '@/lib/router';
 
 const footerNav = [
-  { label: 'About', href: '#about' },
-  { label: 'Toolkit', href: '#skills' },
-  { label: 'Work', href: '#projects' },
-  { label: 'Notes', href: '#case-studies' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
+  { label: 'Resume', href: '/resume' },
+  { label: 'Notes', href: '/notes' },
+  { label: 'Guestbook', href: '/guestbook' },
+  { label: 'Console', href: '/console' },
+  { label: 'Settings', href: '/settings' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { pathname } = useLocation();
   const isHome = pathname === '/';
+  const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 
   const go = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
@@ -31,7 +35,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="foot">
+    <footer className={`foot${isBlog ? ' foot--blog' : ''}`}>
       <div className="shell">
         <div className="foot-inner">
           <div className="foot-brand">

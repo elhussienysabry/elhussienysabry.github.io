@@ -5,6 +5,7 @@ import { getArticleModule } from './registry';
 import { BlogHome } from './BlogHome';
 import { ArticlePage, BlogNotFound } from './ArticlePage';
 import './blog.css';
+import '@/styles/notebook-blog.css';
 
 export function BlogApp() {
   const { pathname } = useLocation();
@@ -25,7 +26,7 @@ export function BlogApp() {
   }
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen blog-app">
       <Navbar />
       {page}
       <Footer />

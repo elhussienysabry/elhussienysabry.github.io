@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Blog on the chalkboard.
+
+   The archive and the article body keep their editorial colours, but they sit
+   on a paper sheet pinned to the board. The shared navigation, menu and footer
+   follow the chalk palette instead of the old light header.
+   ========================================================================== */
+
+.blog-shell {
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', system-ui, sans-serif;
+  --font-script: 'Caveat', 'Patrick Hand', cursive;
+  --font-read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-code: 'Fira Code', ui-monospace, monospace;
+  --board: #2c5b46;
+  --board-deep: #234a39;
+  --chalk: #f4f0e4;
+  --chalk-dim: rgba(244, 240, 228, 0.72);
+  --chalk-faint: rgba(244, 240, 228, 0.38);
+  --chalk-line: rgba(244, 240, 228, 0.2);
+  --chalk-yellow: #f0d477;
+  --chalk-blue: #9dc3dd;
+  --chalk-green: #a8d9b4;
+
+  --blog-paper: #f2ecdc;
+  --blog-cream: #f7f2e4;
+  --blog-ink: #2b2620;
+  --blog-soft: #443c32;
+  --blog-muted: #635749;
+  --blog-line: rgba(43, 38, 32, 0.18);
+  --blog-line-strong: rgba(43, 38, 32, 0.35);
+  --blog-blue: #8a3a22;
+  --blog-purple: #5a4a63;
+  --blog-green: #2f6b4b;
+  --blog-orange: #a65a2a;
+  --blog-pink: #a8422a;
+
+  min-height: 100vh;
+  color: var(--chalk);
+  font-family: var(--font-read);
+  background-color: var(--board);
+  background-image:
+    radial-gradient(ellipse at 22% 6%, rgba(255, 255, 255, 0.06), transparent 58%),
+    radial-gradient(ellipse at 82% 32%, rgba(0, 0, 0, 0.18), transparent 62%),
+    linear-gradient(rgba(245, 242, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 242, 232, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 46px 46px, 46px 46px;
+  background-attachment: fixed;
+}
+
+[data-theme='dark'] .blog-shell {
+  --board: #19281f;
+  background-color: #19281f;
+}
+
+[data-theme='dark'] .blog-app {
+  background-color: #19281f;
+}
+
+.blog-app {
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', system-ui, sans-serif;
+  --font-script: 'Caveat', 'Patrick Hand', cursive;
+  --font-read: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-code: 'Fira Code', ui-monospace, monospace;
+  --board: #2c5b46;
+  --board-deep: #234a39;
+  --chalk: #f4f0e4;
+  --chalk-dim: rgba(244, 240, 228, 0.72);
+  --chalk-faint: rgba(244, 240, 228, 0.38);
+  --chalk-line: rgba(244, 240, 228, 0.2);
+  --chalk-yellow: #f0d477;
+  --chalk-green: #a8d9b4;
+
+  min-height: 100vh;
+  color: var(--chalk);
+  font-family: var(--font-read);
+  background-color: var(--board);
+  background-image:
+    radial-gradient(ellipse at 22% 6%, rgba(255, 255, 255, 0.06), transparent 58%),
+    radial-gradient(ellipse at 82% 32%, rgba(0, 0, 0, 0.18), transparent 62%),
+    linear-gradient(rgba(245, 242, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 242, 232, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 46px 46px, 46px 46px;
+  background-attachment: fixed;
+}
+
+body:has(.blog-shell) {
+  background-color: #2c5b46;
+}
+
+[data-theme='dark'] body:has(.blog-shell) {
+  background-color: #19281f;
+}
+
+.blog-shell .blog-section-head h2,
+.blog-shell .blog-article-header h1,
+.blog-shell .blog-home-hero h1 {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* The printed notebook sits on the board. */
+.blog-shell .blog-home,
+.blog-shell .blog-article-page,
+.blog-shell .blog-not-found {
+  position: relative;
+  margin: clamp(20px, 3vw, 34px) auto;
+  padding: clamp(26px, 4vw, 54px) clamp(20px, 4vw, 52px);
+  border-radius: 2px;
+  background: var(--blog-paper);
+  color: var(--blog-ink);
+  box-shadow:
+    0 44px 70px -34px rgba(0, 0, 0, 0.92),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transform: rotate(-0.12deg);
+}
+
+.blog-shell .blog-home::before,
+.blog-shell .blog-article-page::before {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 104px;
+  height: 20px;
+  background: rgba(240, 212, 119, 0.7);
+  content: '';
+  transform: translateX(-50%) rotate(-1.5deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+}
+
+.blog-shell .blog-home {
+  margin-bottom: clamp(60px, 8vw, 90px);
+}
+
+.blog-shell .blog-article-page {
+  margin-bottom: clamp(60px, 8vw, 90px);
+}
+
+/* Shared navigation, in chalk. */
+.sn-nav--blog {
+  padding: calc(12px + 14px) clamp(18px, 4vw, 48px) 10px;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--chalk);
+  font-family: var(--font-read);
+  backdrop-filter: none;
+}
+
+.sn-nav--blog.sn-nav--scrolled {
+  background: linear-gradient(180deg, rgba(31, 66, 51, 0.97), rgba(31, 66, 51, 0.86));
+  box-shadow: 0 16px 30px -26px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme='dark'] .sn-nav--blog.sn-nav--scrolled {
+  background: linear-gradient(180deg, rgba(18, 31, 24, 0.97), rgba(18, 31, 24, 0.86));
+}
+
+.sn-nav--blog .sn-brand {
+  color: var(--chalk);
+}
+
+.sn-nav--blog .sn-mark {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--chalk);
+  border-radius: 50% 46% 54% 48%;
+  color: var(--chalk-yellow);
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transform: rotate(-4deg);
+}
+
+.sn-nav--blog .sn-brand-copy b {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.sn-nav--blog .sn-brand-copy i {
+  font-family: var(--font-script);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--chalk-dim);
+}
+
+.sn-nav--blog .sn-tabs {
+  gap: 18px;
+  padding-top: 2px;
+}
+
+.sn-nav--blog .sn-tab {
+  width: 92px;
+  min-height: 52px;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 6px 10px;
+  border-radius: 2px 2px 4px 3px;
+  background: var(--tab-tone, #f3e3a6);
+  color: #33291f;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow:
+    0 10px 16px -8px rgba(0, 0, 0, 0.55),
+    inset 0 -8px 10px -10px rgba(0, 0, 0, 0.4);
+  transform: rotate(var(--tab-tilt, 0deg));
+}
+
+.sn-nav--blog .sn-tab:hover {
+  transform: rotate(0deg) translateY(-2px);
+  color: #33291f;
+  box-shadow: 0 16px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+.sn-nav--blog .sn-tab[aria-current='true'] {
+  color: #33291f;
+  box-shadow: 0 16px 24px -12px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(43, 38, 32, 0.45);
+}
+
+.sn-nav--blog .sn-tab-n {
+  font-family: var(--font-code);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.sn-nav--blog .sn-burger {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--chalk);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--chalk);
+}
+
+.sn-nav--blog .sn-burger:hover {
+  color: var(--chalk-yellow);
+}
+
+/* Menu and footer for the blog. */
+.menu--blog {
+  background: var(--board-deep);
+  background-image:
+    linear-gradient(rgba(245, 242, 232, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 242, 232, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  color: var(--chalk);
+}
+
+.menu--blog .sn-brand {
+  color: var(--chalk);
+}
+
+.menu--blog .sn-mark {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--chalk);
+  border-radius: 50% 46% 54% 48%;
+  color: var(--chalk-yellow);
+  font-family: var(--font-hand);
+  font-size: 17px;
+  transform: rotate(-4deg);
+}
+
+.menu--blog .sn-brand-copy b {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.menu--blog .sn-brand-copy i {
+  font-family: var(--font-script);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--chalk-dim);
+}
+
+.menu--blog .sn-burger {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--chalk);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--chalk);
+}
+
+.menu--blog .menu-item {
+  border-bottom: 1px dashed var(--chalk-line);
+  color: var(--chalk);
+  font-family: var(--font-hand);
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.menu--blog .menu-item .n {
+  color: var(--chalk-yellow);
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.menu--blog .menu-item .menu-arrow {
+  color: var(--chalk-faint);
+}
+
+.menu--blog .menu-item:hover {
+  color: var(--chalk-yellow);
+}
+
+.menu--blog .menu-item:hover .menu-arrow {
+  color: var(--chalk-yellow);
+}
+
+.menu--blog .menu-foot {
+  border-top: 1px dashed var(--chalk-line);
+}
+
+.menu--blog .menu-mail {
+  color: var(--chalk);
+  font-family: var(--font-hand);
+  font-size: clamp(20px, 4vw, 30px);
+}
+
+.menu--blog .socials {
+  color: var(--chalk-dim);
+  font-family: var(--font-script);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.foot--blog {
+  margin-top: clamp(30px, 4vw, 48px);
+  padding-bottom: calc(20px + 14px);
+}
+
+.foot--blog .shell {
+  padding-top: 24px;
+  padding-bottom: 0;
+  border-top: 1px dashed var(--chalk-line);
+}
+
+.foot--blog .foot-brand b {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--chalk);
+}
+
+.foot--blog .foot-brand span {
+  font-family: var(--font-script);
+  font-size: 16px;
+  color: var(--chalk-dim);
+}
+
+.foot--blog .foot-nav a {
+  font-family: var(--font-script);
+  font-size: 17px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--chalk-dim);
+}
+
+.foot--blog .foot-nav a:hover {
+  color: var(--chalk-yellow);
+}
+
+.foot--blog .foot-note {
+  font-family: var(--font-code);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--chalk-faint);
+}
+
+.foot--blog .foot-note button {
+  color: var(--chalk-dim);
+  font-family: var(--font-script);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.foot--blog .foot-note button:hover {
+  color: var(--chalk-yellow);
+}
+
+.to-top--blog {
+  background: var(--chalk-yellow);
+  color: #33291f;
+  border-radius: 3px;
+  transform: rotate(-3deg);
+}
+
+.to-top--blog:hover {
+  background: var(--chalk-yellow);
+  transform: rotate(0deg) translateY(-2px);
+}
+
+/* The sheet carries its own ink, so links and buttons stay editorial. */
+.blog-shell .blog-home a,
+.blog-shell .blog-article-page a,
+.blog-shell .blog-not-found a {
+  color: var(--blog-blue);
+}
+
+.blog-shell .blog-home a.blog-home-foot-link,
+.blog-shell .blog-article-page .blog-pagination-link,
+.blog-shell .blog-article-page .blog-button {
+  color: var(--blog-ink);
+}
+
+.blog-shell .blog-article-page .blog-button-primary {
+  color: var(--blog-cream);
+}
+
+@media (max-width: 680px) {
+  .sn-nav--blog {
+    padding: calc(8px + 7px) 16px 8px;
+  }
+
+  .sn-nav--blog .sn-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .sn-nav--blog .sn-brand-copy b {
+    font-size: 19px;
+  }
+
+  .sn-nav--blog .sn-brand-copy i {
+    font-size: 14px;
+  }
+
+  .blog-shell .blog-home,
+  .blog-shell .blog-article-page,
+  .blog-shell .blog-not-found {
+    margin: 12px auto;
+    padding: 26px 16px 30px;
+    transform: none;
+  }
+
+  .blog-shell .blog-home::before,
+  .blog-shell .blog-article-page::before {
+    display: none;
+  }
+}

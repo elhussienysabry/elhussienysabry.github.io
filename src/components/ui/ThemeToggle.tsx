@@ -1,6 +1,8 @@
 import React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme, type ThemeMode } from '@/lib/theme';
+import { useSettings } from '@/lib/settings';
+import { playSound } from '@/lib/tone';
 
 const options: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -9,13 +11,19 @@ const options: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 
 export function ThemeToggle() {
   const { resolved, toggle } = useTheme();
+  const { settings } = useSettings();
   const next = resolved === 'dark' ? 'light' : 'dark';
   const label = resolved === 'dark' ? 'Dark' : 'Light';
 
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => {
+        if (settings.soundOn) {
+          playSound(next === 'dark' ? 'theme-dark' : 'theme-light', settings.volume);
+        }
+        toggle();
+      }}
       aria-label={`Theme: ${label}. Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
       className="nav-icon"

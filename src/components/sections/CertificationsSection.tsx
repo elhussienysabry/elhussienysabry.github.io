@@ -72,7 +72,7 @@ export function CertificationsSection() {
   return (
     <Section
       id="certifications"
-      index="05"
+      index="04"
       kicker="Credentials"
       title={
         <>
@@ -131,7 +131,7 @@ export function CertificationsSection() {
                 maxWidth: '46ch',
                 fontSize: 13.5,
                 lineHeight: 1.65,
-                color: 'var(--color-muted)',
+                color: 'var(--chalk-dim)',
               }}
             >
               {featured.description}

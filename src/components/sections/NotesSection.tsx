@@ -1,18 +1,23 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
 import { Section } from '@/components/ui/Components';
-import { caseStudies } from '@/data/portfolio';
+import { defaultNotes, defaultState, loadNotes, type NoteEntry } from '@/data/notes';
 
 /**
- * Engineering notes as a native disclosure list. No JavaScript, no animation
- * library, no hidden content: the browser handles the open state and the
- * printed page still shows every note.
+ * Engineering notes on the home page, as a native disclosure list. The owner
+ * editor and the to-dos live on /notes; this list is the public copy.
  */
-export function CaseStudiesSection() {
+export function NotesSection() {
+  const [notes, setNotes] = React.useState<NoteEntry[]>(defaultNotes);
+
+  React.useEffect(() => {
+    setNotes(loadNotes().notes);
+  }, []);
+
   return (
     <Section
-      id="case-studies"
-      index="04"
+      id="notes"
+      index="05"
       kicker="Engineering notes"
       title={
         <>
@@ -22,29 +27,33 @@ export function CaseStudiesSection() {
       lede="Short, honest explanations of the concepts I keep coming back to — written while learning them."
       meta={
         <>
-          <b>{String(caseStudies.length).padStart(2, '0')} notes</b>
+          <b>{String(notes.length).padStart(2, '0')} notes</b>
           <br />
-          Concepts in practice
+          {defaultState.todos.length} to-dos on the desk
           <br />
           Open one to read
         </>
       }
     >
       <div className="notes">
-        {caseStudies.map((study, index) => (
-          <details className="note" key={study.id}>
+        {notes.map((note, index) => (
+          <details
+            className="note"
+            key={note.id}
+            style={{ '--note': note.color } as React.CSSProperties}
+          >
             <summary>
               <span className="note-n">N{String(index + 1).padStart(2, '0')}</span>
               <span>
-                <span className="note-title">{study.title}</span>
-                <span className="note-sub">{study.subtitle}</span>
+                <span className="note-title">{note.title}</span>
+                <span className="note-sub">{note.subtitle}</span>
               </span>
               <Plus className="note-x" size={15} aria-hidden="true" />
             </summary>
             <div className="note-body">
-              <p>{study.description}</p>
+              <p>{note.description}</p>
               <div className="concepts">
-                {study.concepts.map((concept) => (
+                {note.concepts.map((concept) => (
                   <span key={concept}>{concept}</span>
                 ))}
               </div>

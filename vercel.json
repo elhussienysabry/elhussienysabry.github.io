@@ -8,7 +8,13 @@
     { "source": "/spark", "destination": "/index.html" },
     { "source": "/spark/(.*)", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
-    { "source": "/blog/(.*)", "destination": "/index.html" }
+    { "source": "/blog/(.*)", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/resume", "destination": "/index.html" },
+    { "source": "/guestbook", "destination": "/index.html" },
+    { "source": "/notes", "destination": "/index.html" },
+    { "source": "/console", "destination": "/index.html" }
   ],
   "headers": [
     {
