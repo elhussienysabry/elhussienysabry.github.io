@@ -27,6 +27,8 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  /** A phrase of `description` that the project card marks with a highlighter. */
+  highlight?: string;
   longDescription: string;
   tech: string[];
   highlights: string[];
@@ -47,6 +49,7 @@ export const projects: Project[] = [
       'An end-to-end ELT platform for an e-commerce data platform, built with strict schema governance, idempotent warehousing, and continuous observability.',
     longDescription:
       'RetailFlow simulates a real-world enterprise data engineering scenario: ingesting multi-format retail data, validating schemas dynamically, loading into a lakehouse architecture, transforming with dbt, and monitoring pipeline health. The project emphasizes engineering rigor over raw tooling — schema drift detection prevents silent data corruption, idempotent loading patterns enable safe retries and backfills, and automated circuit breakers halt the pipeline when data quality degrades beyond acceptable thresholds.',
+    highlight: 'strict schema governance',
     tech: ['Python', 'PostgreSQL', 'DuckDB', 'Parquet', 'dbt', 'Docker', 'pytest', 'GitHub Actions', 'Streamlit'],
     highlights: [
       'Schema drift validation detects column additions, removals, and type mismatches before ingestion',
@@ -76,6 +79,7 @@ export const projects: Project[] = [
       'A self-contained Apache Spark 4.2.1 lab in Docker Compose: a standalone master, two workers, JupyterLab, and a History Server, plus 81 curriculum notebooks.',
     longDescription:
       'Spark-Docker is a local Apache Spark 4.2.1 environment built for learning distributed data processing by operating it. Docker Compose starts a standalone master, two workers, a History Server, and JupyterLab on one bridge network. The curriculum spans 14 modules and 81 notebooks — 77 core topics plus four end-to-end business case studies — with controlled experiments for shuffles, joins, caching, memory, adaptive query execution, streaming, and data skew. Event logs are shared with the History Server, datasets are deterministic, and every notebook is validated for structure and Python syntax. It is a teaching lab, not a production benchmark.',
+    highlight: '81 curriculum notebooks',
     tech: ['Apache Spark', 'PySpark', 'Docker Compose', 'JupyterLab', 'Python', 'Parquet'],
     highlights: [
       'Five-service standalone cluster: master, two workers, History Server, and JupyterLab',
@@ -105,6 +109,7 @@ export const projects: Project[] = [
       'A complete analytics solution featuring deterministic synthetic data generation, validated SQLite ingestion, analytical SQL reporting, and an interactive dashboard.',
     longDescription:
       'SalesPulse demonstrates the full lifecycle of a data analytics project: generating structured synthetic sales datasets with reproducible random seeds, validating and ingesting them into an SQLite database, running analytical SQL queries to compute business KPIs, and presenting insights through an interactive Streamlit dashboard. The focus is on deterministic reproducibility — the same seed always produces the same dataset, making testing and debugging straightforward.',
+    highlight: 'deterministic synthetic data generation',
     tech: ['Python', 'SQL', 'SQLite', 'Pandas', 'Streamlit', 'Plotly'],
     highlights: [
       'Deterministic synthetic data generation for reproducible testing',
@@ -133,6 +138,7 @@ export const projects: Project[] = [
       'A Python utility for consolidating Excel and CSV files with intelligent column mapping, data validation, and automated reporting.',
     longDescription:
       'MergeMate solves a common data engineering problem: merging files with inconsistent schemas. It features smart column mapping that handles exact matches automatically while surfacing ambiguous matches for manual review. Three configurable policies handle missing columns — fill with blanks, exclude, or reject — giving users control over data completeness. A dual CLI and Streamlit interface shares the same modular core logic, with SHA-256 cryptographic hashing verifying input file immutability.',
+    highlight: 'intelligent column mapping',
     tech: ['Python', 'Pandas', 'Streamlit', 'openpyxl', 'CLI'],
     highlights: [
       'Smart column mapping with normalized header matching',
@@ -160,6 +166,7 @@ export const projects: Project[] = [
       'A Python-based multi-client chat server built to explore networking fundamentals, socket programming, and concurrency patterns.',
     longDescription:
       'Termchat is a systems learning project focused on understanding how network applications work at the socket level. It implements a multi-client chat server using raw Python TCP socket programming and threading, handling concurrent connections and broadcasting messages between clients. The project demonstrates practical low-level networking and concurrency concepts without relying on high-level frameworks.',
+    highlight: 'socket programming',
     tech: ['Python', 'Sockets', 'Threading', 'TCP/IP', 'CLI'],
     highlights: [
       'Multi-client support with concurrent connection handling',

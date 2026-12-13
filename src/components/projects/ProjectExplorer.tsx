@@ -1,23 +1,55 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, BookOpen, Github, Plus } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Database,
+  ExternalLink,
+  Github,
+  GraduationCap,
+  Maximize2,
+  Wrench,
+} from 'lucide-react';
 import { ProjectSketch } from '@/components/ui/Sketch';
-import { projects } from '@/data/portfolio';
+import { projects, type Project } from '@/data/portfolio';
 import { Link } from '@/lib/router';
 
 const categoryLabels: Record<string, string> = {
   all: 'All',
-  'data-engineering': 'Data engineering',
+  'data-engineering': 'Data pipeline',
   analytics: 'Analytics',
-  tools: 'Tools',
-  learning: 'Learning',
+  tools: 'Tool',
+  learning: 'Learning lab',
+};
+
+const categoryIcons: Record<Project['category'], React.ComponentType<{ size?: number }>> = {
+  'data-engineering': Database,
+  analytics: BarChart3,
+  tools: Wrench,
+  learning: GraduationCap,
 };
 
 const filters = ['all', 'data-engineering', 'learning', 'analytics', 'tools'];
 
-const tilts = ['-0.5deg', '0.6deg', '-0.35deg', '0.4deg', '-0.6deg'];
+const tilts = ['-0.6deg', '0.5deg', '-0.4deg', '0.45deg', '-0.5deg'];
+
+/** Split a description around its highlighted phrase so the card can mark it. */
+function describe(project: Project) {
+  const phrase = project.highlight;
+  if (!phrase) return project.description;
+  const at = project.description.indexOf(phrase);
+  if (at < 0) return project.description;
+  return (
+    <>
+      {project.description.slice(0, at)}
+      <mark>{phrase}</mark>
+      {project.description.slice(at + phrase.length)}
+    </>
+  );
+}
 
 /**
- * Filters and notebook cards for the project list. The home page and the
+ * Filter row and paper cards for the project list. The home page and the
  * Projects page share this component so both stay in step.
  */
 export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: string }) {
@@ -61,53 +93,75 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
         })}
       </div>
 
-      <div className="work-grid">
+      <div className="pgrid">
         {visible.map((project) => {
           const index = projects.findIndex((p) => p.id === project.id);
           const open = openId === project.id;
+          const Icon = categoryIcons[project.category];
 
           return (
             <article
-              className="work-card"
+              className="pcard"
               key={project.id}
               id={project.id}
               data-open={open ? 'true' : 'false'}
               style={{ '--tilt': tilts[index % tilts.length] } as React.CSSProperties}
             >
-              <span className="work-clip" aria-hidden="true" />
-              <button
-                type="button"
-                className="work-head"
-                aria-expanded={open}
-                aria-controls={`project-${project.id}`}
-                onClick={() => setOpenId((current) => (current === project.id ? null : project.id))}
-              >
-                <span className="work-thumb">
-                  <ProjectSketch id={project.id} />
-                </span>
+              <span className="pcard-tape pcard-tape--left" aria-hidden="true" />
+              <span className="pcard-tape pcard-tape--right" aria-hidden="true" />
 
-                <span className="work-head-copy">
-                  <span className="work-meta">
-                    <i>no. {String(index + 1).padStart(2, '0')}</i>
-                    <i>{categoryLabels[project.category]}</i>
-                  </span>
-                  <span className="work-title">{project.title}</span>
-                  <span className="work-sub">{project.subtitle}</span>
-                  <span className="work-desc">{project.description}</span>
-                  <span className="work-tags">
-                    {project.tech.slice(0, 4).map((tech) => (
-                      <i key={tech}>{tech}</i>
-                    ))}
-                  </span>
-                </span>
+              <div className="pcard-shot">
+                <ProjectSketch id={project.id} />
+              </div>
 
-                <span className="work-toggle" aria-hidden="true">
-                  {open ? 'Close notes' : 'Build notes'}
-                  <span className="work-plus">
-                    <Plus size={14} />
-                  </span>
+              <div className="pcard-titlerow">
+                <h3 className="pcard-title">{project.title}</h3>
+                <span className="pcard-chip">
+                  <Icon size={11} />
+                  {categoryLabels[project.category]}
                 </span>
-              </button>
+              </div>
+
+              <p className="pcard-tech">{project.tech.slice(0, 3).join(' / ')}</p>
+              <p className="pcard-desc">{describe(project)}</p>
+
+              <ul className="pcard-tags">
+                {project.tech.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+
+              <div className="pcard-foot">
+                <div className="pcard-links">
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    Source
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                      Live demo
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  )}
+                  {project.docsUrl && (
+                    <Link href={project.docsUrl}>
+                      Docs
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  className="pcard-more"
+                  aria-expanded={open}
+                  aria-controls={`project-${project.id}`}
+                  onClick={() => setOpenId((current) => (current === project.id ? null : project.id))}
+                >
+                  {open ? 'Close notes' : 'Read more'}
+                  <Maximize2 size={12} aria-hidden="true" />
+                </button>
+              </div>
 
               <div className="work-body" id={`project-${project.id}`} inert={!open}>
                 <div className="work-body-in">
@@ -125,9 +179,9 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
                     </ul>
                   </div>
 
-                  <div className="work-block work-block--wide">
+                  <div className="work-block">
                     <h4>Key features</h4>
-                    <ul className="work-features">
+                    <ul className="work-list">
                       {project.features.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -138,7 +192,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                       <Github size={13} aria-hidden="true" />
                       Source code
-                      <ArrowUpRight size={12} aria-hidden="true" />
+                      <ExternalLink size={12} aria-hidden="true" />
                     </a>
                     {project.docsUrl && (
                       <Link href={project.docsUrl}>
@@ -146,12 +200,6 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
                         Documentation
                         <ArrowUpRight size={12} aria-hidden="true" />
                       </Link>
-                    )}
-                    {project.demoUrl && (
-                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                        Live demo
-                        <ArrowUpRight size={12} aria-hidden="true" />
-                      </a>
                     )}
                   </div>
                 </div>
