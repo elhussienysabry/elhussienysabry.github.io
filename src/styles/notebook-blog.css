@@ -1123,3 +1123,7 @@ body:has(.blog-shell) {
     display: none;
   }
 }
+
+[data-theme='dark'] .blog-shell .blog-article-cover figcaption {
+  color: var(--chalk-dim);
+}
