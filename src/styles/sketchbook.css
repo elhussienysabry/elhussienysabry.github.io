@@ -858,6 +858,8 @@ html:has(.site-root) {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  translate: var(--shift-x, 0px) var(--shift-y, 0px);
+  transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .doodle {

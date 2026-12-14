@@ -15,8 +15,36 @@ const ink = {
 };
 
 export function ChalkDoodles() {
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  // The drawings lean a few pixels toward the pointer, like chalk on a board
+  // that you are standing in front of. Reduced motion keeps them still.
+  React.useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const node = ref.current;
+    if (!node) return;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const paint = () => {
+      frame = 0;
+      node.style.setProperty('--shift-x', `${x.toFixed(2)}px`);
+      node.style.setProperty('--shift-y', `${y.toFixed(2)}px`);
+    };
+    const onMove = (event: PointerEvent) => {
+      x = (event.clientX / window.innerWidth - 0.5) * 16;
+      y = (event.clientY / window.innerHeight - 0.5) * 10;
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <div className="doodles" aria-hidden="true">
+    <div className="doodles" ref={ref} aria-hidden="true">
       <svg className="doodle doodle--bulb" viewBox="0 0 110 130" {...ink}>
         <path d="M55 18c-19 0-31 13-31 29 0 11 6 17 11 24 3 4 5 8 5 13h30c0-5 2-9 5-13 5-7 11-13 11-24 0-16-12-29-31-29Z" />
         <path d="M43 98h24M46 108h18M50 118h10" />
