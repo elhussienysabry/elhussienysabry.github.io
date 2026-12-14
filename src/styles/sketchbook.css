@@ -695,14 +695,187 @@ html:has(.site-root) {
   width: 100%;
   max-width: 470px;
   margin-top: 18px;
-  border-radius: 8px;
-  background: #24211e;
-  color: #dbe4d6;
+}
+
+/* Terminal window with a neofetch screen, drawn to match a desktop app */
+.nf-window {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #333;
+  color: #e0e3e0;
+  font-family: var(--font-code);
   box-shadow:
-    0 40px 60px -34px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transform: rotate(0.8deg);
+    0 44px 70px -36px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nf-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  background: #353535;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.nf-lights {
+  position: absolute;
+  left: 16px;
+  display: inline-flex;
+  gap: 8px;
+}
+
+.nf-lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.nf-lights i:nth-child(1) {
+  background: #ff5f56;
+}
+
+.nf-lights i:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.nf-lights i:nth-child(3) {
+  background: #27c93f;
+}
+
+.nf-title {
+  font-size: 12.5px;
+  color: #aaacaa;
+  letter-spacing: 0.01em;
+}
+
+.nf-body {
+  padding: 18px 20px 20px;
+  background: #262626;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.nf-line {
+  margin: 0;
+  color: #e6e9e6;
+  white-space: pre-wrap;
+}
+
+.nf-line--last {
+  margin-top: 14px;
+}
+
+.nf-user,
+.nf-colon,
+.nf-path,
+.nf-dollar,
+.nf-key {
+  color: #6ee7a0;
+}
+
+.nf-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.nf-art {
+  margin: 0;
+  color: #cfd4cf;
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.nf-info {
+  min-width: 0;
+}
+
+.nf-head {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.nf-row {
+  margin: 0;
+  color: #dcdedc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nf-swatch {
+  display: block;
+  height: 9px;
+  margin-top: 12px;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    #f37ba0 0 10%,
+    #f6a06f 10% 20%,
+    #f7d96f 20% 30%,
+    #a8e07a 30% 40%,
+    #6fd8a1 40% 50%,
+    #6fd3d8 50% 60%,
+    #6fa8e8 60% 70%,
+    #9b7ff0 70% 80%,
+    #d67be8 80% 90%,
+    #f37ba0 90% 100%
+  );
+}
+
+.nf-caret {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  background: #e6e9e6;
+  animation: nf-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes nf-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-term-hint {
+  margin: 12px 0 0;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 15px;
+  color: var(--chalk-dim);
+}
+
+.hero-term-hint a {
+  color: var(--chalk-yellow);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .nf-art {
+    font-size: 8.5px;
+  }
+
+  .nf-body {
+    padding: 14px 14px 16px;
+    font-size: 11.5px;
+  }
+
+  .nf-row {
+    white-space: normal;
+  }
 }
 
 .terminal-tape {

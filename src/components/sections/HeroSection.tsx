@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, FileText } from 'lucide-react';
 import { siteConfig } from '@/data/portfolio';
 import { ChalkDoodles } from '@/components/ui/Sketch';
-import { DataConsole } from '@/components/terminal/DataConsole';
+import { NeofetchCard } from '@/components/terminal/NeofetchCard';
 import { Link } from '@/lib/router';
 
 const tools = [
@@ -122,19 +122,9 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0, rotate: 0.8 }}
           transition={{ duration: 1, delay: 0.3, ease }}
         >
-          <span className="terminal-tape" aria-hidden="true" />
-          <div className="term-top">
-            <span className="term-dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="term-title">elhussieny@portfolio: ~</span>
-            <span className="term-live">interactive</span>
-          </div>
-          <DataConsole />
-          <p className="term-foot">
-            <span aria-hidden="true">$</span> local simulator — no server round trip.
+          <NeofetchCard />
+          <p className="hero-term-hint">
+            <Link href="/console">Type in the real console →</Link>
           </p>
         </motion.div>
       </div>
