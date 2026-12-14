@@ -6,6 +6,7 @@ import { SkillsSection } from '@/components/sections/SkillsSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
 import { ContactSection } from '@/components/sections/ContactSection';
+import { GuestbookSection } from '@/components/sections/GuestbookSection';
 import { IntroPage } from '@/pages/IntroPage';
 import { ProjectsPage } from '@/pages/ProjectsPage';
 import { AboutPage } from '@/pages/AboutPage';
@@ -122,6 +123,7 @@ export default function App() {
         <CertificationsSection />
         <NotesSection />
         <ContactSection />
+        <GuestbookSection index="08" />
       </main>
 
       <Footer />

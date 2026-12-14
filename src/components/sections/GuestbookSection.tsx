@@ -27,7 +27,7 @@ type Status =
  * "Pass me a note" — the public wall. Notes come from the guestbook endpoint;
  * without it they stay in this browser and the form says so.
  */
-export function GuestbookSection() {
+export function GuestbookSection({ index = '05' }: { index?: string }) {
   const [notes, setNotes] = React.useState<GuestNote[]>([]);
   const [shared, setShared] = React.useState(true);
   const [loading, setLoading] = React.useState(true);
@@ -155,7 +155,7 @@ export function GuestbookSection() {
   return (
     <Section
       id="guestbook"
-      index="05"
+      index={index}
       kicker="Guestbook"
       title={
         <>
