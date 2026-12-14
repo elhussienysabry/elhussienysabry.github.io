@@ -122,8 +122,8 @@ export default function App() {
         <ProjectsSection />
         <CertificationsSection />
         <NotesSection />
+        <GuestbookSection index="07" />
         <ContactSection />
-        <GuestbookSection index="08" />
       </main>
 
       <Footer />

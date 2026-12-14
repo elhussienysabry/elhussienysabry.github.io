@@ -14,7 +14,7 @@ export function ContactSection() {
     <section id="contact" className="sec sec-contact">
       <div className="shell">
         <SectionHeader
-          index="07"
+          index="08"
           kicker="Contact"
           title={
             <>
