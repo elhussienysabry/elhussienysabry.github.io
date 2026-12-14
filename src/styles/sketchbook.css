@@ -3960,6 +3960,170 @@ a.contact-cell:hover {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Ambient motion — chalk dust, a drawn scroll line, floating doodles
+   -------------------------------------------------------------------------- */
+
+.chalk-drift {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drift-speck {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  animation-name: drift-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.drift-speck--diamond {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.drift-speck--plus {
+  background: none;
+}
+
+.drift-speck--plus::before,
+.drift-speck--plus::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.drift-speck--plus::before {
+  inset: 46% 0;
+}
+
+.drift-speck--plus::after {
+  inset: 0 46%;
+}
+
+@keyframes drift-up {
+  0% {
+    translate: 0 30px;
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--drift-o, 0.3);
+  }
+  78% {
+    opacity: var(--drift-o, 0.3);
+  }
+  100% {
+    translate: var(--drift-x, 0px) -180px;
+    opacity: 0;
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 55;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--chalk-yellow), var(--chalk-pink) 52%, var(--chalk-blue));
+  box-shadow: 0 0 10px rgba(240, 212, 119, 0.35);
+  pointer-events: none;
+}
+
+.doodle {
+  animation: doodle-drift 11s ease-in-out infinite alternate;
+}
+
+.doodle--bulb {
+  animation-duration: 9s;
+  animation-delay: -1.5s;
+}
+
+.doodle--cloud {
+  animation-duration: 14s;
+  animation-delay: -7s;
+}
+
+.doodle--network {
+  animation-duration: 12s;
+  animation-delay: -3s;
+}
+
+.doodle--sine {
+  animation-duration: 10s;
+  animation-delay: -5s;
+}
+
+.doodle--code {
+  animation-duration: 13s;
+  animation-delay: -2s;
+}
+
+.doodle--plane {
+  animation-duration: 11s;
+  animation-delay: -6s;
+}
+
+.doodle--orbit {
+  animation-duration: 15s;
+  animation-delay: -4s;
+}
+
+.doodle--equation {
+  animation-duration: 12s;
+  animation-delay: -8s;
+}
+
+@keyframes doodle-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -9px;
+  }
+}
+
+.hero-eyebrow span {
+  display: inline-block;
+  animation: chalk-turn 20s linear infinite;
+}
+
+@keyframes chalk-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.sec-title-in::after {
+  animation: chalk-breathe 6s ease-in-out infinite;
+}
+
+@keyframes chalk-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tape-note {
+  transition: translate 0.3s ease, rotate 0.3s ease;
+}
+
+.tape-note:hover {
+  translate: 0 -2px;
+  rotate: -1.2deg;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-root *,
   .site-root *::before,

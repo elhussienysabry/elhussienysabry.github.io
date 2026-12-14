@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Navbar, Footer, ScrollToTop } from '@/components/layout/Layout';
 import { Link } from '@/lib/router';
+import { ChalkDrift, ScrollProgress } from '@/components/ui/Ambience';
 
 /** Shared frame for the standalone pages: board, navigation, grain, footer. */
 export function PageShell({
@@ -14,6 +15,8 @@ export function PageShell({
   return (
     <div className="site-root">
       <div className="site-grain" aria-hidden="true" />
+      <ChalkDrift />
+      <ScrollProgress />
       <Navbar />
       <main id="main-content" className={`page-shell ${className}`}>
         {children}

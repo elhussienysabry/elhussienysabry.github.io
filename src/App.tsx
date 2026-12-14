@@ -17,6 +17,7 @@ import { NotesSection } from '@/components/sections/NotesSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { LoginPage } from '@/pages/LoginPage';
+import { ChalkDrift, ScrollProgress } from '@/components/ui/Ambience';
 import { usePageTone } from '@/lib/settings';
 import '@/styles/sketchbook.css';
 
@@ -109,6 +110,8 @@ export default function App() {
   return (
     <div className="site-root">
       <div className="site-grain" aria-hidden="true" />
+      <ChalkDrift />
+      <ScrollProgress />
       <Navbar />
 
       <main id="main-content">
