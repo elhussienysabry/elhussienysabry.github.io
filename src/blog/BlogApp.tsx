@@ -1,5 +1,6 @@
 import React from 'react';
 import { Footer, Navbar, ScrollToTop } from '@/components/layout/Layout';
+import { ChalkDrift, ScrollProgress } from '@/components/ui/Ambience';
 import { useLocation } from '@/lib/router';
 import { getArticleModule } from './registry';
 import { BlogHome } from './BlogHome';
@@ -27,6 +28,8 @@ export function BlogApp() {
 
   return (
     <div className="min-h-screen blog-app">
+      <ChalkDrift />
+      <ScrollProgress />
       <Navbar />
       {page}
       <Footer />
