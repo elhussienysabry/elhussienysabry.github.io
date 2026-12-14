@@ -383,3 +383,217 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Portfolio frame
+
+   The docs page now sits inside the same shell as the rest of the site:
+   the chalkboard navigation on top, the board behind, and the site footer
+   below the reading sheet. These rules place the docs bar under the sticky
+   navigation and give the wrapper the tokens the shared pieces expect.
+   ========================================================================== */
+
+.spark-docs {
+  --frame: 14px;
+  --board: #2c5b46;
+  --board-deep: #234a39;
+  --wood: #6d4c2f;
+  --kraft: #cdb18a;
+  --kraft-deep: #bb9b70;
+  --chalk-blue: #9dc3dd;
+  --chalk-pink: #eaa9b4;
+  --ink-soft: #443c32;
+  --ink-muted: #635749;
+}
+
+.spark-docs .sn-nav {
+  position: sticky;
+  top: 0;
+}
+
+.docs-header {
+  position: sticky;
+  top: var(--docs-nav-h, 0px);
+  z-index: 18;
+  height: 52px;
+  border-bottom: 1px dashed var(--chalk-line);
+  background: rgba(35, 74, 57, 0.94);
+  backdrop-filter: blur(9px);
+}
+
+[data-theme='dark'] .docs-header {
+  background: rgba(19, 31, 24, 0.94);
+}
+
+.docs-header-inner {
+  height: 52px;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+.docs-brand {
+  gap: 8px;
+}
+
+.docs-brand-text strong {
+  font-size: 17px;
+}
+
+.docs-brand-text span {
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--chalk-faint);
+}
+
+/* The reading column keeps its own margin under the two bars. */
+.docs-layout {
+  padding-top: 12px;
+}
+
+.docs-sidebar {
+  top: calc(var(--docs-nav-h, 0px) + 52px);
+  height: calc(100vh - var(--docs-nav-h, 0px) - 52px);
+  padding-left: clamp(20px, 4vw, 56px);
+}
+
+.docs-toc {
+  top: calc(var(--docs-nav-h, 0px) + 52px);
+  max-height: calc(100vh - var(--docs-nav-h, 0px) - 52px);
+}
+
+/* The page title now follows the home page's hand lettering. */
+.docs-main .doc-page-header h1,
+.docs-main .doc-hero h1 {
+  font-family: var(--font-hand);
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.06;
+  letter-spacing: 0;
+}
+
+.docs-main .doc-page-header,
+.docs-main .doc-hero {
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--sdoc-border);
+}
+
+/* The site footer closes the page, as it does on every other route. */
+.spark-docs .foot {
+  position: relative;
+  z-index: 2;
+}
+
+.spark-docs .foot .shell {
+  max-width: 1500px;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+@media (max-width: 1024px) {
+  .docs-header {
+    position: sticky;
+  }
+
+  .docs-sidebar,
+  .docs-toc {
+    top: auto;
+    height: auto;
+    max-height: none;
+  }
+
+  .spark-docs .foot {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 680px) {
+  .docs-header,
+  .docs-header-inner {
+    height: 48px;
+  }
+
+  .docs-layout {
+    padding-top: 4px;
+  }
+}
+
+/* The docs name sits in the same hand as the rest of the site header. */
+.docs-brand-text strong {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--chalk);
+}
+
+@media (max-width: 680px) {
+  .docs-brand-text strong {
+    font-size: 15px;
+  }
+
+  .docs-brand-text span {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Sidebar links keep the chalk palette on the board. */
+.spark-docs .docs-nav-group-button {
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--chalk-faint);
+}
+
+.spark-docs .docs-nav-group-button:hover {
+  color: var(--chalk);
+}
+
+.spark-docs .docs-nav-link {
+  color: var(--chalk-dim);
+  font-family: var(--font-script);
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.spark-docs .docs-nav-link:hover {
+  color: var(--chalk);
+  background: rgba(244, 240, 228, 0.07);
+}
+
+.spark-docs .docs-nav-link.is-active {
+  color: var(--chalk-yellow);
+  background: rgba(240, 212, 119, 0.1);
+}
+
+.spark-docs .docs-nav-source {
+  color: var(--chalk-dim);
+  font-family: var(--font-script);
+  font-size: 15px;
+}
+
+@media (max-width: 420px) {
+  .docs-brand-text strong {
+    max-width: 150px;
+    font-size: 14px;
+  }
+}
+
+/* The site footer keeps its chalk palette inside the docs. */
+.spark-docs .foot-brand b {
+  font-family: var(--font-hand);
+  color: var(--chalk);
+}
+
+.spark-docs .foot-brand span,
+.spark-docs .foot-note {
+  font-family: var(--font-script);
+  color: var(--chalk-dim);
+}
+
+.spark-docs .foot-nav a {
+  color: var(--chalk-dim);
+  text-decoration: none;
+}
+
+.spark-docs .foot-nav a:hover {
+  color: var(--chalk-yellow);
+}

@@ -1127,3 +1127,25 @@ body:has(.blog-shell) {
 [data-theme='dark'] .blog-shell .blog-article-cover figcaption {
   color: var(--chalk-dim);
 }
+
+/* --------------------------------------------------------------------------
+   Board lettering
+
+   The press sheet sets a display face on every heading with a stronger
+   selector. The chalk home keeps the site's hand lettering, so the rules
+   below carry the scope of the shell.
+   -------------------------------------------------------------------------- */
+
+.blog-shell .nb-title,
+.blog-shell .nb-archive-title,
+.blog-shell .nb-cover-title,
+.blog-shell .nb-row-title {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.blog-shell .nb-title em {
+  font-family: var(--font-script);
+  font-weight: 400;
+}

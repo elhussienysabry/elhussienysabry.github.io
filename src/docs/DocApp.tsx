@@ -16,6 +16,9 @@ import {
   X,
 } from 'lucide-react';
 import { Link, navigate, useLocation } from '@/lib/router';
+import { Footer, Navbar, ScrollToTop } from '@/components/layout/Layout';
+import { ChalkDrift, ScrollProgress } from '@/components/ui/Ambience';
+import { useTheme } from '@/lib/theme';
 import {
   REPO_URL,
   SITE_URL,
@@ -36,8 +39,6 @@ import { UseCasesPage } from './pages/UseCasesPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 
-type Theme = 'dark' | 'light';
-
 const pageComponents: Record<string, React.ComponentType> = {
   '/spark': OverviewPage,
   '/spark/getting-started': GettingStartedPage,
@@ -48,29 +49,6 @@ const pageComponents: Record<string, React.ComponentType> = {
   '/spark/case-studies': CaseStudiesPage,
   '/spark/resources': ResourcesPage,
 };
-
-function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = React.useState<Theme>(() => {
-    try {
-      const stored = localStorage.getItem('spark-docs-theme');
-      if (stored === 'dark' || stored === 'light') return stored;
-    } catch {
-      // Storage can be unavailable in private modes.
-    }
-    // No docs preference yet: follow the portfolio theme chosen on this visit.
-    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-  });
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem('spark-docs-theme', theme);
-    } catch {
-      // Storage can be unavailable in private modes.
-    }
-  }, [theme]);
-
-  return [theme, () => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))];
-}
 
 function useActiveHeading(ids: string[], locationKey: number): string {
   const [active, setActive] = React.useState(ids[0] ?? '');
@@ -513,26 +491,6 @@ function MobileDrawer({
   );
 }
 
-function DocsFooter() {
-  return (
-    <footer className="docs-footer">
-      <div>
-        <p className="docs-footer-title">Apache Spark Learning Lab</p>
-        <p>Documentation for the Spark-Docker repository. Source and notebooks remain on GitHub.</p>
-      </div>
-      <div className="docs-footer-links">
-        <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-        <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">
-          MIT License
-        </a>
-        <Link href="/">elhussieny.site</Link>
-      </div>
-    </footer>
-  );
-}
-
 function NotFoundPage() {
   return (
     <div className="doc-prose">
@@ -563,7 +521,8 @@ export function SparkDocsApp() {
   const location = useLocation();
   const page = pageByPath.get(location.pathname);
   const PageComponent = page ? pageComponents[page.path] : undefined;
-  const [theme, toggleTheme] = useTheme();
+  const { mode: theme, toggle: toggleTheme } = useTheme();
+  const [navHeight, setNavHeight] = React.useState(0);
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const sectionIds = React.useMemo(
@@ -573,6 +532,18 @@ export function SparkDocsApp() {
   const activeId = useActiveHeading(sectionIds, location.key);
 
   useDocumentMeta(page, location.pathname);
+
+  // The portfolio navigation sits above the docs header. Reading its height
+  // keeps the sticky docs bar and sidebar just under it.
+  React.useEffect(() => {
+    const nav = document.querySelector<HTMLElement>('.sn-nav');
+    if (!nav) return;
+    const measure = () => setNavHeight(nav.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
 
   React.useEffect(() => {
     if (page) {
@@ -619,10 +590,19 @@ export function SparkDocsApp() {
   }, [location.key]);
 
   return (
-    <div className="spark-docs" data-theme={theme}>
+    <div
+      className="spark-docs"
+      data-theme={theme}
+      style={{ '--docs-nav-h': `${navHeight}px` } as React.CSSProperties}
+    >
       <a className="docs-skip" href="#doc-content">
         Skip to content
       </a>
+
+      <div className="site-grain" aria-hidden="true" />
+      <ChalkDrift count={14} seed={11} />
+      <ScrollProgress />
+      <Navbar />
 
       <header className="docs-header">
         <div className="docs-header-inner">
@@ -636,11 +616,6 @@ export function SparkDocsApp() {
           </button>
 
           <Link href="/spark" className="docs-brand">
-            <span className="docs-brand-mark" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
             <span className="docs-brand-text">
               <strong>Spark Learning Lab</strong>
               <span>Documentation</span>
@@ -678,10 +653,6 @@ export function SparkDocsApp() {
             >
               <Github size={17} />
             </a>
-            <Link href="/" className="docs-portfolio-link">
-              <ArrowLeft size={14} />
-              <span>Portfolio</span>
-            </Link>
           </div>
         </div>
       </header>
@@ -698,11 +669,13 @@ export function SparkDocsApp() {
             {PageComponent ? <PageComponent /> : <NotFoundPage />}
           </div>
           {page && <PrevNext path={page.path} />}
-          <DocsFooter />
         </main>
 
         {page && <TableOfContents page={page} activeId={activeId} />}
       </div>
+
+      <Footer />
+      <ScrollToTop />
 
       <MobileDrawer open={mobileOpen} page={page} onClose={() => setMobileOpen(false)} />
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
