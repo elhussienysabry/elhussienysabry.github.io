@@ -125,8 +125,7 @@ html:has(.site-root) {
   background-color: #19281f;
 }
 
-.site-root .site-grain,
-.spark-docs .site-grain {
+.site-root .site-grain {
   position: fixed;
   inset: 0;
   z-index: 1;

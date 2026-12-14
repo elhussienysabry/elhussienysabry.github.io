@@ -599,7 +599,6 @@ export function SparkDocsApp() {
         Skip to content
       </a>
 
-      <div className="site-grain" aria-hidden="true" />
       <ChalkDrift count={14} seed={11} />
       <ScrollProgress />
       <Navbar />
