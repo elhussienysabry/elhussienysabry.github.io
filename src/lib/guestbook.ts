@@ -99,8 +99,7 @@ function isJson(response: Response): boolean {
   return (response.headers.get('content-type') || '').includes('application/json');
 }
 
-const NOT_RUNNING =
-  'The guestbook API is not running here. Use the live site, or start the API locally with vercel dev.';
+const NOT_RUNNING = 'The note wall is not connected here yet. No API answers /api/guestbook.';
 
 async function errorText(response: Response, fallback: string): Promise<string> {
   if (!isJson(response)) return NOT_RUNNING;
