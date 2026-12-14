@@ -29,7 +29,22 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
   a local guard, not server security.
 - **Guestbook — “Pass me a note”**: a public sticky-note wall on its own page at `/guestbook`.
   Notes are stored as GitHub issues by a small serverless function; without that function the wall
-  falls back to notes saved in the visitor's browser.
+  falls back to notes saved in the visitor's browser. Any visitor can add a note. The owner signs
+  in on `/login` with `GUESTBOOK_ADMIN_PASSWORD`, then edits or hides notes on the wall.
+
+  **Share the wall (GitHub Pages + Vercel API).** GitHub Pages cannot run the function, so deploy
+  the repo on Vercel once and keep the pages on Pages:
+
+  1. Create a repository for the notes, or use this one. Make a fine-grained GitHub token with
+     Issues read/write on it.
+  2. Import this repo on Vercel. Set `GUESTBOOK_GITHUB_TOKEN`, `GUESTBOOK_GITHUB_REPO`
+     (`owner/repo`), `GUESTBOOK_ADMIN_PASSWORD` and `GUESTBOOK_ALLOWED_ORIGIN`
+     (`https://elhussieny.site`). Deploy. The endpoint is then
+     `https://<project>.vercel.app/api/guestbook`.
+  3. In the GitHub repo, open Settings → Secrets and variables → Actions → Variables and add
+     `VITE_GUESTBOOK_API` with that URL. The Pages workflow passes it to the build.
+  4. Run the Pages workflow again. New notes appear for every visitor. Edit or close an issue on
+     GitHub to change or hide a note there. `DELETE` closes the issue; GitHub keeps the record.
 - **Page tone**: each route change plays one short sound from the browser's own audio engine. The
   set is modelled on a small desk studio: marimba and bell notes in D major pentatonic, plus
   filtered-noise paper and wood sounds. No audio file is downloaded, and Settings can turn the tone

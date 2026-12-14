@@ -14,7 +14,8 @@
     { "source": "/resume", "destination": "/index.html" },
     { "source": "/guestbook", "destination": "/index.html" },
     { "source": "/notes", "destination": "/index.html" },
-    { "source": "/console", "destination": "/index.html" }
+    { "source": "/console", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" }
   ],
   "headers": [
     {

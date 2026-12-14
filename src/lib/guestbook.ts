@@ -15,7 +15,12 @@ export interface GuestNote {
 }
 
 const STORAGE_KEY = 'es-guestbook-notes';
+const OWNER_KEY = 'es-guestbook-owner';
 const MAX_NOTES = 80;
+
+// The wall API can live on another host (Vercel) while the pages are static.
+// Set VITE_GUESTBOOK_API to its full URL at build time.
+const API_BASE = (import.meta.env.VITE_GUESTBOOK_API || '/api/guestbook').replace(/\/$/, '');
 
 const welcomeNote: GuestNote = {
   id: 'welcome',
@@ -56,6 +61,112 @@ function writeLocal(notes: GuestNote[]): void {
   }
 }
 
+export function ownerPassword(): string {
+  try {
+    return window.sessionStorage.getItem(OWNER_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function saveOwnerPassword(password: string): void {
+  try {
+    if (password) window.sessionStorage.setItem(OWNER_KEY, password);
+    else window.sessionStorage.removeItem(OWNER_KEY);
+  } catch {
+    /* Private mode can block storage. The owner can sign in again. */
+  }
+}
+
+export function signOutOwner(): void {
+  saveOwnerPassword('');
+}
+
+async function ownerRequest(init: RequestInit, query = ''): Promise<Response> {
+  const password = ownerPassword();
+  if (!password) throw new Error('Sign in on /login first.');
+  return fetch(`${API_BASE}${query}`, {
+    ...init,
+    headers: {
+      accept: 'application/json',
+      'x-guestbook-admin': password,
+      ...(init.headers || {}),
+    },
+  });
+}
+
+function isJson(response: Response): boolean {
+  return (response.headers.get('content-type') || '').includes('application/json');
+}
+
+const NOT_RUNNING =
+  'The guestbook API is not running here. Use the live site, or start the API locally with vercel dev.';
+
+async function errorText(response: Response, fallback: string): Promise<string> {
+  if (!isJson(response)) return NOT_RUNNING;
+  const data = (await readJson(response)) as { error?: string } | null;
+  return data?.error || fallback;
+}
+
+/** True when the stored password is still accepted by the API. */
+export async function verifyOwner(): Promise<boolean> {
+  const password = ownerPassword();
+  if (!password) return false;
+  try {
+    const response = await fetch(`${API_BASE}?admin=1`, {
+      headers: { accept: 'application/json', 'x-guestbook-admin': password },
+    });
+    return response.ok && isJson(response);
+  } catch {
+    return false;
+  }
+}
+
+/** Check the owner password, then keep it for this browser tab session. */
+export async function signInOwner(password: string): Promise<void> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}?admin=1`, {
+      headers: { accept: 'application/json', 'x-guestbook-admin': password },
+    });
+  } catch {
+    throw new Error('The wall could not be reached. Check the connection and try again.');
+  }
+  if (!isJson(response)) throw new Error(NOT_RUNNING);
+  if (response.status === 401) throw new Error('That password did not match.');
+  if (response.status === 503) throw new Error('The shared wall is not connected yet.');
+  if (!response.ok) throw new Error('The wall could not check the password. Try again later.');
+  saveOwnerPassword(password);
+}
+
+/** Edit the text of a note. The owner is signed in. */
+export async function editNote(id: string, name: string, message: string): Promise<GuestNote> {
+  const response = await ownerRequest({
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id, name, message }),
+  });
+  if (response.status === 401) {
+    signOutOwner();
+    throw new Error('Your sign-in ended. Sign in again on /login.');
+  }
+  if (!response.ok) throw new Error(await errorText(response, 'The note could not be edited.'));
+  const data = (await readJson(response)) as { note?: unknown } | null;
+  const note = data?.note;
+  if (!isNote(note)) throw new Error('The wall returned an unexpected note.');
+  return note;
+}
+
+/** Hide a note from the wall. The issue is closed, not erased. */
+export async function hideNote(id: string): Promise<void> {
+  const response = await ownerRequest({ method: 'DELETE' }, `?id=${encodeURIComponent(id)}`);
+  if (response.status === 401) {
+    signOutOwner();
+    throw new Error('Your sign-in ended. Sign in again on /login.');
+  }
+  if (!response.ok) throw new Error(await errorText(response, 'The note could not be hidden.'));
+}
+
 async function readJson(response: Response): Promise<unknown> {
   try {
     return await response.json();
@@ -77,7 +188,7 @@ function isNote(value: unknown): value is GuestNote {
 
 export async function loadNotes(): Promise<NotesResult> {
   try {
-    const response = await fetch('/api/guestbook', {
+    const response = await fetch(API_BASE, {
       headers: { accept: 'application/json' },
     });
     if (!response.ok) throw new Error(`Guestbook responded ${response.status}`);
@@ -103,7 +214,7 @@ export type AddNoteResult = {
 
 export async function addNote(input: AddNoteInput): Promise<AddNoteResult> {
   try {
-    const response = await fetch('/api/guestbook', {
+    const response = await fetch(API_BASE, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(input),

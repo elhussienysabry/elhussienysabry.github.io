@@ -16,6 +16,7 @@ import { NotesPage } from '@/pages/NotesPage';
 import { NotesSection } from '@/components/sections/NotesSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { LoginPage } from '@/pages/LoginPage';
 import { usePageTone } from '@/lib/settings';
 import '@/styles/sketchbook.css';
 
@@ -89,6 +90,7 @@ export default function App() {
   if (pathname === '/console') return <ConsolePage />;
   if (pathname === '/notes') return <NotesPage />;
   if (pathname === '/settings') return <SettingsPage />;
+  if (pathname === '/login') return <LoginPage />;
 
   if (pathname === '/intro') {
     return (

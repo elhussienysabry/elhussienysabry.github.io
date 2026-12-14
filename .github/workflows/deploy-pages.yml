@@ -34,6 +34,9 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          # Set the repository variable VITE_GUESTBOOK_API to the Vercel API URL.
+          # When it is empty the site calls /api/guestbook on this host.
+          VITE_GUESTBOOK_API: ${{ vars.VITE_GUESTBOOK_API }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

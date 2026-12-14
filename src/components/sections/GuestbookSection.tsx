@@ -1,7 +1,17 @@
 import React from 'react';
-import { Check, Loader2, Pin, RotateCw } from 'lucide-react';
+import { Check, Loader2, Pencil, Pin, RotateCw, Trash2, X } from 'lucide-react';
 import { Section } from '@/components/ui/Components';
-import { addNote, loadNotes, noteAge, type GuestNote } from '@/lib/guestbook';
+import {
+  addNote,
+  editNote,
+  hideNote,
+  loadNotes,
+  noteAge,
+  ownerPassword,
+  signOutOwner,
+  verifyOwner,
+  type GuestNote,
+} from '@/lib/guestbook';
 
 const MAX_MESSAGE = 280;
 const MAX_NAME = 40;
@@ -26,6 +36,12 @@ export function GuestbookSection() {
   const [website, setWebsite] = React.useState('');
   const [status, setStatus] = React.useState<Status>({ kind: 'idle' });
   const [attempted, setAttempted] = React.useState(false);
+  const [owner, setOwner] = React.useState(() => !!ownerPassword());
+  const [editingId, setEditingId] = React.useState<string | null>(null);
+  const [editName, setEditName] = React.useState('');
+  const [editMessage, setEditMessage] = React.useState('');
+  const [noteError, setNoteError] = React.useState('');
+  const [busyId, setBusyId] = React.useState<string | null>(null);
   const formId = React.useId();
 
   React.useEffect(() => {
@@ -41,8 +57,73 @@ export function GuestbookSection() {
     };
   }, []);
 
+  // A stored password is only trusted while the API still accepts it.
+  React.useEffect(() => {
+    if (!owner) return;
+    let alive = true;
+    verifyOwner().then((ok) => {
+      if (alive && !ok) {
+        signOutOwner();
+        setOwner(false);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [owner]);
+
   const noteCount = notes.length;
   const countLabel = `${String(noteCount).padStart(2, '0')} ${noteCount === 1 ? 'note' : 'notes'} pinned`;
+
+  const startEdit = (note: GuestNote) => {
+    setNoteError('');
+    setEditingId(note.id);
+    setEditName(note.name);
+    setEditMessage(note.message);
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setNoteError('');
+  };
+
+  const saveEdit = async (id: string) => {
+    if (busyId) return;
+    setBusyId(id);
+    setNoteError('');
+    try {
+      const updated = await editNote(id, editName, editMessage);
+      setNotes((current) => current.map((note) => (note.id === id ? updated : note)));
+      setEditingId(null);
+    } catch (error) {
+      setNoteError(error instanceof Error ? error.message : 'The note could not be edited.');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const removeNote = async (note: GuestNote) => {
+    if (busyId) return;
+    const ok = window.confirm(`Hide the note from ${note.name}? It leaves the wall, and the record stays in GitHub.`);
+    if (!ok) return;
+    setBusyId(note.id);
+    setNoteError('');
+    try {
+      await hideNote(note.id);
+      setNotes((current) => current.filter((item) => item.id !== note.id));
+    } catch (error) {
+      setNoteError(error instanceof Error ? error.message : 'The note could not be hidden.');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const leaveOwner = () => {
+    signOutOwner();
+    setOwner(false);
+    setEditingId(null);
+    setNoteError('');
+  };
 
   const nameTooShort = name.trim().length < 2;
   const messageTooShort = message.trim().length < 2;
@@ -178,6 +259,24 @@ export function GuestbookSection() {
         </form>
 
         <div className="guest-wall-wrap">
+          {owner && (
+            <div className="guest-owner-bar">
+              <span>
+                <Pencil size={13} aria-hidden="true" />
+                Owner tools on. Edit or hide any note.
+              </span>
+              <button type="button" onClick={leaveOwner}>
+                Sign out
+              </button>
+            </div>
+          )}
+
+          {owner && noteError && (
+            <p className="guest-status guest-owner-error" role="alert">
+              {noteError}
+            </p>
+          )}
+
           <div className="guest-wall-head">
             <span>
               {loading
@@ -207,11 +306,65 @@ export function GuestbookSection() {
                   style={{ '--sticky': TONES[index % TONES.length] } as React.CSSProperties}
                 >
                   <span className="guest-pin" aria-hidden="true" />
-                  <p className="guest-note-body">{note.message}</p>
-                  <p className="guest-note-meta">
-                    <span>— {note.name}</span>
-                    <time dateTime={note.createdAt}>{noteAge(note.createdAt)}</time>
-                  </p>
+                  {editingId === note.id ? (
+                    <div className="guest-note-edit">
+                      <label className="guest-field">
+                        <span>Name</span>
+                        <input
+                          value={editName}
+                          onChange={(event) => setEditName(event.target.value.slice(0, MAX_NAME))}
+                          maxLength={MAX_NAME}
+                        />
+                      </label>
+                      <label className="guest-field">
+                        <span>Note</span>
+                        <textarea
+                          value={editMessage}
+                          onChange={(event) => setEditMessage(event.target.value.slice(0, MAX_MESSAGE))}
+                          maxLength={MAX_MESSAGE}
+                          rows={4}
+                        />
+                      </label>
+                      <div className="guest-note-edit-foot">
+                        <button
+                          type="button"
+                          className="guest-note-save"
+                          onClick={() => saveEdit(note.id)}
+                          disabled={busyId === note.id}
+                        >
+                          {busyId === note.id ? 'Saving…' : 'Save'}
+                        </button>
+                        <button type="button" className="guest-note-cancel" onClick={cancelEdit}>
+                          <X size={12} aria-hidden="true" />
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="guest-note-body">{note.message}</p>
+                      <p className="guest-note-meta">
+                        <span>— {note.name}</span>
+                        <time dateTime={note.createdAt}>{noteAge(note.createdAt)}</time>
+                      </p>
+                      {owner && (
+                        <div className="guest-note-actions">
+                          <button type="button" onClick={() => startEdit(note)} disabled={busyId === note.id}>
+                            <Pencil size={11} aria-hidden="true" />
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeNote(note)}
+                            disabled={busyId === note.id}
+                          >
+                            <Trash2 size={11} aria-hidden="true" />
+                            Hide
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
