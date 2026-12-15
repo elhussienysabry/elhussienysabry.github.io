@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elhussieny Sabry — Open Graph card</title>
+<style>
+  @font-face { font-family: 'Satoshi'; font-weight: 400; src: url('../public/fonts/satoshi-400.woff2') format('woff2'); }
+  @font-face { font-family: 'Satoshi'; font-weight: 500; src: url('../public/fonts/satoshi-500.woff2') format('woff2'); }
+  @font-face { font-family: 'Satoshi'; font-weight: 700; src: url('../public/fonts/satoshi-700.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('../public/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Satoshi', sans-serif;
+    color: #f2f6fa;
+    background: #070b10;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* grid + glows */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(120% 120% at 55% 45%, #000 45%, transparent 100%);
+  }
+  .glow-a {
+    position: absolute; width: 760px; height: 760px; right: -220px; top: -300px;
+    background: radial-gradient(circle, rgba(45,212,191,.22) 0%, rgba(45,212,191,0) 62%);
+  }
+  .glow-b {
+    position: absolute; width: 620px; height: 620px; left: -240px; bottom: -340px;
+    background: radial-gradient(circle, rgba(56,189,248,.16) 0%, rgba(56,189,248,0) 62%);
+  }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(3,6,10,.55) 100%); }
+
+  .stage {
+    position: relative; width: 1200px; height: 630px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 64px 0 72px;
+  }
+
+  /* left column */
+  .left { width: 600px; display: flex; flex-direction: column; }
+  .badge {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 11px;
+    padding: 10px 18px 10px 14px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.045);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px; letter-spacing: .15em; color: #e8eef4;
+  }
+  .badge .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52,211,153,.18), 0 0 12px rgba(52,211,153,.9);
+  }
+  .badge b { font-weight: 500; color: #ffffff; }
+  .badge span { color: #9fb2c4; }
+
+  h1 {
+    margin-top: 30px;
+    font-size: 60px; font-weight: 700; line-height: 1.04; letter-spacing: -.035em;
+    color: #f5f8fb;
+  }
+  h1 .grad {
+    background: linear-gradient(92deg, #5eead4 0%, #38bdf8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .sub {
+    margin-top: 26px;
+    font-size: 19px; font-weight: 400; letter-spacing: -.005em; color: #9fb0c0;
+    display: flex; align-items: center; gap: 9px; white-space: nowrap;
+  }
+  .sub i { width: 4px; height: 4px; border-radius: 50%; background: #4fd1c5; display: inline-block; opacity: .9; }
+
+  .stack { margin-top: 46px; display: flex; gap: 9px; }
+  .pill {
+    padding: 8px 15px; border-radius: 9px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.035);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px; letter-spacing: .04em; color: #cbd9e6;
+  }
+
+  /* right column — pipeline card */
+  .card {
+    position: relative;
+    width: 428px; height: 494px;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: linear-gradient(160deg, rgba(30,41,53,.92) 0%, rgba(13,19,27,.94) 55%, rgba(10,15,22,.96) 100%);
+    box-shadow:
+      0 40px 80px -24px rgba(0,0,0,.75),
+      0 0 0 1px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.10);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .card-head {
+    position: relative;
+    height: 52px; flex: none;
+    padding: 0 18px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    background: rgba(255,255,255,.02);
+  }
+  .mac { width: 10px; height: 10px; border-radius: 50%; }
+  .m1 { background: #ff5f57; } .m2 { background: #febc2e; } .m3 { background: #28c840; }
+  .card-title {
+    margin-left: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: .17em; color: #8fa2b4;
+  }
+  .live {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid rgba(52,211,153,.32); background: rgba(52,211,153,.09);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .16em; color: #6ee7b7;
+  }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+  .rows { position: relative; flex: 1; padding: 18px 18px 0; display: flex; flex-direction: column; gap: 10px; }
+  .row {
+    position: relative;
+    display: flex; align-items: center; gap: 13px;
+    padding: 12px 12px 12px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.035);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .row .tile {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 11px;
+    display: grid; place-items: center;
+    border: 1px solid;
+  }
+  .tile svg { width: 20px; height: 20px; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .t1 .tile { color: #38bdf8; border-color: rgba(56,189,248,.34); background: rgba(56,189,248,.10); }
+  .t2 .tile { color: #a78bfa; border-color: rgba(167,139,250,.34); background: rgba(167,139,250,.10); }
+  .t3 .tile { color: #34d399; border-color: rgba(52,211,153,.34); background: rgba(52,211,153,.10); }
+  .t4 .tile { color: #fbbf24; border-color: rgba(251,191,36,.34); background: rgba(251,191,36,.10); }
+
+  .meta { display: flex; flex-direction: column; gap: 3px; }
+  .meta b { font-size: 14.5px; font-weight: 500; letter-spacing: -.005em; color: #f1f6fa; }
+  .meta span { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .06em; color: #7f93a6; }
+
+  .state {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em; color: #6ee7b7;
+  }
+  .state i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .state.amber { color: #fcd34d; }
+  .state.amber i { background: #fbbf24; }
+
+  /* connectors between rows */
+  .connector {
+    position: absolute; left: 32px; bottom: -11px;
+    width: 1px; height: 12px;
+    background: linear-gradient(rgba(148,163,184,.55), rgba(148,163,184,.15));
+  }
+  .connector::after {
+    content: ""; position: absolute; left: -2px; top: 3px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #5eead4; box-shadow: 0 0 8px rgba(94,234,212,.9);
+  }
+
+  .card-foot {
+    position: relative; flex: none;
+    margin: 14px 18px 18px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(4,8,12,.72);
+    display: flex; align-items: center; gap: 9px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .04em; color: #9fb0c0;
+  }
+  .card-foot i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px rgba(52,211,153,.8); flex: none; }
+  .card-foot b { font-weight: 500; color: #d7e3ee; }
+  .card-foot span:last-child { margin-left: auto; color: #7f93a6; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+
+  <div class="stage">
+    <div class="left">
+      <div class="badge"><span class="dot"></span><b>ELHUSSIENY SABRY</b><span>•</span><span>DATA ENGINEER</span></div>
+      <h1>Data Systems<br>Built for <span class="grad">Scale<br>&amp; Reliability</span></h1>
+      <div class="sub">ETL Pipelines <i></i> Analytics Engineering <i></i> Distributed Systems</div>
+      <div class="stack">
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Airflow</span>
+        <span class="pill">dbt</span>
+        <span class="pill">Docker</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="mac m1"></span><span class="mac m2"></span><span class="mac m3"></span>
+        <span class="card-title">PIPELINE.RUN</span>
+        <span class="live"><i></i>LIVE</span>
+      </div>
+
+      <div class="rows">
+        <div class="row t1">
+          <span class="tile"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg></span>
+          <span class="meta"><b>Ingestion</b><span>kafka · api · batch</span></span>
+          <span class="state"><i></i>OK</span>
+          <span class="connector"></span>
+        </div>
+        <div class="row t2">
+          <span class="tile"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 8h9a3.2 3.2 0 0 1 0 6.4H7"/><path d="M10 11.4l-3 3 3 3"/><path d="M20 16h-4"/><path d="M19 13l3 3-3 3"/></svg></span>
+          <span class="meta"><b>Transformation</b><span>sql · dbt · spark</span></span>
+          <span class="state"><i></i>OK</span>
+          <span class="connector"></span>
+        </div>
+        <div class="row t3">
+          <span class="tile"><svg viewBox="0 0 24 24" stroke="currentColor"><ellipse cx="12" cy="5.5" rx="6.5" ry="2.8"/><path d="M5.5 5.5v6.5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V5.5"/><path d="M5.5 12v6.5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V12"/></svg></span>
+          <span class="meta"><b>Warehouse</b><span>snowflake · postgres</span></span>
+          <span class="state"><i></i>OK</span>
+          <span class="connector"></span>
+        </div>
+        <div class="row t4">
+          <span class="tile"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5.5 20v-8"/><path d="M12 20V4.5"/><path d="M18.5 20v-6"/></svg></span>
+          <span class="meta"><b>Analytics</b><span>bi · metrics · ml</span></span>
+          <span class="state amber"><i></i>FRESH</span>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <i></i><span>status:</span><b>"all checks passed"</b>
+        <span>11 steps · 0.4s</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+</body>
+</html>
