@@ -32,11 +32,18 @@ const SparkDocsApp = React.lazy(() =>
   import('@/docs/DocApp').then((module) => ({ default: module.SparkDocsApp })),
 );
 
+// Al Mostafa Embroidery is a standalone Arabic-first landing page that shares
+// only the router and build pipeline; it has its own layout, fonts, and CSS.
+const MostafaApp = React.lazy(() =>
+  import('@/mostafa/MostafaApp').then((module) => ({ default: module.MostafaApp })),
+);
+
 export default function App() {
   const { pathname, hash } = useLocation();
   usePageTone(pathname);
   const isDocs = pathname === '/spark' || pathname.startsWith('/spark/');
   const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
+  const isMostafa = pathname === '/al-mostafa-embroidery';
 
   React.useEffect(() => {
     if (isDocs || isBlog) return;
@@ -56,6 +63,35 @@ export default function App() {
     if (window.location.hash) return;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [isBlog, pathname]);
+
+  if (isMostafa) {
+    return (
+      <React.Suspense
+        fallback={
+          <div
+            lang="ar"
+            dir="rtl"
+            aria-busy="true"
+            aria-live="polite"
+            style={{
+              minHeight: '100vh',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: '#fbf7f0',
+              color: '#4b4134',
+              fontFamily: 'Tahoma, sans-serif',
+              fontSize: '0.95rem',
+            }}
+          >
+            جارٍ تحميل الصفحة…
+          </div>
+        }
+      >
+        <MostafaApp />
+      </React.Suspense>
+    );
+  }
 
   if (isDocs) {
     return (

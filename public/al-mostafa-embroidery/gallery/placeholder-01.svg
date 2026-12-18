@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf5ec"/>
+      <stop offset="0.55" stop-color="#f2e8d8"/>
+      <stop offset="1" stop-color="#e9dcc7"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6522"/>
+      <stop offset="0.35" stop-color="#d9b45f"/>
+      <stop offset="0.62" stop-color="#b58934"/>
+      <stop offset="1" stop-color="#7a581c"/>
+    </linearGradient>
+    <linearGradient id="gold1b" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#9b7429"/>
+      <stop offset="0.5" stop-color="#e5c577"/>
+      <stop offset="1" stop-color="#9b7429"/>
+    </linearGradient>
+    <pattern id="linen1" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M0 14h14" stroke="#b9a688" stroke-width="0.8" opacity="0.22"/>
+      <path d="M7 0v14M14 0v14" stroke="#b9a688" stroke-width="0.8" opacity="0.16"/>
+    </pattern>
+    <radialGradient id="glow1" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg1)"/>
+  <rect width="800" height="1000" fill="url(#linen1)"/>
+  <rect width="800" height="1000" fill="url(#glow1)"/>
+
+  <!-- stitched frame -->
+  <rect x="34" y="34" width="732" height="932" fill="none" stroke="url(#gold1)" stroke-width="2" opacity="0.8"/>
+  <rect x="48" y="48" width="704" height="904" fill="none" stroke="#b99a5d" stroke-width="1.4" stroke-dasharray="3 9" opacity="0.8"/>
+  <g stroke="url(#gold1)" stroke-width="2.5" fill="none" opacity="0.9">
+    <path d="M48 96V48h48M704 48h48v48M752 904v48h-48M96 952H48v-48"/>
+  </g>
+
+  <!-- shadow -->
+  <ellipse cx="400" cy="566" rx="242" ry="34" fill="#6e5a3a" opacity="0.14"/>
+
+  <!-- outer embroidered ring -->
+  <circle cx="400" cy="470" r="252" fill="none" stroke="url(#gold1)" stroke-width="16"/>
+  <circle cx="400" cy="470" r="252" fill="none" stroke="#f8edd7" stroke-width="2" opacity="0.55" stroke-dasharray="1 7" stroke-linecap="round"/>
+  <circle cx="400" cy="470" r="232" fill="none" stroke="#8e6a23" stroke-width="2.5" opacity="0.8"/>
+  <circle cx="400" cy="470" r="216" fill="#fbf5ea" stroke="url(#gold1b)" stroke-width="7"/>
+
+  <!-- inner dark stitched disc -->
+  <circle cx="400" cy="470" r="184" fill="#2c261e"/>
+  <circle cx="400" cy="470" r="184" fill="none" stroke="url(#gold1b)" stroke-width="4"/>
+  <circle cx="400" cy="470" r="168" fill="none" stroke="#d9b45f" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- needle & thread -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M238 628C286 520 352 610 420 560s140-138 148-236" stroke="url(#gold1b)" stroke-width="5" opacity="0.95"/>
+    <path d="M238 628C286 520 352 610 420 560s140-138 148-236" stroke="#f7e6bd" stroke-width="1.4" stroke-dasharray="1 6" opacity="0.8"/>
+    <path d="M566 320 322 676" stroke="#e9c878" stroke-width="12"/>
+    <path d="M566 320 322 676" stroke="#fff4da" stroke-width="1.6" opacity="0.6"/>
+    <ellipse cx="556" cy="334" rx="10" ry="20" transform="rotate(34 556 334)" fill="#fbf5ea" stroke="#8e6a23" stroke-width="5"/>
+  </g>
+
+  <!-- monogram -->
+  <text x="400" y="536" text-anchor="middle" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="228" font-weight="600" fill="url(#gold1b)">M</text>
+  <path d="M328 590h144" stroke="url(#gold1b)" stroke-width="2.5"/>
+  <path d="M400 598l12 14-12 14-12-14z" fill="url(#gold1b)" transform="translate(0 -12)"/>
+
+  <!-- stars around -->
+  <g fill="url(#gold1b)">
+    <path d="M400 256l9 26 27 1-21 17 7 27-22-16-22 16 7-27-21-17 27-1z"/>
+    <path d="M268 322l5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1z" opacity="0.9"/>
+    <path d="M532 322l5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1z" opacity="0.9"/>
+  </g>
+
+  <!-- bottom ornament -->
+  <g stroke="url(#gold1)" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M240 850h120M440 850h120"/>
+    <path d="M400 838l14 12-14 12-14-12z" fill="url(#gold1)" stroke="none"/>
+    <path d="M370 850h-12M442 850h12" stroke-dasharray="2 6"/>
+  </g>
+  <text x="400" y="898" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="22" letter-spacing="9" fill="#7c6028">SAMPLE · EMBLEM</text>
+</svg>

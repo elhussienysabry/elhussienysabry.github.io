@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f3e9"/>
+      <stop offset="0.6" stop-color="#f0e5d3"/>
+      <stop offset="1" stop-color="#e7d9c2"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6522"/>
+      <stop offset="0.4" stop-color="#ddb965"/>
+      <stop offset="0.65" stop-color="#b08632"/>
+      <stop offset="1" stop-color="#7a581c"/>
+    </linearGradient>
+    <pattern id="linen3" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M0 14h14" stroke="#b9a688" stroke-width="0.8" opacity="0.22"/>
+      <path d="M7 0v14M14 0v14" stroke="#b9a688" stroke-width="0.8" opacity="0.16"/>
+    </pattern>
+    <radialGradient id="glow3" cx="0.5" cy="0.46" r="0.58">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#bg3)"/>
+  <rect width="960" height="720" fill="url(#linen3)"/>
+  <rect width="960" height="720" fill="url(#glow3)"/>
+
+  <rect x="28" y="28" width="904" height="664" fill="none" stroke="url(#gold3)" stroke-width="2" opacity="0.8"/>
+  <rect x="42" y="42" width="876" height="636" fill="none" stroke="#b99a5d" stroke-width="1.4" stroke-dasharray="3 9" opacity="0.8"/>
+
+  <!-- school crest -->
+  <rect x="330" y="470" width="300" height="34" rx="4" fill="#2c261e"/>
+  <text x="480" y="494" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="21" letter-spacing="6" fill="#e5c577">SCHOOL · NURSERY</text>
+
+  <path d="M480 118l168 58v170c0 116-74 188-168 232-94-44-168-116-168-232V176z" fill="#2c261e" stroke="url(#gold3)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M480 148l140 48v150c0 98-60 160-140 198-80-38-140-100-140-198V196z" fill="#fbf5ea" stroke="url(#gold3)" stroke-width="4"/>
+
+  <!-- chevron bands -->
+  <path d="M340 334l140 66 140-66v40l-140 66-140-66z" fill="#2c261e" opacity="0.92"/>
+  <path d="M340 416l140 66 140-66v22c-40 30-92 58-140 76-48-18-100-46-140-76z" fill="url(#gold3)" opacity="0.9"/>
+
+  <!-- monogram -->
+  <text x="480" y="304" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="150" font-weight="600" fill="#2c261e">M</text>
+  <path d="M428 322h104" stroke="url(#gold3)" stroke-width="4"/>
+
+  <!-- stars -->
+  <g fill="url(#gold3)">
+    <path d="M480 72l10 28 30 1-23 18 8 29-25-17-25 17 8-29-23-18 30-1z"/>
+    <path d="M248 172l6 17 18 1-14 11 5 18-15-10-15 10 5-18-14-11 18-1z"/>
+    <path d="M712 172l6 17 18 1-14 11 5 18-15-10-15 10 5-18-14-11 18-1z"/>
+  </g>
+
+  <!-- side sprigs -->
+  <g fill="none" stroke="url(#gold3)" stroke-width="4" stroke-linecap="round">
+    <path d="M188 560c40-30 78-42 116-40"/>
+    <path d="M216 552c-6-22 2-40 22-52M250 546c-2-20 8-36 28-44M282 546c2-16 12-28 28-34"/>
+    <path d="M772 560c-40-30-78-42-116-40"/>
+    <path d="M744 552c6-22-2-40-22-52M710 546c2-20-8-36-28-44M678 546c-2-16-12-28-28-34"/>
+  </g>
+
+  <g stroke="url(#gold3)" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M414 644h37M509 644h37"/>
+    <path d="M480 633l11 11-11 11-11-11z" fill="url(#gold3)" stroke="none"/>
+  </g>
+</svg>

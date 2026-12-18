@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f4eb"/>
+      <stop offset="0.6" stop-color="#f0e5d4"/>
+      <stop offset="1" stop-color="#e6d7c0"/>
+    </linearGradient>
+    <linearGradient id="gold5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6522"/>
+      <stop offset="0.4" stop-color="#ddb965"/>
+      <stop offset="0.65" stop-color="#b08632"/>
+      <stop offset="1" stop-color="#7a581c"/>
+    </linearGradient>
+    <pattern id="linen5" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M0 14h14" stroke="#b9a688" stroke-width="0.8" opacity="0.22"/>
+      <path d="M7 0v14M14 0v14" stroke="#b9a688" stroke-width="0.8" opacity="0.16"/>
+    </pattern>
+    <pattern id="fringe5" width="10" height="20" patternUnits="userSpaceOnUse">
+      <path d="M5 0v20" stroke="url(#gold5)" stroke-width="1.6" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="glow5" cx="0.5" cy="0.5" r="0.58">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1000" height="800" fill="url(#bg5)"/>
+  <rect width="1000" height="800" fill="url(#linen5)"/>
+  <rect width="1000" height="800" fill="url(#glow5)"/>
+
+  <rect x="30" y="30" width="940" height="740" fill="none" stroke="url(#gold5)" stroke-width="2" opacity="0.8"/>
+  <rect x="44" y="44" width="912" height="712" fill="none" stroke="#b99a5d" stroke-width="1.4" stroke-dasharray="3 9" opacity="0.8"/>
+
+  <!-- table runner -->
+  <rect x="120" y="236" width="760" height="328" rx="6" fill="#2c261e"/>
+  <!-- fringe -->
+  <rect x="120" y="212" width="760" height="24" fill="url(#fringe5)"/>
+  <rect x="120" y="564" width="760" height="24" fill="url(#fringe5)"/>
+  <!-- runner borders -->
+  <rect x="136" y="252" width="728" height="296" rx="2" fill="none" stroke="url(#gold5)" stroke-width="5"/>
+  <rect x="152" y="268" width="696" height="264" fill="none" stroke="#e5c577" stroke-width="2" stroke-dasharray="4 9"/>
+  <rect x="164" y="280" width="672" height="240" fill="none" stroke="url(#gold5)" stroke-width="1.6" opacity="0.7"/>
+
+  <!-- repeating diamond motifs -->
+  <g fill="url(#gold5)" opacity="0.95">
+    <path d="M214 400l26-30 26 30-26 30z"/>
+    <path d="M786 400l-26-30-26 30 26 30z"/>
+    <path d="M214 344l10-12 10 12-10 12z" opacity="0.7"/>
+    <path d="M786 456l-10 12-10-12 10-12z" opacity="0.7"/>
+    <path d="M274 332l10-12 10 12-10 12z" opacity="0.7"/>
+    <path d="M726 468l-10 12-10-12 10-12z" opacity="0.7"/>
+    <path d="M274 468l10 12 10-12-10-12z" opacity="0.7"/>
+    <path d="M726 332l-10-12-10 12 10 12z" opacity="0.7"/>
+  </g>
+
+  <!-- central medallion -->
+  <g transform="translate(500 400)">
+    <circle r="120" fill="#f8efdf" stroke="url(#gold5)" stroke-width="9"/>
+    <circle r="98" fill="none" stroke="#8a6522" stroke-width="2.5" stroke-dasharray="3 9"/>
+    <circle r="84" fill="none" stroke="url(#gold5)" stroke-width="3"/>
+    <g fill="url(#gold5)">
+      <path d="M0-76C34-46 34-14 0 0 34 14 34 46 0 76-34 46-34 14 0 0-34-14-34-46 0-76Z"/>
+      <path d="M0-76C34-46 34-14 0 0 34 14 34 46 0 76-34 46-34 14 0 0-34-14-34-46 0-76Z" transform="rotate(90)"/>
+    </g>
+    <circle r="14" fill="#2c261e" stroke="#e5c577" stroke-width="3"/>
+  </g>
+
+  <!-- side embroidery accents -->
+  <g stroke="url(#gold5)" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M84 332v136M916 332v136"/>
+    <path d="M84 332l-12 18 12 18 12-18zM916 332l-12 18 12 18 12-18z" fill="url(#gold5)" stroke="none"/>
+  </g>
+
+  <g stroke="url(#gold5)" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M250 668h100M650 668h100"/>
+    <path d="M500 652l16 16-16 16-16-16z" fill="url(#gold5)" stroke="none"/>
+  </g>
+</svg>

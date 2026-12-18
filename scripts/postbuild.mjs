@@ -186,7 +186,123 @@ const articleMeta = (article) => ({
 });
 
 const blogRoutes = ['blog', ...articles.map((article) => `blog/${article.slug}`)];
-const portfolioRoutes = ['projects', 'about', 'resume', 'guestbook', 'console', 'notes', 'settings', 'login'];
+
+// Al Mostafa Embroidery is a standalone Arabic-first landing page. Its route
+// gets its own static metadata so crawlers and social cards read the brand
+// even before the SPA loads, while / is left untouched for the portfolio.
+const mostafaRoute = 'al-mostafa-embroidery';
+const mostafaUrl = `${SITE}/${mostafaRoute}`;
+
+const mostafaMeta = {
+  title: 'مصنع المصطفى للتطريز | Al Mostafa Embroidery',
+  description:
+    'مصنع المصطفى للتطريز — تطريز محوسب على الملابس والأقمشة بأحدث ماكينات التطريز: لوجوهات وشعارات، أسماء شركات ومؤسسات، ملابس مدارس وحضانات، وتنفيذ جميع التصميمات والمقاسات.',
+  url: mostafaUrl,
+  image: `${mostafaUrl}/og-cover.jpg`,
+  imageAlt: 'شعار مصنع المصطفى للتطريز مع زهور مطرزة بخيوط ذهبية',
+  imageWidth: 1200,
+  imageHeight: 630,
+  locale: 'ar_EG',
+};
+
+const mostafaJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${mostafaUrl}/#organization`,
+  name: 'Al Mostafa Embroidery',
+  alternateName: ['مصنع المصطفى للتطريز', 'Al Mostafa Embroidery Factory'],
+  description:
+    'مصنع المصطفى للتطريز متخصص في تنفيذ جميع أعمال التطريز على الملابس والأقمشة، باستخدام أحدث ماكينات التطريز، مع الاهتمام بأدق التفاصيل وتقديم جودة عالية في كل قطعة.',
+  url: mostafaUrl,
+  logo: `${mostafaUrl}/logo-lockup.webp`,
+  image: mostafaMeta.image,
+  telephone: ['+201274568294', '+201208132167'],
+  sameAs: ['https://www.facebook.com/AlMustafaEmbroideryy/'],
+  knowsAbout: [
+    'Computerized Embroidery',
+    'Textile Manufacturing',
+    'Logo Embroidery',
+    'School Uniform Embroidery',
+  ],
+};
+
+function applyMostafaStaticMeta(source) {
+  let out = source.replace('<html lang="en">', '<html lang="ar" dir="rtl">');
+  out = out.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(mostafaMeta.title)}</title>`);
+  out = out.replace(
+    /<link rel="canonical"[^>]*\/>/,
+    () => `<link rel="canonical" href="${escapeHtml(mostafaMeta.url)}" />`,
+  );
+
+  // This route has its own warm ivory surface; keep the first paint light
+  // instead of booting the portfolio's saved dark theme.
+  out = out.replace(
+    /<meta name="color-scheme" content="dark"\s*\/>/,
+    '<meta name="color-scheme" content="light" />',
+  );
+  out = out.replace(
+    /<script>\s*\(function \(\) \{\s*var root = document\.documentElement;[\s\S]*?\}\)\(\);\s*<\/script>/,
+    () =>
+      `<style>html,body{margin:0;background-color:#fbf7f0;color:#241f18}</style>\n    <script>document.documentElement.setAttribute('data-theme','light');document.documentElement.style.colorScheme='light';</script>`,
+  );
+
+  const set = (attribute, key, content) => {
+    const pattern = new RegExp(`<meta ${attribute}="${key}" content="[^"]*"\\s*/>`);
+    out = out.replace(pattern, () => `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`);
+  };
+
+  set('name', 'description', mostafaMeta.description);
+  set('name', 'author', 'Al Mostafa Embroidery');
+  set(
+    'name',
+    'keywords',
+    'مصنع المصطفى للتطريز, تطريز, تطريز محوسب, Al Mostafa Embroidery, تطريز شعارات, تطريز ملابس, تطريز أقمشة',
+  );
+  set('name', 'theme-color', '#fbf7f0');
+  set('name', 'twitter:card', 'summary_large_image');
+  set('name', 'twitter:title', mostafaMeta.title);
+  set('name', 'twitter:description', mostafaMeta.description);
+  set('name', 'twitter:image', mostafaMeta.image);
+  set('name', 'twitter:image:alt', mostafaMeta.imageAlt);
+  set('property', 'og:site_name', 'Al Mostafa Embroidery');
+  set('property', 'og:type', 'website');
+  set('property', 'og:url', mostafaMeta.url);
+  set('property', 'og:title', mostafaMeta.title);
+  set('property', 'og:description', mostafaMeta.description);
+  set('property', 'og:image', mostafaMeta.image);
+  set('property', 'og:image:alt', mostafaMeta.imageAlt);
+  set('property', 'og:image:width', String(mostafaMeta.imageWidth));
+  set('property', 'og:image:height', String(mostafaMeta.imageHeight));
+  set('property', 'og:locale', mostafaMeta.locale);
+
+  // Swap the portfolio font preloads for the two Arabic faces above the fold.
+  out = out.replace(
+    /<!-- Preload fonts for Core Web Vitals -->[\s\S]*?(?=<!-- Structured Data)/,
+    () =>
+      `<!-- Preload fonts used above the fold -->\n    <link rel="preload" href="/${mostafaRoute}/fonts/el-messiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin />\n    <link rel="preload" href="/${mostafaRoute}/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />\n\n    `,
+  );
+
+  // Replace the portfolio person schema with the embroidery factory schema.
+  out = out.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    () =>
+      `<script type="application/ld+json" id="alm-structured-data">\n${JSON.stringify(mostafaJsonLd, null, 2).replace(/<\//g, '<\\/')}\n    </script>`,
+  );
+
+  return out;
+}
+
+const portfolioRoutes = [
+  'projects',
+  'about',
+  'resume',
+  'guestbook',
+  'console',
+  'notes',
+  'settings',
+  'login',
+  mostafaRoute,
+];
 const allRoutes = [...docsRoutes, ...blogRoutes, ...portfolioRoutes];
 const template = readFileSync('dist/index.html', 'utf8');
 
@@ -197,9 +313,11 @@ for (const route of allRoutes) {
   const html =
     route === 'blog'
       ? applyStaticMeta(template, blogHomeMeta)
-      : article
-        ? applyStaticMeta(template, articleMeta(article))
-        : template;
+      : route === mostafaRoute
+        ? applyMostafaStaticMeta(template)
+        : article
+          ? applyStaticMeta(template, articleMeta(article))
+          : template;
   writeFileSync(`${dir}/index.html`, html);
 }
 

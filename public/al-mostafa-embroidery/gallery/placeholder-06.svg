@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf5ec"/>
+      <stop offset="0.58" stop-color="#f1e7d6"/>
+      <stop offset="1" stop-color="#e7d8c1"/>
+    </linearGradient>
+    <linearGradient id="gold6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6522"/>
+      <stop offset="0.4" stop-color="#ddb965"/>
+      <stop offset="0.65" stop-color="#b08632"/>
+      <stop offset="1" stop-color="#7a581c"/>
+    </linearGradient>
+    <linearGradient id="wood6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b27a"/>
+      <stop offset="0.5" stop-color="#b98c4f"/>
+      <stop offset="1" stop-color="#8d6532"/>
+    </linearGradient>
+    <pattern id="linen6" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M0 14h14" stroke="#b9a688" stroke-width="0.8" opacity="0.22"/>
+      <path d="M7 0v14M14 0v14" stroke="#b9a688" stroke-width="0.8" opacity="0.16"/>
+    </pattern>
+    <pattern id="fabric6" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 5h10M5 0v10" stroke="#c7b699" stroke-width="0.8" opacity="0.5"/>
+    </pattern>
+    <radialGradient id="glow6" cx="0.5" cy="0.45" r="0.58">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg6)"/>
+  <rect width="800" height="1000" fill="url(#linen6)"/>
+  <rect width="800" height="1000" fill="url(#glow6)"/>
+
+  <rect x="32" y="32" width="736" height="936" fill="none" stroke="url(#gold6)" stroke-width="2" opacity="0.8"/>
+  <rect x="46" y="46" width="708" height="908" fill="none" stroke="#b99a5d" stroke-width="1.4" stroke-dasharray="3 9" opacity="0.8"/>
+
+  <!-- shadow -->
+  <ellipse cx="400" cy="650" rx="248" ry="32" fill="#6e5a3a" opacity="0.16"/>
+
+  <!-- hoop -->
+  <circle cx="400" cy="462" r="246" fill="url(#wood6)"/>
+  <circle cx="400" cy="462" r="246" fill="none" stroke="#6f4d22" stroke-width="3" opacity="0.6"/>
+  <circle cx="400" cy="462" r="216" fill="#fdf9f1"/>
+  <circle cx="400" cy="462" r="216" fill="url(#fabric6)"/>
+  <circle cx="400" cy="462" r="216" fill="none" stroke="#8d6532" stroke-width="8"/>
+  <circle cx="400" cy="462" r="228" fill="none" stroke="#f0d5a8" stroke-width="3" opacity="0.65"/>
+
+  <!-- hoop screw -->
+  <g transform="translate(400 214)">
+    <rect x="-30" y="-18" width="60" height="36" rx="4" fill="url(#wood6)" stroke="#6f4d22" stroke-width="2"/>
+    <rect x="-46" y="-12" width="92" height="24" rx="10" fill="url(#gold6)" stroke="#6f4d22" stroke-width="2"/>
+    <path d="M-18-12v24M0-12v24M18-12v24" stroke="#7a581c" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <!-- stitched botanical sprig inside hoop -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 606c30-86 58-160 110-252" stroke="#8a6522" stroke-width="5"/>
+    <path d="M330 606c30-86 58-160 110-252" stroke="#e5c577" stroke-width="2" stroke-dasharray="3 8" opacity="0.9"/>
+    <!-- leaves -->
+    <g fill="#f2e3c7" stroke="url(#gold6)" stroke-width="5">
+      <path d="M356 524c-44-22-58-58-44-104 44 20 62 58 44 104Z"/>
+      <path d="M376 470c46-18 62-52 52-98-46 16-66 52-52 98Z"/>
+      <path d="M398 410c-38-24-48-58-34-100 38 22 52 58 34 100Z"/>
+      <path d="M430 360c38-16 52-46 42-86-38 14-56 46-42 86Z"/>
+      <path d="M448 326c-26-22-30-50-18-84 28 20 36 50 18 84Z"/>
+    </g>
+    <g fill="none" stroke="#8a6522" stroke-width="2" opacity="0.55">
+      <path d="M350 508c-20-26-24-54-16-76M386 452c24-22 30-52 26-72M404 392c-16-22-20-50-10-72M440 342c20-16 26-42 22-60"/>
+    </g>
+    <!-- small flower at top -->
+    <g transform="translate(466 292)">
+      <g fill="#f6e6c6" stroke="url(#gold6)" stroke-width="4.5">
+        <path d="M0-6C-22-24-22-58 0-74 22-58 22-24 0-6Z"/>
+        <path d="M0-6C-22-24-22-58 0-74 22-58 22-24 0-6Z" transform="rotate(72)"/>
+        <path d="M0-6C-22-24-22-58 0-74 22-58 22-24 0-6Z" transform="rotate(144)"/>
+        <path d="M0-6C-22-24-22-58 0-74 22-58 22-24 0-6Z" transform="rotate(216)"/>
+        <path d="M0-6C-22-24-22-58 0-74 22-58 22-24 0-6Z" transform="rotate(288)"/>
+      </g>
+      <circle r="16" fill="#2c261e" stroke="url(#gold6)" stroke-width="4"/>
+      <circle r="5" fill="url(#gold6)"/>
+    </g>
+    <!-- little buds / french knots -->
+    <g fill="url(#gold6)">
+      <circle cx="294" cy="578" r="8"/><circle cx="316" cy="636" r="6"/><circle cx="504" cy="392" r="7"/><circle cx="540" cy="320" r="6"/>
+      <circle cx="362" cy="606" r="5"/><circle cx="430" cy="570" r="6"/>
+    </g>
+  </g>
+
+  <!-- needle threaded through fabric -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M562 542c-52 30-98 20-138-18" stroke="url(#gold6)" stroke-width="5"/>
+    <path d="M562 542c-52 30-98 20-138-18" stroke="#fff1d2" stroke-width="1.4" stroke-dasharray="2 7"/>
+    <path d="M590 508 474 656" stroke="#e9c878" stroke-width="10"/>
+    <path d="M590 508 474 656" stroke="#fff4da" stroke-width="1.4" opacity="0.7"/>
+    <ellipse cx="581" cy="520" rx="8" ry="17" transform="rotate(36 581 520)" fill="#fbf5ea" stroke="#8e6a23" stroke-width="4"/>
+  </g>
+
+  <g stroke="url(#gold6)" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M270 836h92M438 836h92"/>
+    <path d="M400 823l13 13-13 13-13-13z" fill="url(#gold6)" stroke="none"/>
+  </g>
+</svg>

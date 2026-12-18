@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1000" viewBox="0 0 750 1000" role="img">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f4eb"/>
+      <stop offset="0.58" stop-color="#f0e6d5"/>
+      <stop offset="1" stop-color="#e7d8c0"/>
+    </linearGradient>
+    <linearGradient id="gold4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6522"/>
+      <stop offset="0.4" stop-color="#e2c170"/>
+      <stop offset="0.65" stop-color="#b08632"/>
+      <stop offset="1" stop-color="#7a581c"/>
+    </linearGradient>
+    <linearGradient id="petal4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e2c0"/>
+      <stop offset="1" stop-color="#c79a48"/>
+    </linearGradient>
+    <pattern id="linen4" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M0 14h14" stroke="#b9a688" stroke-width="0.8" opacity="0.22"/>
+      <path d="M7 0v14M14 0v14" stroke="#b9a688" stroke-width="0.8" opacity="0.16"/>
+    </pattern>
+    <radialGradient id="glow4" cx="0.5" cy="0.48" r="0.58">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="750" height="1000" fill="url(#bg4)"/>
+  <rect width="750" height="1000" fill="url(#linen4)"/>
+  <rect width="750" height="1000" fill="url(#glow4)"/>
+
+  <rect x="30" y="30" width="690" height="940" fill="none" stroke="url(#gold4)" stroke-width="2" opacity="0.8"/>
+  <rect x="44" y="44" width="662" height="912" fill="none" stroke="#b99a5d" stroke-width="1.4" stroke-dasharray="3 9" opacity="0.8"/>
+
+  <!-- golden thread flourish -->
+  <path d="M160 760c60-60 110-30 150-110s40-180 110-230 140-30 190-80" fill="none" stroke="url(#gold4)" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M160 760c60-60 110-30 150-110s40-180 110-230 140-30 190-80" fill="none" stroke="#fff1d2" stroke-width="1.4" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- embroidered flower -->
+  <g transform="translate(375 470)">
+    <!-- outer petals -->
+    <g fill="url(#petal4)" stroke="url(#gold4)" stroke-width="7">
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(45)"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(90)"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(135)"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(180)"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(225)"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(270)"/>
+      <path d="M0 -46C-84 -128 -66 -252 0 -312 66 -252 84 -128 0 -46Z" transform="rotate(315)"/>
+    </g>
+    <!-- petal veins -->
+    <g fill="none" stroke="#8a6522" stroke-width="2.2" opacity="0.6" stroke-linecap="round">
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(0)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(45)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(90)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(135)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(180)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(225)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(270)"/>
+      <path d="M0 -70V-282M-16 -150c12-28 16-52 16-80M16 -150c-12-28-16-52-16-80" transform="rotate(315)"/>
+    </g>
+    <!-- inner petals -->
+    <g fill="#f8ecd4" stroke="url(#gold4)" stroke-width="6">
+      <path d="M0 -16C-46 -62 -40 -132 0 -172 40 -132 46 -62 0 -16Z" transform="rotate(22)"/>
+      <path d="M0 -16C-46 -62 -40 -132 0 -172 40 -132 46 -62 0 -16Z" transform="rotate(112)"/>
+      <path d="M0 -16C-46 -62 -40 -132 0 -172 40 -132 46 -62 0 -16Z" transform="rotate(202)"/>
+      <path d="M0 -16C-46 -62 -40 -132 0 -172 40 -132 46 -62 0 -16Z" transform="rotate(292)"/>
+    </g>
+    <g fill="none" stroke="#8a6522" stroke-width="2" opacity="0.55" stroke-linecap="round">
+      <path d="M0 -40V-150M0 -40V-150" transform="rotate(22)"/>
+      <path d="M0 -40V-150" transform="rotate(112)"/>
+      <path d="M0 -40V-150" transform="rotate(202)"/>
+      <path d="M0 -40V-150" transform="rotate(292)"/>
+    </g>
+    <!-- dark centre -->
+    <circle r="56" fill="#2c261e" stroke="url(#gold4)" stroke-width="8"/>
+    <circle r="40" fill="none" stroke="#e5c577" stroke-width="2.5" stroke-dasharray="2 8"/>
+    <circle r="18" fill="url(#gold4)"/>
+    <circle r="8" fill="#2c261e"/>
+  </g>
+
+  <!-- small corner sprigs -->
+  <g fill="none" stroke="url(#gold4)" stroke-width="4.5" stroke-linecap="round">
+    <path d="M112 864c26-32 56-48 92-52"/>
+    <path d="M146 846c-4-18 4-32 20-42M180 832c0-16 10-28 24-36"/>
+    <path d="M638 864c-26-32-56-48-92-52"/>
+    <path d="M604 846c4-18-4-32-20-42M570 832c0-16-10-28-24-36"/>
+  </g>
+
+  <g stroke="url(#gold4)" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M262 916h76M412 916h76"/>
+    <path d="M375 903l13 13-13 13-13-13z" fill="url(#gold4)" stroke="none"/>
+  </g>
+</svg>
