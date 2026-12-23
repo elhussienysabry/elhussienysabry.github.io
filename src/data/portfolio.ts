@@ -36,11 +36,43 @@ export interface Project {
   githubUrl: string;
   demoUrl?: string;
   docsUrl?: string;
-  category: 'data-engineering' | 'analytics' | 'tools' | 'learning';
+  /** Dedicated in-portfolio overview page for the project. */
+  overviewUrl?: string;
+  category: 'data-engineering' | 'analytics' | 'tools' | 'learning' | 'systems';
   featured: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    id: 'mizan',
+    title: 'MIZAN',
+    subtitle: 'Financial Reconciliation & Investigation Engine',
+    description:
+      'A documentation-first financial reconciliation and investigation engine: it traces Orders → Payments → Gateway Settlements → Bank Transactions and keeps every unresolved match visible.',
+    longDescription:
+      'MIZAN is a documentation-first design for a financial reconciliation and investigation engine, built around Northstar Commerce — a fictional mid-sized Egyptian B2C e-commerce company. It compares independent records across four stages of the payment lifecycle and three adjacent boundaries under Conservative Matching: a relationship is confirmed only when the available evidence supports it, ambiguous candidates are preserved as a set, and unmatched records are surfaced for human review rather than treated as losses. The repository contains 59 Markdown documents across ten folders plus an initial PostgreSQL/Alembic database foundation; the reconciliation engine, business tables, API, CLI, synthetic datasets, and executed verification evidence are not built yet.',
+    highlight: 'keeps every unresolved match visible',
+    tech: ['Python', 'PostgreSQL', 'Polars', 'FastAPI', 'Typer', 'Docker', 'Alembic'],
+    highlights: [
+      'Four-stage workflow across Orders, Payments, Gateway Settlements, and Bank Transactions with three adjacent reconciliation boundaries',
+      'Conservative Matching with three explicit dispositions: Confirmed Match, Ambiguous Candidate, and Unmatched / Exception',
+      'Read-only source integrity: no source mutations, refunds, journal entries, or financial adjustments',
+      'Evidence packets tie every outcome to source records, comparison units, run context, and rule version',
+      '59 Markdown documents in 10 folders, including 14 technical design documents and 49 verification cases',
+    ],
+    features: [
+      '1:1, 1:N, and N:1 relationships preserved without assuming a universal cross-system identifier',
+      'Financial discrepancies kept separate from technical validation and processing conditions',
+      'Immutable input snapshots, explicit run identity, and controlled reprocessing comparison',
+      'Modular monolith: interfaces → application → domain, with infrastructure implementing application ports',
+      'Intended stack: Python 3.11+, PostgreSQL, Polars, FastAPI, Typer, Pytest, Hypothesis, and Docker',
+      'Current repository slice: layered package skeleton, Docker Compose PostgreSQL, SQLAlchemy 2.x, Psycopg 3, and an Alembic baseline',
+    ],
+    githubUrl: 'https://github.com/elhussienysabry/Mizan',
+    overviewUrl: '/projects/mizan',
+    category: 'systems',
+    featured: false,
+  },
   {
     id: 'retailflow-pipeline',
     title: 'RetailFlow Pipeline',

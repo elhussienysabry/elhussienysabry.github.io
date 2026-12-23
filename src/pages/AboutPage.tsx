@@ -106,8 +106,8 @@ export function AboutPage() {
 
           <div className="about-facts">
             <div>
-              <b>05</b>
-              <span>Projects</span>
+              <b>06</b>
+              <span>Projects &amp; studies</span>
             </div>
             <div>
               <b>81</b>

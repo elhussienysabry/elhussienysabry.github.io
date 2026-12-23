@@ -60,8 +60,8 @@ export function IntroPage() {
             <span>Tools catalogued</span>
           </div>
           <div className="hf">
-            <b>05</b>
-            <span>Projects shipped</span>
+            <b>06</b>
+            <span>Projects &amp; studies</span>
           </div>
           <div className="hf">
             <b>81</b>

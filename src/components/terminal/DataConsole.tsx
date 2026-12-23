@@ -25,9 +25,11 @@ const pageRoutes: Record<string, string> = {
   blog: '/blog',
   console: '/console',
   spark: '/spark',
+  mizan: '/projects/mizan',
 };
 
 const projectIds: Record<string, string> = {
+  mizan: 'mizan',
   retailflow: 'retailflow-pipeline',
   spark: 'spark-docker',
   salespulse: 'salespulse',
@@ -279,7 +281,7 @@ export function DataConsole({ variant = 'hero' }: { variant?: 'hero' | 'page' })
         break;
       case 'projects':
         push([
-          { kind: 'out', text: '05 projects · open project <id> to jump' },
+          { kind: 'out', text: `${Object.keys(projectIds).length} projects · open project <id> to jump` },
           ...Object.entries(projectIds).map(([short, id], index) => ({
             kind: 'dim' as const,
             text: `  ${String(index + 1).padStart(2, '0')}  ${short.padEnd(12)} ${id}`,
@@ -294,7 +296,7 @@ export function DataConsole({ variant = 'hero' }: { variant?: 'hero' | 'page' })
             navigate(`/projects#${id}`);
             push({ kind: 'ok', text: `Opening ${id} on the projects page…` });
           } else {
-            push({ kind: 'warn', text: 'open project: retailflow, spark, salespulse, mergemate or termchat' });
+            push({ kind: 'warn', text: 'open project: mizan, retailflow, spark, salespulse, mergemate or termchat' });
           }
           break;
         }

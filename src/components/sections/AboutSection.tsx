@@ -40,7 +40,7 @@ const bridge = [
 
 const facts = [
   { value: '03', label: 'Year of study' },
-  { value: '05', label: 'End-to-end projects' },
+  { value: '06', label: 'Projects & studies' },
   { value: '81', label: 'Lab notebooks' },
   { value: '11', label: 'Pipeline steps in RetailFlow' },
 ];

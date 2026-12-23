@@ -119,6 +119,63 @@ const gold = '#c39a3a';
 const blue = '#4a6c8c';
 
 export function ProjectSketch({ id }: { id: string }) {
+  if (id === 'mizan') {
+    return (
+      <svg viewBox="0 0 360 190" role="img" aria-label="Sketch of Orders, Payments, Gateway Settlements and Bank Transactions with three reconciliation outcomes">
+        <g {...ink} opacity="0.85">
+          {[
+            ['orders', 18, blue],
+            ['payments', 106, green],
+            ['settlements', 194, gold],
+            ['bank', 282, red],
+          ].map(([label, x, color]) => (
+            <g key={String(label)}>
+              <rect x={Number(x)} y="24" width="62" height="44" rx="4" stroke={String(color)} />
+              <text
+                x={Number(x) + 31}
+                y="50"
+                textAnchor="middle"
+                fill="currentColor"
+                stroke="none"
+                fontSize="10.5"
+              >
+                {label}
+              </text>
+            </g>
+          ))}
+          <path d="M82 46h20M170 46h20M258 46h20" strokeDasharray="3 5" />
+          <path d="M98 42l5 4-5 4M186 42l5 4-5 4M274 42l5 4-5 4" />
+          <path d="M24 82h308" strokeDasharray="2 6" />
+          <text x="24" y="98" fill="currentColor" stroke="none" fontSize="10.5">
+            3 adjacent boundaries · 1 disposition per unit
+          </text>
+          <rect x="24" y="114" width="92" height="42" rx="4" stroke={green} />
+          <text x="70" y="132" textAnchor="middle" fill="currentColor" stroke="none" fontSize="10">
+            confirmed
+          </text>
+          <text x="70" y="147" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9">
+            evidence first
+          </text>
+          <rect x="134" y="114" width="92" height="42" rx="4" stroke={gold} />
+          <text x="180" y="132" textAnchor="middle" fill="currentColor" stroke="none" fontSize="10">
+            ambiguous
+          </text>
+          <text x="180" y="147" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9">
+            set preserved
+          </text>
+          <rect x="244" y="114" width="92" height="42" rx="4" stroke={red} />
+          <text x="290" y="132" textAnchor="middle" fill="currentColor" stroke="none" fontSize="10">
+            unmatched
+          </text>
+          <text x="290" y="147" textAnchor="middle" fill="currentColor" stroke="none" fontSize="9">
+            not proof of loss
+          </text>
+          <path d="M28 170c24 5 50 5 74 0M138 170c24 5 50 5 74 0M248 170c24 5 50 5 74 0" strokeDasharray="3 6" />
+        </g>
+      </svg>
+    );
+  }
+
   if (id === 'retailflow-pipeline') {
     return (
       <svg viewBox="0 0 360 190" role="img" aria-label="Sketch of a data pipeline from files to warehouse to dashboard">

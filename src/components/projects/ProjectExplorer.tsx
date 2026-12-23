@@ -8,6 +8,7 @@ import {
   Github,
   GraduationCap,
   Maximize2,
+  Scale,
   Wrench,
 } from 'lucide-react';
 import { ProjectSketch } from '@/components/ui/Sketch';
@@ -17,6 +18,7 @@ import { Link } from '@/lib/router';
 const categoryLabels: Record<string, string> = {
   all: 'All',
   'data-engineering': 'Data pipeline',
+  systems: 'Systems design',
   analytics: 'Analytics',
   tools: 'Tool',
   learning: 'Learning lab',
@@ -24,14 +26,15 @@ const categoryLabels: Record<string, string> = {
 
 const categoryIcons: Record<Project['category'], React.ComponentType<{ size?: number }>> = {
   'data-engineering': Database,
+  systems: Scale,
   analytics: BarChart3,
   tools: Wrench,
   learning: GraduationCap,
 };
 
-const filters = ['all', 'data-engineering', 'learning', 'analytics', 'tools'];
+const filters = ['all', 'data-engineering', 'systems', 'learning', 'analytics', 'tools'];
 
-const tilts = ['-0.6deg', '0.5deg', '-0.4deg', '0.45deg', '-0.5deg'];
+const tilts = ['-0.6deg', '0.5deg', '-0.4deg', '0.45deg', '-0.5deg', '0.4deg'];
 
 /** Split a description around its highlighted phrase so the card can mark it. */
 function describe(project: Project) {
@@ -63,7 +66,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
     if (!id || !projects.some((project) => project.id === id)) return;
     setOpenId(id);
     const timer = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 120);
     return () => window.clearTimeout(timer);
   }, []);
@@ -143,6 +146,12 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
                       <ArrowUpRight size={12} aria-hidden="true" />
                     </a>
                   )}
+                  {project.overviewUrl && (
+                    <Link href={project.overviewUrl}>
+                      Overview
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </Link>
+                  )}
                   {project.docsUrl && (
                     <Link href={project.docsUrl}>
                       Docs
@@ -194,6 +203,13 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
                       Source code
                       <ExternalLink size={12} aria-hidden="true" />
                     </a>
+                    {project.overviewUrl && (
+                      <Link href={project.overviewUrl}>
+                        <BookOpen size={13} aria-hidden="true" />
+                        Project overview
+                        <ArrowUpRight size={12} aria-hidden="true" />
+                      </Link>
+                    )}
                     {project.docsUrl && (
                       <Link href={project.docsUrl}>
                         <BookOpen size={13} aria-hidden="true" />
@@ -210,7 +226,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
       </div>
 
       <div className="work-foot">
-        <span>Every project ships with tests, docs and a reproducible setup</span>
+        <span>Every project leaves its decisions, docs and trade-offs in the open</span>
         <a
           href="https://github.com/elhussienysabry"
           target="_blank"

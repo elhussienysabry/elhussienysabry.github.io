@@ -82,7 +82,7 @@ export function ResumePage() {
             <div className="resume-item" key={project.id}>
               <div className="resume-item-head">
                 <b>{project.title}</b>
-                <span>{project.category === 'learning' ? 'Lab' : 'Data platform'}</span>
+                <span>{project.category === 'learning' ? 'Lab' : project.category === 'systems' ? 'Systems design' : 'Data platform'}</span>
               </div>
               <p className="resume-item-sub">{project.subtitle}</p>
               <ul>

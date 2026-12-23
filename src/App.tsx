@@ -11,6 +11,7 @@ import { IntroPage } from '@/pages/IntroPage';
 import { ProjectsPage } from '@/pages/ProjectsPage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ResumePage } from '@/pages/ResumePage';
+import { MizanPage } from '@/pages/MizanPage';
 import { GuestbookPage } from '@/pages/GuestbookPage';
 import { ConsolePage } from '@/pages/ConsolePage';
 import { NotesPage } from '@/pages/NotesPage';
@@ -121,6 +122,7 @@ export default function App() {
     );
   }
 
+  if (pathname === '/projects/mizan') return <MizanPage />;
   if (pathname === '/projects') return <ProjectsPage />;
   if (pathname === '/about') return <AboutPage />;
   if (pathname === '/resume') return <ResumePage />;

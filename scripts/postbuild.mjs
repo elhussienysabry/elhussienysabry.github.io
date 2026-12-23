@@ -292,6 +292,69 @@ function applyMostafaStaticMeta(source) {
   return out;
 }
 
+const mizanRoute = 'projects/mizan';
+const mizanUrl = `${SITE}/${mizanRoute}`;
+
+const mizanMeta = {
+  title: 'MIZAN — Financial Reconciliation & Investigation Engine | Elhussieny Sabry',
+  description:
+    'MIZAN is a documentation-first financial reconciliation and investigation engine designed around Northstar Commerce: four stages, three boundaries, Conservative Matching, traceable evidence, and read-only source integrity.',
+  url: mizanUrl,
+  image: `${mizanUrl}-og.png`,
+  imageAlt: 'MIZAN — financial reconciliation and investigation engine project overview',
+  imageWidth: 1200,
+  imageHeight: 630,
+  type: 'website',
+};
+
+const mizanJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${mizanUrl}#project`,
+      name: 'MIZAN',
+      alternateName: 'Financial Reconciliation & Investigation Engine',
+      description: mizanMeta.description,
+      url: mizanUrl,
+      codeRepository: 'https://github.com/elhussienysabry/Mizan',
+      programmingLanguage: ['Python'],
+      author: {
+        '@type': 'Person',
+        name: 'Elhussieny Sabry',
+        url: `${SITE}/`,
+      },
+      isPartOf: { '@id': `${SITE}/#website` },
+      keywords: [
+        'Financial Reconciliation',
+        'Conservative Matching',
+        'Data Engineering',
+        'Python',
+        'PostgreSQL',
+        'Polars',
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${mizanUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE}/projects` },
+        { '@type': 'ListItem', position: 3, name: 'MIZAN', item: mizanUrl },
+      ],
+    },
+  ],
+};
+
+function applyMizanStaticMeta(source) {
+  const out = applyStaticMeta(source, mizanMeta);
+  return out.replace(
+    '  </head>',
+    () =>
+      `    <script type="application/ld+json" id="mizan-structured-data">\n${JSON.stringify(mizanJsonLd, null, 2).replace(/<\//g, '<\\/')}\n    </script>\n  </head>`,
+  );
+}
+
 const portfolioRoutes = [
   'projects',
   'about',
@@ -302,6 +365,7 @@ const portfolioRoutes = [
   'settings',
   'login',
   mostafaRoute,
+  mizanRoute,
 ];
 const allRoutes = [...docsRoutes, ...blogRoutes, ...portfolioRoutes];
 const template = readFileSync('dist/index.html', 'utf8');
@@ -315,9 +379,11 @@ for (const route of allRoutes) {
       ? applyStaticMeta(template, blogHomeMeta)
       : route === mostafaRoute
         ? applyMostafaStaticMeta(template)
-        : article
-          ? applyStaticMeta(template, articleMeta(article))
-          : template;
+        : route === mizanRoute
+          ? applyMizanStaticMeta(template)
+          : article
+            ? applyStaticMeta(template, articleMeta(article))
+            : template;
   writeFileSync(`${dir}/index.html`, html);
 }
 
