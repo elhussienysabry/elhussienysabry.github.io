@@ -10,17 +10,17 @@ const tools = [
   'Python',
   'SQL',
   'ETL / ELT',
-  'Apache Airflow',
-  'Apache Spark',
-  'dbt',
+  'Data Quality',
   'PostgreSQL',
   'DuckDB',
   'Parquet',
-  'Hadoop',
+  'dbt',
+  'Apache Spark',
+  'PySpark',
+  'Pandas',
+  'Streamlit',
   'Docker',
-  'Git',
-  'Kafka',
-  'Cloud storage',
+  'GitHub Actions',
 ];
 
 const figures = [
@@ -48,7 +48,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, ease }}
           >
             <span aria-hidden="true">✳</span>
-            A data engineer&apos;s sketchbook · 2026
+            A junior data engineer&apos;s sketchbook · 2026
           </motion.p>
 
           <motion.h1
@@ -66,9 +66,9 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.24, ease }}
           >
-            I&apos;m <strong>Elhussieny Sabry</strong>, a data engineer who cares about what happens
-            beneath the query. I build pipelines with schema checks, idempotent loads and quality
-            gates — and I study the database internals that make them trustworthy.
+            I&apos;m <strong>Elhussieny Sabry</strong>, a junior data engineer who cares about what
+            happens beneath the query. I build pipelines with schema checks, idempotent loads and
+            quality gates — and I study the systems that make them trustworthy.
           </motion.p>
 
           <motion.div
@@ -150,7 +150,7 @@ export function HeroSection() {
 
         <p className="hero-note">
           <FileText size={13} aria-hidden="true" />
-          Every claim on this page links to work you can open — source, docs, or the build notes.
+          Source, docs and build notes are linked where they exist — open the work and judge it yourself.
         </p>
       </div>
     </section>

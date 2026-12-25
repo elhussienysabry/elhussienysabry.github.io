@@ -1,7 +1,7 @@
 {
   "name": "elhussieny-sabry-portfolio",
   "version": "1.0.0",
-  "description": "Personal portfolio website for Elhussieny Sabry — Data Engineer",
+  "description": "Personal portfolio website for Elhussieny Sabry — Junior Data Engineer",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,6 +14,7 @@
   "keywords": [
     "portfolio",
     "data-engineer",
+    "junior-data-engineer",
     "react",
     "typescript"
   ],

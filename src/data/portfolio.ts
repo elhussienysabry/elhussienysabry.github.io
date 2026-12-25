@@ -3,15 +3,17 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export const siteConfig = {
   name: 'Elhussieny Sabry',
-  title: 'Data Engineer',
+  title: 'Junior Data Engineer',
   tagline: 'Building reliable data systems — from ingestion to insight.',
   description:
-    'I design and build data pipelines, explore database internals, and study how modern data systems work under the hood.',
+    'I build tested data pipelines and analytics workflows — from ingestion and data quality to reporting — and study how modern data systems work under the hood.',
   email: 'elhussienysabry@gmail.com',
+  phone: '+20 120 678 0850',
   location: 'Menoufia, Egypt',
   social: {
     github: 'https://github.com/elhussienysabry',
     linkedin: 'https://www.linkedin.com/in/elhussienysabry/',
+    linkedinCertifications: 'https://www.linkedin.com/in/elhussienysabry/details/certifications/',
   },
   cvUrl: asset('CV.pdf'),
   education: {
@@ -19,6 +21,7 @@ export const siteConfig = {
     institution: 'Faculty of Commerce, Menoufia University',
     country: 'Egypt',
     period: '2024 - 2028',
+    status: 'Third-year student · expected 2028',
   },
 } as const;
 
@@ -30,6 +33,11 @@ export interface Project {
   /** A phrase of `description` that the project card marks with a highlighter. */
   highlight?: string;
   longDescription: string;
+  /** Business framing for featured projects: problem → challenge → solution → value. */
+  problem?: string;
+  dataChallenge?: string;
+  solution?: string;
+  value?: string;
   tech: string[];
   highlights: string[];
   features: string[];
@@ -76,18 +84,27 @@ export const projects: Project[] = [
   {
     id: 'retailflow-pipeline',
     title: 'RetailFlow Pipeline',
-    subtitle: 'Production-Grade Data Lakehouse Pipeline',
+    subtitle: 'End-to-End Retail Data Lakehouse Pipeline',
     description:
-      'An end-to-end ELT platform for an e-commerce data platform, built with strict schema governance, idempotent warehousing, and continuous observability.',
+      'A portfolio ELT lakehouse project for a simulated retailer — strict schema governance, idempotent PostgreSQL loading, and quality gates before reporting.',
     longDescription:
-      'RetailFlow simulates a real-world enterprise data engineering scenario: ingesting multi-format retail data, validating schemas dynamically, loading into a lakehouse architecture, transforming with dbt, and monitoring pipeline health. The project emphasizes engineering rigor over raw tooling — schema drift detection prevents silent data corruption, idempotent loading patterns enable safe retries and backfills, and automated circuit breakers halt the pipeline when data quality degrades beyond acceptable thresholds.',
+      'RetailFlow is a portfolio ELT lakehouse project that simulates a retail data engineering scenario: ingesting multi-format retail data, validating schemas dynamically, loading into a lakehouse architecture, transforming with dbt, and monitoring pipeline health. It emphasizes engineering rigor over raw tooling — schema drift detection guards against silent data corruption, idempotent loading makes retries and backfills safer, and automated circuit breakers stop the pipeline when data quality degrades beyond acceptable thresholds.',
+    problem:
+      'Retail reporting breaks quietly when source files change shape, a retry duplicates rows, or bad data reaches a dashboard.',
+    dataChallenge:
+      'Multi-format retail files need schema-drift detection, contract validation, quarantine handling, idempotent PostgreSQL loads, SCD Type 2 history, lineage and profiling.',
+    solution:
+      'An 11-step Python and dbt pipeline with Pandera contracts, schema-drift quarantine, PII hashing, DuckDB and Parquet harmonisation, 47 dbt tests, 155+ pytest tests and GitHub Actions CI.',
+    value:
+      'Makes retries and backfills safer, surfaces bad data earlier, and leaves an auditable path from raw files to marts — on simulated portfolio data.',
     highlight: 'strict schema governance',
     tech: ['Python', 'PostgreSQL', 'DuckDB', 'Parquet', 'dbt', 'Docker', 'pytest', 'GitHub Actions', 'Streamlit'],
     highlights: [
+      'Built an 11-step ELT pipeline for multi-format retail data with schema-drift detection, Pandera contracts, PII hashing and quarantine/DLQ handling.',
+      'Implemented idempotent PostgreSQL loads, DuckDB and Parquet harmonisation, dbt SCD Type 2 snapshots, lineage/profiling, and a Streamlit operations dashboard.',
+      'Added 47 automated dbt tests and 155+ pytest tests with GitHub Actions CI; simulated retail data, not a company deployment.',
       'Schema drift validation detects column additions, removals, and type mismatches before ingestion',
-      'Idempotent loading patterns prevent duplicate records during retries or backfills',
       'Data quality circuit breakers halt ingestion when null rates or constraint violations exceed thresholds',
-      'dbt snapshots track slowly-changing dimensions (SCD Type 2) for historical analysis',
       'SLA telemetry monitors execution timing and triggers alerts on breaches',
     ],
     features: [
@@ -98,39 +115,10 @@ export const projects: Project[] = [
       'Operational monitoring dashboard with Streamlit',
       'CI/CD pipeline with GitHub Actions',
       'Data lineage visualization with NetworkX',
+      'Portfolio project built on simulated retail data — not a deployed company system',
     ],
     githubUrl: 'https://github.com/elhussienysabry/retailflow-pipeline',
     category: 'data-engineering',
-    featured: true,
-  },
-  {
-    id: 'spark-docker',
-    title: 'Spark-Docker Lab',
-    subtitle: 'Apache Spark Learning & Engineering Lab',
-    description:
-      'A self-contained Apache Spark 4.2.1 lab in Docker Compose: a standalone master, two workers, JupyterLab, and a History Server, plus 81 curriculum notebooks.',
-    longDescription:
-      'Spark-Docker is a local Apache Spark 4.2.1 environment built for learning distributed data processing by operating it. Docker Compose starts a standalone master, two workers, a History Server, and JupyterLab on one bridge network. The curriculum spans 14 modules and 81 notebooks — 77 core topics plus four end-to-end business case studies — with controlled experiments for shuffles, joins, caching, memory, adaptive query execution, streaming, and data skew. Event logs are shared with the History Server, datasets are deterministic, and every notebook is validated for structure and Python syntax. It is a teaching lab, not a production benchmark.',
-    highlight: '81 curriculum notebooks',
-    tech: ['Apache Spark', 'PySpark', 'Docker Compose', 'JupyterLab', 'Python', 'Parquet'],
-    highlights: [
-      'Five-service standalone cluster: master, two workers, History Server, and JupyterLab',
-      '81 curriculum notebooks: 77 core topics plus 4 end-to-end business case studies',
-      '734 code cells validated for JSON structure and Python syntax, with zero broken local doc links',
-      'Controlled experiments for shuffles, joins, caching, memory, AQE, and data skew',
-      'Deterministic synthetic datasets, seeded case-study inputs, and partitioned Parquet outputs',
-    ],
-    features: [
-      'One-command startup with Docker Compose and a Makefile',
-      'Spark Master, Worker, Driver, and History Server UIs',
-      'JupyterLab with PySpark 4.2.1 and Python 3.13',
-      '14-module path from cluster fundamentals to production patterns',
-      'Shared event logs that survive container recreation',
-      'Repository validation for notebook JSON, Python syntax, and documentation links',
-    ],
-    githubUrl: 'https://github.com/elhussienysabry/Spark-Docker',
-    docsUrl: '/spark',
-    category: 'learning',
     featured: true,
   },
   {
@@ -138,16 +126,25 @@ export const projects: Project[] = [
     title: 'SalesPulse',
     subtitle: 'End-to-End Sales Analytics Platform',
     description:
-      'A complete analytics solution featuring deterministic synthetic data generation, validated SQLite ingestion, analytical SQL reporting, and an interactive dashboard.',
+      'A reproducible sales analytics platform: deterministic synthetic data, validated SQLite ingestion with audit trails, 20 parameterized SQL analyses, and a five-section Streamlit dashboard.',
     longDescription:
-      'SalesPulse demonstrates the full lifecycle of a data analytics project: generating structured synthetic sales datasets with reproducible random seeds, validating and ingesting them into an SQLite database, running analytical SQL queries to compute business KPIs, and presenting insights through an interactive Streamlit dashboard. The focus is on deterministic reproducibility — the same seed always produces the same dataset, making testing and debugging straightforward.',
-    highlight: 'deterministic synthetic data generation',
-    tech: ['Python', 'SQL', 'SQLite', 'Pandas', 'Streamlit', 'Plotly'],
+      'SalesPulse is a portfolio analytics project that demonstrates the full lifecycle of a data analytics workflow: generating structured synthetic sales datasets with reproducible random seeds, validating and ingesting them into an SQLite database, running analytical SQL queries to compute business KPIs, and presenting insights through an interactive Streamlit dashboard. The focus is on deterministic reproducibility — the same seed always produces the same dataset, making testing and debugging straightforward.',
+    problem:
+      'Sales reporting from inconsistent, messy spreadsheets is slow to reconcile and hard to audit.',
+    dataChallenge:
+      'The project needed reproducible source data, row-level ingestion validation, one shared definition of revenue, and reporting exports that could be inspected.',
+    solution:
+      'A seeded synthetic data generator, validated SQLite ingestion with audited rejections, 20 parameterized SQL queries, a five-section Streamlit dashboard, and 19-sheet Excel / 18-CSV reporting with 82 tests.',
+    value:
+      'Reproducible numbers from seed to report, rejected rows kept traceable, and one shared revenue definition across the dashboard, CLI and exports.',
+    highlight: 'validated SQLite ingestion',
+    tech: ['Python', 'SQL', 'SQLite', 'SQLAlchemy', 'Pandas', 'Streamlit', 'Plotly', 'openpyxl', 'pytest'],
     highlights: [
-      'Deterministic synthetic data generation for reproducible testing',
+      'Built a deterministic analytics pipeline over six related CSV datasets (2,933 clean rows) with validated SQLite ingestion, 43 audited rejections and idempotent re-imports.',
+      'Wrote 20 parameterized SQL analyses, a five-section Streamlit dashboard, and a 19-sheet Excel / 18-CSV report bundle with SHA-256 manifest.',
+      'Added 25 quality checks and 82 automated tests; used synthetic data only.',
       'Validated SQLite ingestion with structural integrity checks',
-      'SQL-based reporting engine for business KPI computation',
-      'Interactive Streamlit dashboard with real-time multi-dimensional filtering',
+      'Interactive Streamlit dashboard with multi-dimensional filtering',
       'Export pipeline supporting Excel and CSV formats',
     ],
     features: [
@@ -157,9 +154,49 @@ export const projects: Project[] = [
       'Interactive dashboard with Plotly charts',
       'Automated KPI aggregation and reporting',
       'Excel and CSV export functionality',
+      'Synthetic data only: all customers, products, orders, payments and returns are fictional',
     ],
     githubUrl: 'https://github.com/elhussienysabry/SalesPulse',
     category: 'analytics',
+    featured: true,
+  },
+  {
+    id: 'spark-docker',
+    title: 'Spark-Docker Lab',
+    subtitle: 'Apache Spark Learning & Engineering Lab',
+    description:
+      'A self-contained Apache Spark 4.2.1 lab in Docker Compose: a standalone master, two workers, JupyterLab, and a History Server, plus 81 curriculum notebooks.',
+    longDescription:
+      'Spark-Docker is a local Apache Spark 4.2.1 learning lab built for learning distributed data processing by operating it. Docker Compose starts a standalone master, two workers, a History Server, and JupyterLab on one bridge network. The curriculum spans 14 modules and 81 notebooks — 77 core topics plus four end-to-end business case studies — with controlled experiments for shuffles, joins, caching, memory, adaptive query execution, streaming, and data skew. Event logs are shared with the History Server, datasets are deterministic, and every notebook is validated for structure and Python syntax. It is a teaching lab, not a production benchmark.',
+    problem:
+      'Distributed processing is hard to learn from slides alone; Spark execution, shuffles, memory and failures only become concrete when you operate a cluster.',
+    dataChallenge:
+      'The lab needed a reproducible cluster, deterministic datasets, and a curriculum that connects Spark APIs to execution internals and failure modes.',
+    solution:
+      'Docker Compose runs a Spark 4.2.1 master, two workers, History Server and JupyterLab; 14 modules and 81 curriculum notebooks (77 core topics plus 4 case studies) use controlled experiments and validation.',
+    value:
+      'Hands-on evidence of Spark architecture, SQL/DataFrames, performance tuning and fault tolerance — a learning lab, not a production benchmark.',
+    highlight: '81 curriculum notebooks',
+    tech: ['Apache Spark', 'PySpark', 'Docker Compose', 'JupyterLab', 'Python', 'Parquet'],
+    highlights: [
+      'Built a local standalone Spark cluster in Docker Compose (master, two workers, History Server, JupyterLab) with deterministic datasets and sample spark-submit jobs.',
+      'Developed an 81-notebook curriculum across 14 modules (77 core topics plus 4 business case studies) covering RDDs, DataFrames, Spark SQL, Catalyst, partitions, shuffles, memory, fault tolerance and tuning.',
+      'Validated notebook structure and Python syntax in CI; this is a learning lab, not a production benchmark.',
+      '734 code cells validated for JSON structure and Python syntax, with zero broken local doc links',
+      'Controlled experiments for shuffles, joins, caching, memory, AQE, and data skew',
+      'Deterministic synthetic datasets, seeded case-study inputs, and partitioned Parquet outputs',
+    ],
+    features: [
+      'One-command startup with Docker Compose and a Makefile',
+      'Spark Master, Worker, Driver, and History Server UIs',
+      'JupyterLab with PySpark 4.2.1 and Python 3.13',
+      '14-module path from cluster fundamentals to production-style patterns',
+      'Shared event logs that survive container recreation',
+      'Repository validation for notebook JSON, Python syntax, and documentation links',
+    ],
+    githubUrl: 'https://github.com/elhussienysabry/Spark-Docker',
+    docsUrl: '/spark',
+    category: 'learning',
     featured: true,
   },
   {
@@ -215,6 +252,22 @@ export const projects: Project[] = [
     category: 'tools',
     featured: false,
   },
+];
+
+/** Canonical display order for the three featured projects across the site and CV. */
+export const featuredProjectOrder = [
+  'retailflow-pipeline',
+  'salespulse',
+  'spark-docker',
+] as const;
+
+export const featuredProjects: Project[] = featuredProjectOrder
+  .map((id) => projects.find((project) => project.id === id))
+  .filter((project): project is Project => Boolean(project));
+
+export const orderedProjects: Project[] = [
+  ...featuredProjects,
+  ...projects.filter((project) => !project.featured),
 ];
 
 export interface SkillCategory {
@@ -348,6 +401,7 @@ export interface Certification {
   issuer: string;
   date: string;
   credentialUrl?: string;
+  credentialId?: string;
   imageUrl?: string;
   verified: boolean;
   type: 'achievement' | 'certification';
@@ -357,22 +411,12 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
-    id: 'nasa-space-apps-2026',
-    title: 'NASA Space Apps Challenge 2026',
-    issuer: 'National Aeronautics and Space Administration (NASA)',
-    date: 'November 2026',
-    imageUrl: asset('certificates/nasa_space_apps_2026.webp'),
-    verified: true,
-    type: 'achievement',
-    description:
-      'Participated in the global NASA International Space Apps Challenge 2026, collaborating on space data solutions and engineering challenges using open data.',
-    badgeColor: '#00a6c4',
-  },
-  {
     id: 'appsec-practitioner-v2',
     title: 'Certified AppSec Practitioner (CAP) V2',
     issuer: 'The SecOps Group',
     date: 'April 2025',
+    credentialUrl: siteConfig.social.linkedinCertifications,
+    credentialId: '10001696',
     verified: true,
     type: 'certification',
     description:
@@ -384,6 +428,7 @@ export const certifications: Certification[] = [
     title: 'Certified Network Security Practitioner (CNSP)',
     issuer: 'The SecOps Group',
     date: '2026',
+    credentialUrl: siteConfig.social.linkedinCertifications,
     verified: true,
     type: 'certification',
     description:
@@ -395,6 +440,7 @@ export const certifications: Certification[] = [
     title: 'Full Stack Web Development',
     issuer: 'Information Technology Institute (ITI)',
     date: 'August 2025',
+    credentialUrl: siteConfig.social.linkedinCertifications,
     verified: true,
     type: 'certification',
     description:
@@ -406,11 +452,25 @@ export const certifications: Certification[] = [
     title: 'Career Development Level 1',
     issuer: 'Professional Development Institute',
     date: '2026',
+    credentialUrl: siteConfig.social.linkedinCertifications,
     verified: true,
     type: 'certification',
     description:
       'Professional development credential focusing on technical communication, business alignment, and collaborative engineering practices.',
     badgeColor: '#e8478c',
+  },
+  {
+    id: 'nasa-space-apps-2026',
+    title: 'NASA Space Apps Challenge 2026',
+    issuer: 'National Aeronautics and Space Administration (NASA)',
+    date: 'November 2026',
+    credentialUrl: siteConfig.social.linkedinCertifications,
+    imageUrl: asset('certificates/nasa_space_apps_2026.webp'),
+    verified: true,
+    type: 'achievement',
+    description:
+      'Participated in the global NASA International Space Apps Challenge 2026, collaborating on space data solutions and engineering challenges using open data.',
+    badgeColor: '#00a6c4',
   },
 ];
 
@@ -517,7 +577,7 @@ export const roadmapMilestones: RoadmapMilestone[] = [
     id: 'etl-engineering',
     phase: 'Data Engineering',
     title: 'ETL / ELT & Pipeline Architecture',
-    description: 'Engineered production-grade data pipelines focusing on multi-source extraction, transformation modeling, schema drift detection, idempotent warehouse loading, and data quality circuit breakers.',
+    description: 'Built end-to-end data pipelines for portfolio projects: multi-source extraction, transformation modeling, schema drift detection, idempotent loading, and data quality circuit breakers.',
     skills: ['ETL/ELT', 'Data Pipelines', 'Data Quality', 'dbt'],
     icon: 'arrow-right-left',
     color: '#7357ff',
@@ -594,7 +654,7 @@ export const roadmapMilestones: RoadmapMilestone[] = [
       'Executor architectures (Local, Celery, Kubernetes)',
       'Backfill, retry, and SLA monitoring',
     ],
-    businessRelevance: 'Orchestration is what transforms individual scripts into observable, retryable, production-grade workflows.',
+    businessRelevance: 'Orchestration is what transforms individual scripts into observable, retryable workflows.',
     useCases: ['Pipeline scheduling', 'SLA monitoring', 'Cross-system data orchestration'],
     connections: [
       { targetId: 'etl-engineering', label: 'Airflow orchestrates ETL pipelines' },

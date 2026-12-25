@@ -101,7 +101,7 @@ export function Navbar() {
           </span>
           <span className="sn-brand-copy">
             <b data-brand-name>Elhussieny Sabry</b>
-            <i>data engineer</i>
+            <i>junior data engineer</i>
           </span>
         </button>
 
@@ -226,7 +226,7 @@ export function Navbar() {
                 </span>
                 <span className="sn-brand-copy">
                   <b>Elhussieny Sabry</b>
-                  <i>data engineer</i>
+                  <i>junior data engineer</i>
                 </span>
               </span>
               <button

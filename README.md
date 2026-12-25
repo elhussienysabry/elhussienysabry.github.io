@@ -1,8 +1,13 @@
-# Elhussieny Sabry — Data Engineer Portfolio
+# Elhussieny Sabry — Junior Data Engineer Portfolio
 
-An editorial portfolio for a data engineer: warm paper tones, electric accents, a live
-pipeline preview, in-depth project case studies, verified credentials, and a small
+An editorial portfolio for a junior data engineer: warm paper tones, electric accents, a live
+pipeline preview, a recruiter snapshot, in-depth project case studies, earned credentials, and a small
 grid-restoration puzzle. Light and dark themes share one token system.
+
+The site positions Elhussieny Sabry as a **Junior Data Engineer** and frames portfolio work as
+problem → data challenge → engineering solution → value enabled. Projects, learning labs, design
+studies, and synthetic or simulated datasets are labelled as such — none of the work is presented
+as a company deployment.
 
 Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Framer Motion**, and
 **Lucide** icons. Fonts are self-hosted; there is no backend and no tracking.
@@ -11,6 +16,9 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 
 ## Highlights
 
+- **Recruiter snapshot** immediately below the hero: name, Junior Data Engineer positioning, concise
+  overview, three featured projects (RetailFlow Pipeline → SalesPulse → Spark-Docker Lab), core
+  skills, education, earned credentials, GitHub/LinkedIn links, and a download-CV action.
 - **Separate pages** for Projects (`/projects`), About (`/about`), Resume (`/resume`), Notes
   (`/notes`), Guestbook (`/guestbook`), the Console (`/console`) and Settings (`/settings`), all in
   the chalkboard style.
@@ -53,7 +61,8 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
   chalkboard, with the notebook and the manual printed on paper sheets.
 - **Bento project gallery** with category filters and accessible detail dialogs.
 - **Case studies** covering schema drift, idempotent loads, data quality gates, and observability.
-- **Certifications** with real certificate previews and a keyboard-friendly lightbox.
+- **Certifications** with an earned-credential record, a certificate preview and keyboard-friendly
+  lightbox for the NASA Space Apps Challenge achievement, and links to LinkedIn credential records.
 - **Interactive engineering roadmap** from Python fundamentals to database internals, with a
   scroll-linked path, chapter jump rail, expandable milestone details, evidence notes, and a
   distinct future horizon for Apache Kafka and Cloud Storage.
@@ -64,7 +73,8 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
   timer, attempt count, score, local best score, confetti, success state, and replay.
 - **Motion with care**: Framer Motion transitions respect `prefers-reduced-motion`; the layout is
   responsive from 360 px upward.
-- **CV download and view** links served from `public/CV.pdf`.
+- **One-page ATS-friendly CV** served from `public/CV.pdf`, generated from the editable LaTeX
+  source at `cv/Elhussieny-Sabry-CV.tex` and mirrored by the `/resume` page.
 - **Light and dark themes** with a header toggle, a light default, persisted choice, and no
   first-paint flash. Every section, the blog, and the Spark Learning Lab follow the same palette.
 - **ES monogram branding**: a geometric favicon that pairs with the navbar logomark.
@@ -115,8 +125,10 @@ served locally from `public/fonts/`.
 
 ```
 portfolio/
+├── cv/
+│   └── Elhussieny-Sabry-CV.tex        # Editable LaTeX source for the one-page CV
 ├── public/
-│   ├── CV.pdf                         # Latest CV (one page, A4)
+│   ├── CV.pdf                         # Latest CV (one page, A4, generated from cv/)
 │   ├── og-image.png                   # 1200×630 social preview
 │   ├── avatar.jpg
 │   ├── certificates/
@@ -129,10 +141,11 @@ portfolio/
 ├── src/
 │   ├── components/
 │   │   ├── layout/Layout.tsx          # Navbar, mobile menu, footer, scroll-to-top
-│   │   ├── sections/                  # Hero, About, Skills, Projects, Case Studies,
-│   │   │                              # Certifications, Journey, Contact
+│   │   ├── sections/                  # Hero, RecruiterSnapshot, About, Skills, Projects,
+│   │   │                              # Case Studies, Certifications, Journey, Contact
 │   │   └── ui/Components.tsx          # Section, FadeInView, Card, Badge, dividers
 │   ├── data/portfolio.ts              # Single source of truth for content
+│   ├── data/resume.ts                 # Resume/CV content shared with the /resume page
 │   ├── docs/                          # Spark Learning Lab: pages, content, styles, diagrams
 │   ├── hooks/usePortfolio.ts          # Active section, scroll progress, motion helpers
 │   ├── lib/router.tsx                 # History-API router shared by portfolio and docs
@@ -174,8 +187,27 @@ After you edit the geometry in `favicon.svg`, mirror it in `scripts/generate-ico
 
 Content lives in [`src/data/portfolio.ts`](src/data/portfolio.ts); section components are mostly
 presentational. Roadmap milestones, statuses, objectives, evidence, and cross-technology
-connections all live in `roadmapMilestones`. Update the CV by replacing `public/CV.pdf` with the
-latest PDF (keep the filename).
+connections all live in `roadmapMilestones`.
+
+### Updating the CV
+
+The CV content is kept in sync between [`src/data/resume.ts`](src/data/resume.ts),
+[`src/data/portfolio.ts`](src/data/portfolio.ts), the `/resume` page, and
+[`cv/Elhussieny-Sabry-CV.tex`](cv/Elhussieny-Sabry-CV.tex). The CV is ordered Header/Overview →
+Selected Projects → Technical Skills → Education → Certifications, with no standalone work
+experience or open-source sections and no fabricated metrics.
+
+After editing `cv/Elhussieny-Sabry-CV.tex`, compile it and copy the result to `public/CV.pdf` so
+the download link stays stable:
+
+```bash
+cd cv
+tectonic -X compile Elhussieny-Sabry-CV.tex   # or compile with XeLaTeX on Overleaf
+cp Elhussieny-Sabry-CV.pdf ../public/CV.pdf
+```
+
+The source uses `iftex` so it also works with pdfLaTeX (Latin Modern) and XeLaTeX/LuaLaTeX
+(Liberation Sans). The compiled PDF must stay one A4 page.
 
 ### Spark Learning Lab (docs)
 

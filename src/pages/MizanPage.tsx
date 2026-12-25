@@ -43,13 +43,13 @@ const MIZAN_IMAGE_ALT = 'MIZAN — financial reconciliation and investigation en
 
 const BASE_TITLE = 'Elhussieny Sabry';
 const BASE_DESCRIPTION =
-  'Elhussieny Sabry — Data Engineer focused on data systems, engineering reliable data pipelines, database internals, and distributed compute with Python, SQL, Apache Spark, and Airflow.';
+  'Elhussieny Sabry — Junior Data Engineer building tested data pipelines and analytics workflows with Python, SQL, PostgreSQL, dbt, Apache Spark, and Docker.';
 const BASE_KEYWORDS =
-  'Elhussieny Sabry, Elhussieny, Data Engineer, Data Engineering, Python, SQL, Data Pipelines, Apache Airflow, Apache Spark, Data Systems, elhussienysabry';
+  'Elhussieny Sabry, Elhussieny, Junior Data Engineer, Data Engineering, Python, SQL, Data Pipelines, Apache Spark, dbt, Data Systems, elhussienysabry';
 const BASE_OG_DESCRIPTION =
-  'Personal professional portfolio of Elhussieny Sabry — Data Engineer focused on data systems, reliable pipelines, and distributed compute.';
+  'Personal portfolio of Elhussieny Sabry — Junior Data Engineer building tested data pipelines, analytics workflows, and data quality systems.';
 const BASE_IMAGE = `${SITE_URL}/og-image.png`;
-const BASE_IMAGE_ALT = 'Elhussieny Sabry — Data Engineer Portfolio';
+const BASE_IMAGE_ALT = 'Elhussieny Sabry — Junior Data Engineer Portfolio';
 
 const mizanStructuredData = [
   {

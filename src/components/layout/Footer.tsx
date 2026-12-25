@@ -40,7 +40,7 @@ export function Footer() {
         <div className="foot-inner">
           <div className="foot-brand">
             <b>{siteConfig.name}</b>
-            <span>Data engineer · {siteConfig.location}</span>
+            <span>Junior data engineer · {siteConfig.location}</span>
           </div>
 
           <nav className="foot-nav" aria-label="Footer">

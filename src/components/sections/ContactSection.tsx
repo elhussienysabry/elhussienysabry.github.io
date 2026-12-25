@@ -21,7 +21,7 @@ export function ContactSection() {
               Have a problem worth <em>solving?</em>
             </>
           }
-          lede="I'm open to data engineering internships, junior roles and thoughtful collaboration."
+          lede="I'm open to junior data engineer roles, internships and thoughtful collaboration."
           meta={
             <>
               Usually replies in 24 hours

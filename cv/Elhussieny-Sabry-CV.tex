@@ -1,0 +1,152 @@
+% Elhussieny Sabry — Junior Data Engineer CV
+% ATS-friendly, one-page single-column CV. Compile with XeLaTeX, LuaLaTeX,
+% pdfLaTeX, or Tectonic. Keep the PDF at public/CV.pdf for the portfolio.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Liberation Sans}[Ligatures={TeX,NoCommon}]
+\fi
+\usepackage[margin=0.58in,top=0.48in,bottom=0.45in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{tabularx}
+
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{555555}
+\definecolor{rule}{HTML}{999999}
+\definecolor{accent}{HTML}{7A2F1B}
+
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,itemsep=0.7pt,topsep=1.5pt,parsep=0pt,partopsep=0pt}
+\renewcommand{\baselinestretch}{1.0}
+\urlstyle{same}
+
+\titleformat{\section}
+  {\normalsize\bfseries\uppercase}
+  {}{0em}{}
+  [\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+
+\hypersetup{
+  pdftitle={Elhussieny Sabry - Junior Data Engineer CV},
+  pdfauthor={Elhussieny Sabry},
+  pdfsubject={Junior Data Engineer / Data Engineering Internship CV},
+  pdfkeywords={Junior Data Engineer, Python, SQL, ETL, ELT, PostgreSQL, dbt, Spark, Docker, Data Quality, DuckDB, Parquet},
+  pdflang={en-US}
+}
+
+\newcommand{\contactsep}{\,\textbar\,}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Header
+% ---------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries Elhussieny Sabry}\\[2pt]
+  {\large Junior Data Engineer}\\[4pt]
+  {\small
+    Menoufia, Egypt \contactsep
+    \href{tel:+201206780850}{+20 120 678 0850} \contactsep
+    \href{mailto:elhussienysabry@gmail.com}{elhussienysabry@gmail.com} \contactsep
+    \href{https://elhussieny.site}{elhussieny.site}\\[1pt]
+    \href{https://github.com/elhussienysabry}{github.com/elhussienysabry} \contactsep
+    \href{https://www.linkedin.com/in/elhussienysabry/}{linkedin.com/in/elhussienysabry}
+  }
+\end{center}
+
+\vspace{-2pt}
+
+% ---------------------------------------------------------------------------
+% Overview
+% ---------------------------------------------------------------------------
+\section{Overview}
+Third-year Business Information Systems student at Menoufia University (expected 2028) building
+tested ELT and analytics pipelines with Python, SQL, PostgreSQL, dbt, Apache Spark, and Docker.
+Focused on data quality, reproducible workflows, and clear documentation; seeking a Junior Data
+Engineer or Data Engineering Intern role.
+
+% ---------------------------------------------------------------------------
+% Selected Projects
+% ---------------------------------------------------------------------------
+\section{Selected Projects}
+
+\textbf{RetailFlow Pipeline} \hfill \textnormal{Portfolio project}\\
+\textit{\small End-to-End Retail Data Lakehouse Pipeline} \\
+{\small Python \contactsep\ PostgreSQL \contactsep\ DuckDB \contactsep\ Parquet \contactsep\ dbt \contactsep\ Docker \contactsep\ pytest \contactsep\ GitHub Actions \contactsep\ Streamlit}
+\begin{itemize}
+  \item Built an 11-step ELT pipeline for multi-format retail data with schema-drift detection, Pandera contracts, PII hashing, and quarantine/DLQ handling.
+  \item Implemented idempotent PostgreSQL loads, DuckDB and Parquet harmonisation, dbt SCD Type 2 snapshots, lineage/profiling, and a Streamlit operations dashboard.
+  \item Added 47 automated dbt tests and 155+ pytest tests with GitHub Actions CI; simulated retail data, not a company deployment.
+\end{itemize}
+
+\vspace{1pt}
+
+\textbf{SalesPulse} \hfill \textnormal{Portfolio project}\\
+\textit{\small End-to-End Sales Analytics Platform} \\
+{\small Python \contactsep\ SQL \contactsep\ SQLite \contactsep\ SQLAlchemy \contactsep\ Pandas \contactsep\ Streamlit \contactsep\ Plotly \contactsep\ openpyxl \contactsep\ pytest}
+\begin{itemize}
+  \item Built a deterministic analytics pipeline over six related CSV datasets (2,933 clean rows) with validated SQLite ingestion, 43 audited rejections, and idempotent re-imports.
+  \item Wrote 20 parameterized SQL analyses, a five-section Streamlit dashboard, and a 19-sheet Excel / 18-CSV report bundle with SHA-256 manifest.
+  \item Added 25 quality checks and 82 automated tests; synthetic data only.
+\end{itemize}
+
+\vspace{1pt}
+
+\textbf{Spark-Docker Lab} \hfill \textnormal{Learning lab}\\
+\textit{\small Apache Spark Learning \& Engineering Lab} \\
+{\small Apache Spark 4.2.1 \contactsep\ PySpark \contactsep\ Docker Compose \contactsep\ JupyterLab \contactsep\ Python \contactsep\ Parquet}
+\begin{itemize}
+  \item Built a local standalone Spark cluster in Docker Compose (master, two workers, History Server, JupyterLab) with deterministic datasets and sample spark-submit jobs.
+  \item Developed an 81-notebook curriculum across 14 modules (77 core topics plus 4 business case studies) covering RDDs, DataFrames, Spark SQL, Catalyst, partitions, shuffles, memory, fault tolerance, and tuning.
+  \item Validated notebook structure and Python syntax in CI; this is a learning lab, not a production benchmark.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+% Technical Skills
+% ---------------------------------------------------------------------------
+\section{Technical Skills}
+\textbf{Languages:} Python, SQL\\
+\textbf{Data Engineering:} ETL/ELT, batch ingestion, data quality, data validation, schema drift detection, Pandera contracts, idempotent loading, SQL/dimensional modeling, SCD Type 2, star schema, data profiling, data lineage\\
+\textbf{Databases \& Storage:} PostgreSQL, SQLite, DuckDB, Parquet, CSV, JSON\\
+\textbf{Processing \& Analytics:} Apache Spark, PySpark, Spark SQL, DataFrames, Pandas, PyArrow, dbt, SQLAlchemy, Streamlit, Plotly, openpyxl, Jupyter\\
+\textbf{DevOps \& Testing:} Docker, Docker Compose, Git, GitHub, GitHub Actions, CI/CD, pytest, automated testing\\
+\textbf{Learning focus:} Apache Airflow, Apache Kafka, Hadoop ecosystem (HDFS, YARN, MapReduce), database internals, distributed systems, and cloud data platforms.
+
+% ---------------------------------------------------------------------------
+% Education
+% ---------------------------------------------------------------------------
+\section{Education}
+\textbf{Bachelor of Business Information Systems (BIS)} \hfill 2024 -- 2028 (expected)\\
+Faculty of Commerce, Menoufia University --- Egypt\\
+{\small Third-year student. Relevant coursework: Databases, Applied Statistics, Artificial Intelligence, Supply Chain Operations.}
+
+% ---------------------------------------------------------------------------
+% Certifications
+% ---------------------------------------------------------------------------
+\section{Certifications}
+\begin{itemize}
+  \item \textbf{Certified AppSec Practitioner (CAP) V2} --- The SecOps Group, April 2025 (Credential ID 10001696)
+  \item \textbf{Certified Network Security Practitioner (CNSP)} --- The SecOps Group, 2026
+  \item \textbf{Full Stack Web Development} --- Information Technology Institute (ITI), August 2025
+  \item \textbf{Career Development Level 1} --- Professional Development Institute, 2026
+  \item \textbf{NASA Space Apps Challenge 2026} --- NASA, November 2026 (Achievement)
+\end{itemize}
+
+\vspace{2pt}
+{\footnotesize\color{muted} Credential records: \href{https://www.linkedin.com/in/elhussienysabry/details/certifications/}{linkedin.com/in/elhussienysabry/details/certifications/}}
+
+\end{document}

@@ -32,7 +32,7 @@ const principles = [
 ];
 
 const statusLabel: Record<string, string> = {
-  completed: 'Shipped',
+  completed: 'Built',
   explored: 'Studied',
   current: 'Learning now',
   next: 'Next',
@@ -61,7 +61,7 @@ export function AboutPage() {
             <br />
             BIS · 2024—2028
             <br />
-            Open to remote work
+            Open to junior roles &amp; internships
           </>
         }
       />
@@ -77,7 +77,7 @@ export function AboutPage() {
               height="240"
               loading="lazy"
             />
-            <figcaption>Elhussieny · data engineer</figcaption>
+            <figcaption>Elhussieny · junior data engineer</figcaption>
           </figure>
 
           <dl className="about-kv">

@@ -40,7 +40,7 @@ export const meta: ArticleMeta = {
     'Compute was the headline. Data is the constraint. This research article examines the shift from compute-bound to data-bound AI, the real taxonomy of synthetic data, the engineering of curation, the unit economics of a “compute multiplier,” and how the emerging data-for-AI market changes budgets, build-vs-buy decisions, and competitive strategy.',
   author: {
     name: 'Elhussieny Sabry',
-    role: 'Data Engineer',
+    role: 'Junior Data Engineer',
     avatar: '/avatar.jpg',
     bio: 'Data engineer focused on reliable pipelines, distributed compute, and the systems that turn raw data into trustworthy products.',
   },

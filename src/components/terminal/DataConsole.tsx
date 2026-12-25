@@ -74,9 +74,8 @@ const pipelines: Record<string, { label: string; steps: string[]; closing: strin
 };
 
 const aboutText = [
-  `I'm ${siteConfig.name}, a data engineer. I build pipelines with schema checks,`,
-  'idempotent loads and quality gates, and I study the database internals',
-  'that make them trustworthy.',
+  `I'm ${siteConfig.name}, a junior data engineer. I build pipelines with schema checks,`,
+  'idempotent loads and quality gates, and I study the systems that make them trustworthy.',
   '',
   `Based in ${siteConfig.location} · BIS at Menoufia University (2024–2028)`,
   'Open to junior roles and internships.',

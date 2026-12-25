@@ -63,7 +63,7 @@ export function AboutSection() {
           <br />
           <b>BIS · 2024—2028</b>
           <br />
-          Open to remote work
+          Open to junior roles &amp; internships
         </>
       }
       className="sec-about"
@@ -79,7 +79,7 @@ export function AboutSection() {
               height="240"
               loading="lazy"
             />
-            <figcaption>Elhussieny · data engineer</figcaption>
+            <figcaption>Elhussieny · junior data engineer</figcaption>
           </figure>
           <dl className="about-kv">
             {specs.map((spec) => (

@@ -2,6 +2,7 @@ import React from 'react';
 import { Navbar, Footer, ScrollToTop } from '@/components/layout/Layout';
 import { useLocation } from '@/lib/router';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { RecruiterSnapshot } from '@/components/sections/RecruiterSnapshot';
 import { SkillsSection } from '@/components/sections/SkillsSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
@@ -155,6 +156,7 @@ export default function App() {
 
       <main id="main-content">
         <HeroSection />
+        <RecruiterSnapshot />
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />

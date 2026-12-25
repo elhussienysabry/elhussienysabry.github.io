@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Maximize2, X } from 'lucide-react';
 import { Section } from '@/components/ui/Components';
-import { certifications } from '@/data/portfolio';
+import { certifications, siteConfig } from '@/data/portfolio';
 
 function CertificateLightbox({
   src,
@@ -68,6 +68,8 @@ export function CertificationsSection() {
 
   const featured = certifications.find((item) => item.imageUrl);
   const records = certifications.filter((item) => item.id !== featured?.id);
+  const certCount = certifications.filter((item) => item.type === 'certification').length;
+  const achievementCount = certifications.filter((item) => item.type === 'achievement').length;
 
   return (
     <Section
@@ -79,14 +81,14 @@ export function CertificationsSection() {
           Proof, <em>not promises.</em>
         </>
       }
-      lede="Certifications and milestones that back up the work — with the documents to check."
+      lede="Earned certifications and milestones that back up the work — with credential records on LinkedIn."
       meta={
         <>
           {String(certifications.length).padStart(2, '0')} records
           <br />
-          <b>All verified</b>
+          <b>{String(certCount).padStart(2, '0')} certifications</b>
           <br />
-          Documents on file
+          {String(achievementCount).padStart(2, '0')} achievement
         </>
       }
     >
@@ -136,6 +138,19 @@ export function CertificationsSection() {
             >
               {featured.description}
             </p>
+
+            {featured.credentialUrl && (
+              <a
+                href={featured.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-u"
+                style={{ marginTop: 12 }}
+              >
+                Achievement record on LinkedIn
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            )}
           </div>
         )}
 
@@ -147,26 +162,43 @@ export function CertificationsSection() {
                 <article className="cred" key={item.id}>
                   <span className="cred-year">{year}</span>
                   <span>
-                    <span className="cred-title">{item.title}</span>
+                    {item.credentialUrl ? (
+                      <a
+                        className="cred-title cred-title-link"
+                        href={item.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.title}
+                      </a>
+                    ) : (
+                      <span className="cred-title">{item.title}</span>
+                    )}
                     <span className="cred-issuer">
                       {item.issuer} · {item.date}
                     </span>
                   </span>
-                  {item.verified ? (
+                  {item.type === 'certification' ? (
                     <span className="cred-tag cred-tag--verified">
                       <Check size={9} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-1px', marginRight: 3 }} />
-                      Verified
+                      Earned
                     </span>
                   ) : (
-                    <span className="cred-tag">Record</span>
+                    <span className="cred-tag">Achievement</span>
                   )}
                 </article>
               );
             })}
           </div>
 
-          <a href="#contact" className="link-u" style={{ marginTop: 20 }}>
-            Ask about any of these
+          <a
+            href={siteConfig.social.linkedinCertifications}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-u"
+            style={{ marginTop: 20 }}
+          >
+            View LinkedIn credentials
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
         </div>

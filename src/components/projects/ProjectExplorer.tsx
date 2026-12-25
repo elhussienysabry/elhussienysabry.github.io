@@ -12,7 +12,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { ProjectSketch } from '@/components/ui/Sketch';
-import { projects, type Project } from '@/data/portfolio';
+import { orderedProjects, type Project } from '@/data/portfolio';
 import { Link } from '@/lib/router';
 
 const categoryLabels: Record<string, string> = {
@@ -59,16 +59,28 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
   const [filter, setFilter] = useState(initialFilter);
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const visible = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+  const visible = filter === 'all' ? orderedProjects : orderedProjects.filter((p) => p.category === filter);
 
   React.useEffect(() => {
-    const id = window.location.hash.replace('#', '');
-    if (!id || !projects.some((project) => project.id === id)) return;
-    setOpenId(id);
-    const timer = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 120);
-    return () => window.clearTimeout(timer);
+    let timer: number | undefined;
+
+    const openFromHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (!id || !orderedProjects.some((project) => project.id === id)) return;
+      setFilter('all');
+      setOpenId(id);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    };
+
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('hashchange', openFromHash);
+    };
   }, []);
 
   return (
@@ -76,7 +88,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
       <div className="work-filter" role="group" aria-label="Filter projects by category">
         {filters.map((key) => {
           const count =
-            key === 'all' ? projects.length : projects.filter((p) => p.category === key).length;
+            key === 'all' ? orderedProjects.length : orderedProjects.filter((p) => p.category === key).length;
           return (
             <button
               key={key}
@@ -98,7 +110,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
 
       <div className="pgrid">
         {visible.map((project) => {
-          const index = projects.findIndex((p) => p.id === project.id);
+          const index = orderedProjects.findIndex((p) => p.id === project.id);
           const open = openId === project.id;
           const Icon = categoryIcons[project.category];
 
@@ -174,6 +186,38 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
 
               <div className="work-body" id={`project-${project.id}`} inert={!open}>
                 <div className="work-body-in">
+                  {(project.problem || project.dataChallenge || project.solution || project.value) && (
+                    <div className="work-block">
+                      <h4>Business framing</h4>
+                      <div className="work-brief-grid">
+                        {project.problem && (
+                          <div className="work-brief-item">
+                            <span>Business problem</span>
+                            <p>{project.problem}</p>
+                          </div>
+                        )}
+                        {project.dataChallenge && (
+                          <div className="work-brief-item">
+                            <span>Data challenge</span>
+                            <p>{project.dataChallenge}</p>
+                          </div>
+                        )}
+                        {project.solution && (
+                          <div className="work-brief-item">
+                            <span>Engineering solution</span>
+                            <p>{project.solution}</p>
+                          </div>
+                        )}
+                        {project.value && (
+                          <div className="work-brief-item">
+                            <span>Value enabled</span>
+                            <p>{project.value}</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="work-block">
                     <h4>Overview</h4>
                     <p>{project.longDescription}</p>
@@ -226,7 +270,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
       </div>
 
       <div className="work-foot">
-        <span>Every project leaves its decisions, docs and trade-offs in the open</span>
+        <span>Featured projects are portfolio work and learning labs — not company deployments</span>
         <a
           href="https://github.com/elhussienysabry"
           target="_blank"

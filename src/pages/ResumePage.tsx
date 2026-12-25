@@ -2,10 +2,13 @@ import React from 'react';
 import { ArrowUpRight, Download, FileText, Printer } from 'lucide-react';
 import { PageShell, PageHeader } from '@/components/layout/PageShell';
 import { Link } from '@/lib/router';
-import { certifications, projects, siteConfig } from '@/data/portfolio';
-import { toolkitLayers } from '@/data/toolkit';
-
-const featured = projects.filter((project) => project.featured);
+import { certifications, featuredProjects, siteConfig } from '@/data/portfolio';
+import {
+  resumeEducation,
+  resumeLearningFocus,
+  resumeSkillGroups,
+  resumeSummary,
+} from '@/data/resume';
 
 export function ResumePage() {
   return (
@@ -17,7 +20,7 @@ export function ResumePage() {
             The one-page <em>version.</em>
           </>
         }
-        lede="Education, shipped work and the tools I can defend in a code review. The PDF is the same content, formatted for a recruiter."
+        lede="Education, selected projects and the hands-on tools I can defend in a code review. The PDF mirrors this page in a one-page, ATS-friendly format."
         meta={
           <>
             <b>{siteConfig.location}</b>
@@ -52,37 +55,38 @@ export function ResumePage() {
         <header className="resume-top">
           <div>
             <h2>{siteConfig.name}</h2>
-            <p className="resume-role">Data Engineer · pipelines, storage, distributed compute</p>
+            <p className="resume-role">Junior Data Engineer · pipelines, data quality, analytics</p>
           </div>
           <div className="resume-contact">
             <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}>{siteConfig.phone}</a>
+            <a href="https://elhussieny.site" target="_blank" rel="noopener noreferrer">
+              elhussieny.site
+            </a>
+            <span>{siteConfig.location}</span>
             <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">
               github.com/elhussienysabry
             </a>
             <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">
               linkedin.com/in/elhussienysabry
             </a>
-            <span>{siteConfig.location}</span>
           </div>
         </header>
 
         <section className="resume-block">
-          <h3>Summary</h3>
-          <p>
-            Data engineering student who builds pipelines with schema checks, idempotent loads and
-            quality gates. Comfortable across Python, SQL and Spark, with a strong interest in the
-            storage engines and query engines underneath. Ships documentation and tests with every
-            project.
-          </p>
+          <h3>Overview</h3>
+          <p>{resumeSummary}</p>
         </section>
 
         <section className="resume-block">
           <h3>Selected projects</h3>
-          {featured.map((project) => (
+          {featuredProjects.map((project) => (
             <div className="resume-item" key={project.id}>
               <div className="resume-item-head">
                 <b>{project.title}</b>
-                <span>{project.category === 'learning' ? 'Lab' : project.category === 'systems' ? 'Systems design' : 'Data platform'}</span>
+                <span>
+                  {project.category === 'learning' ? 'Learning lab' : 'Portfolio project'}
+                </span>
               </div>
               <p className="resume-item-sub">{project.subtitle}</p>
               <ul>
@@ -95,58 +99,65 @@ export function ResumePage() {
           ))}
         </section>
 
-        <div className="resume-columns">
-          <section className="resume-block">
-            <h3>Education</h3>
-            <div className="resume-item">
-              <div className="resume-item-head">
-                <b>Business Information Systems (BIS)</b>
-                <span>2024—2028</span>
+        <section className="resume-block">
+          <h3>Technical skills</h3>
+          <dl className="resume-skills">
+            {resumeSkillGroups.map((group) => (
+              <div key={group.label}>
+                <dt>{group.label}</dt>
+                <dd>{group.items.join(' · ')}</dd>
               </div>
-              <p className="resume-item-sub">Faculty of Commerce, Menoufia University · Egypt</p>
-              <p>
-                Coursework ties information systems to the business questions behind a report:
-                data modelling, databases and process analysis.
-              </p>
-            </div>
-          </section>
-
-          <section className="resume-block">
-            <h3>Certifications</h3>
-            <ul className="resume-list">
-              {certifications.map((item) => (
-                <li key={item.id}>
-                  <b>{item.title}</b>
-                  <span>
-                    {item.issuer} · {item.date}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+            ))}
+          </dl>
+          <p className="resume-learning">{resumeLearningFocus}</p>
+        </section>
 
         <section className="resume-block">
-          <h3>Toolkit</h3>
-          <dl className="resume-skills">
-            {toolkitLayers.map((layer) => {
-              const handsOn = layer.groups
-                .flatMap((group) => group.techs)
-                .filter((tech) => tech.status === 'hands-on')
-                .map((tech) => tech.name);
-              if (handsOn.length === 0) return null;
-              return (
-                <div key={layer.id}>
-                  <dt>{layer.short}</dt>
-                  <dd>{handsOn.join(' · ')}</dd>
-                </div>
-              );
-            })}
-          </dl>
+          <h3>Education</h3>
+          <div className="resume-item">
+            <div className="resume-item-head">
+              <b>{resumeEducation.degree}</b>
+              <span>
+                {resumeEducation.period} · {resumeEducation.expected}
+              </span>
+            </div>
+            <p className="resume-item-sub">
+              {resumeEducation.institution} · {resumeEducation.location}
+            </p>
+            <p>{resumeEducation.detail}</p>
+          </div>
+        </section>
+
+        <section className="resume-block">
+          <h3>Certifications</h3>
+          <ul className="resume-list">
+            {certifications.map((item) => (
+              <li key={item.id}>
+                <b>
+                  {item.title}
+                  {item.type === 'achievement' ? ' · Achievement' : ''}
+                </b>
+                <span>
+                  {item.issuer} · {item.date}
+                  {item.credentialId ? ` · Credential ID ${item.credentialId}` : ''}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={siteConfig.social.linkedinCertifications}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-u"
+            style={{ marginTop: 12 }}
+          >
+            LinkedIn credential records
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
         </section>
 
         <footer className="resume-foot">
-          <span>Certificates and references are available on request.</span>
+          <span>Credentials listed on LinkedIn · references available on request.</span>
           <Link href="/#contact" className="link-u">
             Get in touch
             <ArrowUpRight size={12} aria-hidden="true" />
