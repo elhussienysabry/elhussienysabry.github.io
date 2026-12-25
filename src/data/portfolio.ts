@@ -427,8 +427,9 @@ export const certifications: Certification[] = [
     id: 'cnsp',
     title: 'Certified Network Security Practitioner (CNSP)',
     issuer: 'The SecOps Group',
-    date: '2026',
+    date: 'February 2025',
     credentialUrl: siteConfig.social.linkedinCertifications,
+    credentialId: '9706051',
     verified: true,
     type: 'certification',
     description:
