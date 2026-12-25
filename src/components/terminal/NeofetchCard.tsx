@@ -6,7 +6,7 @@ import React from 'react';
  */
 
 const info: Array<[string, string]> = [
-  ['OS', 'Sketchbook v0.89.0'],
+  ['OS', 'Fedora KDE (Niri · Noctalia)'],
   ['Host', 'elhussieny.site'],
   ['Work', 'Data engineer, pipelines'],
   ['Builds', 'Airflow · Spark · dbt'],
