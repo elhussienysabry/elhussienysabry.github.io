@@ -2,7 +2,10 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Section, FadeInView } from '@/components/ui/Components';
 import { siteConfig } from '@/data/portfolio';
-import { Sculpture } from '@/three/sculpture/Sculpture';
+
+const Sculpture = React.lazy(() =>
+  import('@/three/sculpture/Sculpture').then((module) => ({ default: module.Sculpture })),
+);
 
 const specs = [
   { label: 'Based in', value: siteConfig.location },
@@ -94,7 +97,9 @@ export function AboutSection() {
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
 
-          <Sculpture kind="engine" className="about-sculpture" />
+          <React.Suspense fallback={<div className="about-sculpture" aria-hidden="true" />}>
+            <Sculpture kind="engine" className="about-sculpture" />
+          </React.Suspense>
         </aside>
 
         <div>
