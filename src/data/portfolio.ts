@@ -76,10 +76,18 @@ export const projects: Project[] = [
       'Synthetic Northstar Commerce demonstration dataset and reproducible local demo workflow',
       'Not a production service: no authentication, no public API, and no settlement-to-bank matching',
     ],
+    problem:
+      'Orders, gateway payments, and settlement lines can disagree, and an unresolved match is easy to lose if it is not kept next to the source records.',
+    dataChallenge:
+      'Synthetic Northstar CSV exports need read-only ingestion, exact-key matching at 0.00 EGP, quarantine for invalid amounts, and evidence for confirmed, ambiguous, and unmatched outcomes.',
+    solution:
+      'A local Python engine with PostgreSQL, a Typer CLI, a FastAPI adapter, and a React Web UI that matches Orders to Payments and Payments to Gateway Settlements and keeps every unresolved outcome attached to source evidence.',
+    value:
+      'Operators can inspect confirmed matches, ambiguous candidate sets, and unmatched exceptions without editing source files. Bank matching remains deferred.',
     githubUrl: 'https://github.com/elhussienysabry/Mizan',
     overviewUrl: '/projects/mizan',
     category: 'systems',
-    featured: false,
+    featured: true,
   },
   {
     id: 'retailflow-pipeline',
@@ -254,8 +262,9 @@ export const projects: Project[] = [
   },
 ];
 
-/** Canonical display order for the three featured projects across the site and CV. */
+/** Canonical display order for the featured projects across the site and CV. Latest work first. */
 export const featuredProjectOrder = [
+  'mizan',
   'retailflow-pipeline',
   'salespulse',
   'spark-docker',

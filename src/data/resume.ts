@@ -4,7 +4,7 @@
  */
 
 export const resumeSummary =
-  'Third-year Business Information Systems student at Menoufia University (expected 2028) building tested ELT and analytics pipelines with Python, SQL, PostgreSQL, dbt, Apache Spark and Docker. Focused on data quality, reproducible workflows and clear documentation; seeking a Junior Data Engineer or Data Engineering Intern role.';
+  'Third-year Business Information Systems student at Menoufia University (expected 2028) building tested pipelines and analytics workflows with Python, SQL, PostgreSQL, dbt, Apache Spark and Docker. Latest work is MIZAN, a local financial reconciliation engine. Seeking a Junior Data Engineer or Data Engineering Intern role.';
 
 export const resumeEducation = {
   degree: 'Bachelor of Business Information Systems (BIS)',

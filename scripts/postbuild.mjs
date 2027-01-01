@@ -162,7 +162,7 @@ const blogHomeMeta = {
   url: `${SITE}/blog`,
   image: existsSync('public/blog/synthetic-data-economics-og.webp')
     ? `${SITE}/blog/synthetic-data-economics-og.webp`
-    : `${SITE}/og-image.png`,
+    : `${SITE}/og-image.png?v=20270101`,
   imageAlt: 'Engineering Insights & Technical Research by Elhussieny Sabry',
   imageWidth: 1200,
   imageHeight: 630,

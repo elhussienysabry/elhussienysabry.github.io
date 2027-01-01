@@ -12,7 +12,7 @@
   \usepackage{fontspec}
   \setmainfont{Liberation Sans}[Ligatures={TeX,NoCommon}]
 \fi
-\usepackage[margin=0.58in,top=0.48in,bottom=0.45in]{geometry}
+\usepackage[margin=0.54in,top=0.42in,bottom=0.34in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -29,7 +29,7 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlist[itemize]{leftmargin=1.1em,label=\textbullet,itemsep=0.7pt,topsep=1.5pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,itemsep=0.35pt,topsep=1.1pt,parsep=0pt,partopsep=0pt}
 \renewcommand{\baselinestretch}{1.0}
 \urlstyle{same}
 
@@ -37,7 +37,7 @@
   {\normalsize\bfseries\uppercase}
   {}{0em}{}
   [\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{3pt}
+\titlespacing*{\section}{0pt}{3.5pt}{2pt}
 \titlespacing*{\subsection}{0pt}{3pt}{1pt}
 
 \hypersetup{
@@ -74,15 +74,22 @@
 % Overview
 % ---------------------------------------------------------------------------
 \section{Overview}
-Third-year Business Information Systems student at Menoufia University (expected 2028) building
-tested ELT and analytics pipelines with Python, SQL, PostgreSQL, dbt, Apache Spark, and Docker.
-Focused on data quality, reproducible workflows, and clear documentation; seeking a Junior Data
-Engineer or Data Engineering Intern role.
+Third-year BIS student at Menoufia University (expected 2028) building tested pipelines with Python, SQL,
+PostgreSQL, dbt, Apache Spark, and Docker. Latest work is MIZAN, a local financial reconciliation engine.
+Seeking a Junior Data Engineer or Data Engineering Intern role.
 
 % ---------------------------------------------------------------------------
 % Selected Projects
 % ---------------------------------------------------------------------------
 \section{Selected Projects}
+
+\textbf{MIZAN} \hfill \textnormal{Systems project}\\
+\textit{\small Financial Reconciliation \& Investigation Engine} \\
+{\small Python \contactsep\ PostgreSQL \contactsep\ Polars \contactsep\ FastAPI \contactsep\ Typer \contactsep\ React \contactsep\ Docker \contactsep\ Alembic}
+\begin{itemize}
+  \item Built a local engine that ingests synthetic CSV exports and matches Orders to Payments and Payments to Gateway Settlements with exact keys and exact EGP amounts.
+  \item Kept confirmed, ambiguous, and unmatched outcomes attached to source evidence. CLI, FastAPI, and a React Web UI sit over PostgreSQL; bank matching remains deferred.
+\end{itemize}
 
 \textbf{RetailFlow Pipeline} \hfill \textnormal{Portfolio project}\\
 \textit{\small End-to-End Retail Data Lakehouse Pipeline} \\
@@ -93,8 +100,6 @@ Engineer or Data Engineering Intern role.
   \item Added 47 automated dbt tests and 155+ pytest tests with GitHub Actions CI; simulated retail data, not a company deployment.
 \end{itemize}
 
-\vspace{1pt}
-
 \textbf{SalesPulse} \hfill \textnormal{Portfolio project}\\
 \textit{\small End-to-End Sales Analytics Platform} \\
 {\small Python \contactsep\ SQL \contactsep\ SQLite \contactsep\ SQLAlchemy \contactsep\ Pandas \contactsep\ Streamlit \contactsep\ Plotly \contactsep\ openpyxl \contactsep\ pytest}
@@ -103,8 +108,6 @@ Engineer or Data Engineering Intern role.
   \item Wrote 20 parameterized SQL analyses, a five-section Streamlit dashboard, and a 19-sheet Excel / 18-CSV report bundle with SHA-256 manifest.
   \item Added 25 quality checks and 82 automated tests; synthetic data only.
 \end{itemize}
-
-\vspace{1pt}
 
 \textbf{Spark-Docker Lab} \hfill \textnormal{Learning lab}\\
 \textit{\small Apache Spark Learning \& Engineering Lab} \\
@@ -132,7 +135,7 @@ Engineer or Data Engineering Intern role.
 \section{Education}
 \textbf{Bachelor of Business Information Systems (BIS)} \hfill 2024 -- 2028 (expected)\\
 Faculty of Commerce, Menoufia University --- Egypt\\
-{\small Third-year student. Relevant coursework: Databases, Applied Statistics, Artificial Intelligence, Supply Chain Operations.}
+{\small Third-year student. Coursework: Databases, Applied Statistics, Artificial Intelligence, Supply Chain Operations.}
 
 % ---------------------------------------------------------------------------
 % Certifications
@@ -145,8 +148,5 @@ Faculty of Commerce, Menoufia University --- Egypt\\
   \item \textbf{Career Development Level 1} --- Professional Development Institute, 2026
   \item \textbf{NASA Space Apps Challenge 2026} --- NASA, November 2026 (Achievement)
 \end{itemize}
-
-\vspace{2pt}
-{\footnotesize\color{muted} Credential records: \href{https://www.linkedin.com/in/elhussienysabry/details/certifications/}{linkedin.com/in/elhussienysabry/details/certifications/}}
 
 \end{document}
