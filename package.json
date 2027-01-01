@@ -9,7 +9,8 @@
     "postbuild": "node scripts/postbuild.mjs",
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:mizan": "node scripts/test-mizan-engine.mjs"
   },
   "keywords": [
     "portfolio",

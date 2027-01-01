@@ -12,7 +12,6 @@ import { IntroPage } from '@/pages/IntroPage';
 import { ProjectsPage } from '@/pages/ProjectsPage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ResumePage } from '@/pages/ResumePage';
-import { MizanPage } from '@/pages/MizanPage';
 import { GuestbookPage } from '@/pages/GuestbookPage';
 import { ConsolePage } from '@/pages/ConsolePage';
 import { NotesPage } from '@/pages/NotesPage';
@@ -38,6 +37,10 @@ const SparkDocsApp = React.lazy(() =>
 // only the router and build pipeline; it has its own layout, fonts, and CSS.
 const MostafaApp = React.lazy(() =>
   import('@/mostafa/MostafaApp').then((module) => ({ default: module.MostafaApp })),
+);
+
+const MizanPage = React.lazy(() =>
+  import('@/pages/MizanPage').then((module) => ({ default: module.MizanPage })),
 );
 
 export default function App() {
@@ -123,7 +126,19 @@ export default function App() {
     );
   }
 
-  if (pathname === '/projects/mizan') return <MizanPage />;
+  if (pathname === '/projects/mizan') {
+    return (
+      <React.Suspense
+        fallback={
+          <div className="min-h-screen bg-paper px-6 pt-32 text-sm text-muted" aria-live="polite">
+            Loading MIZAN case study…
+          </div>
+        }
+      >
+        <MizanPage />
+      </React.Suspense>
+    );
+  }
   if (pathname === '/projects') return <ProjectsPage />;
   if (pathname === '/about') return <AboutPage />;
   if (pathname === '/resume') return <ResumePage />;

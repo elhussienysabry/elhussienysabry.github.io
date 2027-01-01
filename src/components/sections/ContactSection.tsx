@@ -2,7 +2,10 @@ import React from 'react';
 import { ArrowUpRight, Download, FileText, MapPin } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/Components';
 import { siteConfig } from '@/data/portfolio';
-import { Artifact } from '@/three/artifact/Artifact';
+
+const Artifact = React.lazy(() =>
+  import('@/three/artifact/Artifact').then((module) => ({ default: module.Artifact })),
+);
 
 /**
  * The close of the page is a full-bleed ink band, not a card. The signal
@@ -36,7 +39,9 @@ export function ContactSection() {
 
       <div className="contact-band">
         <div className="shell contact-band-inner">
-          <Artifact kind="signal" className="contact-object" />
+          <React.Suspense fallback={<div className="contact-object" aria-hidden="true" />}>
+            <Artifact kind="signal" className="contact-object" />
+          </React.Suspense>
 
           <div className="contact-copy">
             <div className="contact-top">

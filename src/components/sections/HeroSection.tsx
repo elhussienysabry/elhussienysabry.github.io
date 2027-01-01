@@ -26,7 +26,7 @@ const tools = [
 const figures = [
   { value: '09', label: 'toolkit layers' },
   { value: '14', label: 'core tools' },
-  { value: '06', label: 'projects & studies' },
+  { value: '06', label: 'projects' },
   { value: '81', label: 'Spark notebooks' },
 ];
 

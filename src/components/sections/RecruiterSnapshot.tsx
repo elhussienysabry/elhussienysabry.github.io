@@ -18,7 +18,7 @@ const projectLabel: Record<string, string> = {
   'data-engineering': 'Portfolio project',
   analytics: 'Portfolio project',
   learning: 'Learning lab',
-  systems: 'Design study',
+  systems: 'Systems project',
   tools: 'Utility',
 };
 

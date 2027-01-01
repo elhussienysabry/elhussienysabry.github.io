@@ -2,14 +2,10 @@ import React from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
-  BadgeCheck,
-  BookOpen,
   CheckCircle2,
   CircleAlert,
   CircleDashed,
-  FileText,
   Github,
-  Layers3,
   Scale,
   ShieldCheck,
 } from 'lucide-react';
@@ -17,29 +13,34 @@ import { Link } from '@/lib/router';
 import { PageHeader, PageShell } from '@/components/layout/PageShell';
 import {
   mizanBoundaries,
-  mizanBuilt,
+  mizanCapabilities,
+  mizanChallenges,
+  mizanDemoCommit,
+  mizanDemoGuideUrl,
   mizanDispositions,
-  mizanDocs,
   mizanDocsUrl,
-  mizanDocumented,
-  mizanGates,
-  mizanMetrics,
-  mizanPrinciples,
-  mizanReadmeUrl,
+  mizanLimitations,
   mizanRepoUrl,
-  mizanStages,
+  mizanShots,
+  mizanSourceLinks,
   mizanStack,
+  mizanStages,
 } from '@/data/mizan';
+import { ArchitectureMap } from '@/mizan/ArchitectureMap';
+import { DemoPlayer } from '@/mizan/DemoPlayer';
 import '@/styles/mizan.css';
+
+const PipelineSimulator = React.lazy(() => import('@/mizan/PipelineSimulator'));
 
 const SITE_URL = 'https://elhussieny.site';
 const MIZAN_PATH = '/projects/mizan';
 const MIZAN_URL = `${SITE_URL}${MIZAN_PATH}`;
 const MIZAN_TITLE = 'MIZAN — Financial Reconciliation & Investigation Engine | Elhussieny Sabry';
 const MIZAN_DESCRIPTION =
-  'MIZAN is a documentation-first financial reconciliation and investigation engine designed around Northstar Commerce: four stages, three boundaries, Conservative Matching, traceable evidence, and read-only source integrity.';
+  'MIZAN is a local financial reconciliation engine for Northstar Commerce. It ingests synthetic EGP exports, matches Orders to Payments and Payments to Gateway Settlements with exact keys and amounts, and keeps every outcome tied to source evidence.';
 const MIZAN_IMAGE = `${SITE_URL}/projects/mizan-og.png`;
-const MIZAN_IMAGE_ALT = 'MIZAN — financial reconciliation and investigation engine project overview';
+const MIZAN_IMAGE_ALT =
+  'MIZAN financial reconciliation engine case study covering ingestion, matching, and evidence';
 
 const BASE_TITLE = 'Elhussieny Sabry';
 const BASE_DESCRIPTION =
@@ -60,7 +61,7 @@ const mizanStructuredData = [
     description: MIZAN_DESCRIPTION,
     url: MIZAN_URL,
     codeRepository: mizanRepoUrl,
-    programmingLanguage: ['Python'],
+    programmingLanguage: ['Python', 'TypeScript'],
     author: {
       '@type': 'Person',
       name: 'Elhussieny Sabry',
@@ -73,7 +74,7 @@ const mizanStructuredData = [
       'Data Engineering',
       'Python',
       'PostgreSQL',
-      'Polars',
+      'FastAPI',
     ],
   },
   {
@@ -109,7 +110,7 @@ function useMizanSeo() {
     setMeta('meta[name="author"]', 'Elhussieny Sabry');
     setMeta(
       'meta[name="keywords"]',
-      'MIZAN, financial reconciliation, investigation engine, Conservative Matching, data engineering, Python, PostgreSQL, Polars',
+      'MIZAN, financial reconciliation, investigation engine, Conservative Matching, data engineering, Python, PostgreSQL, FastAPI',
     );
     setMeta('meta[property="og:type"]', 'website', 'property');
     setMeta('meta[property="og:title"]', MIZAN_TITLE, 'property');
@@ -137,8 +138,6 @@ function useMizanSeo() {
       '@graph': mizanStructuredData,
     });
 
-    // Returning to a portfolio route restores the base template metadata and
-    // drops the page-specific schema, even after a direct load of this route.
     return () => {
       document.title = BASE_TITLE;
       if (canonical) canonical.href = `${SITE_URL}/`;
@@ -197,48 +196,36 @@ export function MizanPage() {
   return (
     <PageShell className="mzn-shell">
       <PageHeader
-        kicker="MIZAN · project overview"
+        kicker="MIZAN · engineering case study"
         title={
           <>
             Prove the match, <em>or say why not.</em>
           </>
         }
-        lede="MIZAN is a documentation-first financial reconciliation and investigation engine designed around Northstar Commerce, a fictional Egyptian e-commerce company. It traces Orders → Payments → Gateway Settlements → Bank Transactions, keeps evidence attached to every outcome, and refuses to guess when records are ambiguous."
+        lede="MIZAN is a local financial reconciliation and investigation engine. It reads synthetic Northstar Commerce exports, matches records with declared exact rules, and leaves every unresolved outcome attached to its source evidence."
         meta={
           <>
-            <b>59 docs · 10 folders</b>
+            <b>Local developer tool</b>
             <br />
-            4 stages · 3 boundaries
+            2 implemented boundaries
             <br />
-            Docs complete in coverage · foundation only
+            Bank matching deferred
           </>
         }
         back={{ label: 'Back to project archive', href: '/projects' }}
       />
 
       <div className="mzn-actions">
-        <a
-          href={mizanRepoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="note-btn note-btn--yellow"
-        >
+        <a href={mizanRepoUrl} target="_blank" rel="noopener noreferrer" className="note-btn note-btn--yellow">
           <Github size={15} aria-hidden="true" />
           View source
         </a>
-        <a
-          href={mizanDocsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="note-btn note-btn--paper"
-        >
-          <BookOpen size={15} aria-hidden="true" />
-          Documentation index
+        <a href="#mzn-sim-heading" className="note-btn note-btn--paper">
+          Run the pipeline simulation
         </a>
-        <Link href="/projects#mizan" className="note-btn note-btn--mint">
-          <Layers3 size={15} aria-hidden="true" />
-          Project card
-        </Link>
+        <a href="#mzn-demo-heading" className="note-btn note-btn--mint">
+          Watch the demo
+        </a>
       </div>
 
       <section className="mzn-section" aria-labelledby="mzn-about-heading">
@@ -252,27 +239,21 @@ export function MizanPage() {
               One payment, <em>four paper trails.</em>
             </h2>
             <p>
-              The same sale appears in an order system, a payment gateway, a settlement report, and
-              a bank statement — with different identifiers, timestamps, granularities, and batching
-              rules. Finance Operations has to piece those records together by hand, and a forced
-              one-to-one match can hide a real discrepancy.
+              Northstar Commerce is a fictional Egyptian e-commerce company. The same sale appears as
+              an order, a gateway capture, a settlement line, and later a bank credit. Those records
+              use different identifiers, timestamps, and batching rules. A forced one-to-one match can
+              hide a real discrepancy.
             </p>
             <p>
-              MIZAN is designed to compare those records conservatively across three adjacent
-              boundaries. Every eligible comparison unit gets exactly one boundary disposition, and
-              every outcome stays traceable to the source evidence and run that produced it. The
-              engine reads financial records; it never edits source data, issues refunds, posts
-              journal entries, or adjusts balances.
+              Finance Operations need to know which relationships the available evidence can confirm,
+              which remain ambiguous, and which records failed validation before matching. MIZAN
+              reads the files, keeps them unchanged, and stores engine-evaluated results. It never
+              issues refunds, posts journal entries, or adjusts balances.
             </p>
             <blockquote className="mzn-quote">
               “An unmatched record is not proof of loss. An ambiguous candidate is not a match.”
-              <cite>Core guardrail · BR-013, BR-014</cite>
+              <cite>Core guardrail</cite>
             </blockquote>
-            <p>
-              The scenario is explicitly fictional and uses synthetic EGP data. That boundary is
-              part of the design: no real company, incident, loss, or performance claim is made
-              anywhere in the project.
-            </p>
           </div>
 
           <aside className="mzn-facts" aria-label="MIZAN at a glance">
@@ -287,15 +268,15 @@ export function MizanPage() {
               </div>
               <div>
                 <dt>Scope</dt>
-                <dd>EGP only · online card payments · synthetic CSV exports</dd>
+                <dd>EGP only · synthetic CSV exports · local workflows</dd>
               </div>
               <div>
                 <dt>Users</dt>
-                <dd>Finance Operations (primary) · Data Team (secondary)</dd>
+                <dd>Finance Operations, through CLI, local API, and Web UI</dd>
               </div>
               <div>
                 <dt>Status</dt>
-                <dd>Documentation-first foundation; engine not implemented yet</dd>
+                <dd>Implemented local workflows at commit {mizanDemoCommit}</dd>
               </div>
               <div>
                 <dt>Repository</dt>
@@ -317,16 +298,53 @@ export function MizanPage() {
         </div>
       </section>
 
+      <section className="mzn-section" aria-labelledby="mzn-problem-heading">
+        <SectionHead
+          id="mzn-problem-heading"
+          kicker="Business problem"
+          title={
+            <>
+              Four systems, <em>no shared proof.</em>
+            </>
+          }
+          lede="Reconciliation is hard because the commercial event, the capture, the settlement, and the bank credit are produced independently. Identifiers collide, amounts diverge, and a missing reference is not the same thing as a missing payment."
+        />
+        <div className="mzn-problem-grid">
+          <article>
+            <h3>Orders and payments disagree</h3>
+            <p>
+              An order can have no capture, two captures with the same merchant reference, or a
+              capture whose amount does not match. Treating amount proximity as proof creates false
+              confirmations.
+            </p>
+          </article>
+          <article>
+            <h3>Settlements batch the money</h3>
+            <p>
+              Gateway settlement lines should explain which captures were paid out. An extra line
+              with no payment counterpart is an investigation item, not a silent remainder.
+            </p>
+          </article>
+          <article>
+            <h3>Bank matching is a later seam</h3>
+            <p>
+              The 1,220.00 EGP credit can be stored and traced. Matching that credit to the
+              settlement batch is still deferred, so the page does not claim it.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="mzn-section" aria-labelledby="mzn-flow-heading">
         <SectionHead
           id="mzn-flow-heading"
-          kicker="The workflow"
+          kicker="Solution"
           title={
             <>
-              Four stages, <em>three seams.</em>
+              Read the sources. <em>Keep the evidence.</em>
             </>
           }
-          lede="MIZAN sits beside the financial workflow as a read-only reconciliation layer. Each boundary compares adjacent stages and evaluates a declared comparison unit — not always a single record."
+          lede="MIZAN sits beside the financial workflow as a read-only layer. It validates source rows, canonicalizes eligible records, evaluates declared comparison units, and stores outcomes with evidence."
         />
 
         <ol className="mzn-flow" aria-label="Four-stage financial workflow">
@@ -349,9 +367,12 @@ export function MizanPage() {
           ))}
         </ol>
 
-        <ul className="mzn-boundaries" aria-label="Three adjacent reconciliation boundaries">
+        <ul className="mzn-boundaries" aria-label="Reconciliation boundaries">
           {mizanBoundaries.map((boundary) => (
-            <li key={boundary.id} className="mzn-boundary">
+            <li
+              key={boundary.id}
+              className={`mzn-boundary${boundary.status === 'deferred' ? ' is-deferred' : ''}`}
+            >
               <span className="mzn-boundary-code">{boundary.code}</span>
               <h3>
                 <span aria-hidden="true">↔</span> {boundary.pair}
@@ -360,6 +381,28 @@ export function MizanPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mzn-section" aria-labelledby="mzn-sim-heading">
+        <SectionHead
+          id="mzn-sim-heading"
+          kicker="Interactive pipeline"
+          title={
+            <>
+              Watch one synthetic week <em>move through the engine.</em>
+            </>
+          }
+          lede="The simulator follows the implemented processing flow: source data, ingestion, canonicalization, matching run, comparison units, matching engine, finalization, evidence, financial analysis, and results."
+        />
+        <React.Suspense
+          fallback={
+            <p className="mzn-aside" aria-live="polite">
+              Loading the pipeline simulation…
+            </p>
+          }
+        >
+          <PipelineSimulator />
+        </React.Suspense>
       </section>
 
       <section className="mzn-section" aria-labelledby="mzn-outcomes-heading">
@@ -371,7 +414,7 @@ export function MizanPage() {
               Three verdicts, <em>no forced answer.</em>
             </>
           }
-          lede="Conservative Matching gives every eligible comparison unit exactly one boundary disposition. Ambiguity and missing evidence are first-class outcomes, not failures to be smoothed over."
+          lede="Every eligible comparison unit receives exactly one disposition. Ambiguity and missing evidence stay visible."
         />
 
         <div className="mzn-dispositions">
@@ -396,101 +439,6 @@ export function MizanPage() {
             );
           })}
         </div>
-
-        <p className="mzn-aside">
-          Stage-level processing outcomes — processed successfully, rejected with a reason, or not
-          applicable — stay separate from boundary dispositions. A technical data-quality issue
-          never becomes a financial discrepancy just because it is visible in the same run.
-        </p>
-      </section>
-
-      <section className="mzn-section" aria-labelledby="mzn-principles-heading">
-        <SectionHead
-          id="mzn-principles-heading"
-          kicker="Design rules"
-          title={
-            <>
-              Rules the design <em>will not bend.</em>
-            </>
-          }
-          lede="These are safety properties, not feature promises. They constrain what a future implementation is allowed to do with money, evidence, and uncertainty."
-        />
-
-        <div className="mzn-principles">
-          {mizanPrinciples.map((principle) => (
-            <article className="mzn-principle" key={principle.number}>
-              <span className="mzn-principle-num">{principle.number}</span>
-              <div>
-                <h3>{principle.title}</h3>
-                <p>{principle.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mzn-section" aria-labelledby="mzn-status-heading">
-        <SectionHead
-          id="mzn-status-heading"
-          kicker="Current state"
-          title={
-            <>
-              Design covered. <em>Built only at the base.</em>
-            </>
-          }
-          lede="MIZAN is a documented design, not a running reconciliation product. Documentation covers all ten areas; the repository currently holds the layered package skeleton and an initial database foundation, while matching policy and interface decisions remain open."
-        />
-
-        <div className="mzn-metrics">
-          {mizanMetrics.map((metric) => (
-            <div className="mzn-metric" key={metric.label}>
-              <b>{metric.value}</b>
-              <span>{metric.label}</span>
-              <small>{metric.detail}</small>
-            </div>
-          ))}
-        </div>
-
-        <div className="mzn-status-grid">
-          <article className="mzn-panel mzn-panel--paper">
-            <h3>
-              <BadgeCheck size={19} aria-hidden="true" />
-              Documented and approved at folder level
-            </h3>
-            <ul className="mzn-list">
-              {mizanDocumented.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="mzn-panel mzn-panel--kraft">
-            <h3>
-              <FileText size={19} aria-hidden="true" />
-              In the repository today
-            </h3>
-            <ul className="mzn-list">
-              {mizanBuilt.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        </div>
-
-        <div className="mzn-gates">
-          <h3 className="mzn-subhead">Selected gates still open</h3>
-          <ol className="mzn-gate-list">
-            {mizanGates.map((gate) => (
-              <li key={gate.code}>
-                <span className="mzn-gate-code">{gate.code}</span>
-                <span className="mzn-gate-copy">
-                  <b>{gate.title}</b>
-                  <span>{gate.note}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
       </section>
 
       <section className="mzn-section" aria-labelledby="mzn-architecture-heading">
@@ -499,151 +447,171 @@ export function MizanPage() {
           kicker="Architecture"
           title={
             <>
-              Layered on purpose, <em>not distributed.</em>
+              One process, <em>clear layers.</em>
             </>
           }
-          lede="MIZAN is a modular monolith for a local developer tool. One process owns clear internal boundaries; interfaces coordinate use cases; domain rules stay pure; infrastructure implements the ports the application defines."
+          lede="MIZAN is a modular monolith. Select a component to read its responsibility, inputs, outputs, and dependencies. Domain and application code do not depend on FastAPI, Typer, PostgreSQL, or Polars."
         />
+        <ArchitectureMap />
+      </section>
 
-        <div className="mzn-arch-grid">
-          <div className="mzn-arch-diagram">
-            <div className="mzn-layer-chain">
-              <div className="mzn-layer">
-                <span>Entry points</span>
-                <b>interfaces</b>
-                <small>FastAPI · Typer · no business logic</small>
+      <section className="mzn-section" aria-labelledby="mzn-stack-heading">
+        <SectionHead
+          id="mzn-stack-heading"
+          kicker="Technology stack"
+          title={
+            <>
+              The tools that <em>actually run.</em>
+            </>
+          }
+        />
+        <ul className="mzn-stack mzn-stack--page">
+          {mizanStack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mzn-section" aria-labelledby="mzn-challenges-heading">
+        <SectionHead
+          id="mzn-challenges-heading"
+          kicker="Engineering decisions"
+          title={
+            <>
+              Where the implementation <em>had to stay strict.</em>
+            </>
+          }
+        />
+        <div className="mzn-principles">
+          {mizanChallenges.map((item, index) => (
+            <article className="mzn-principle" key={item.title}>
+              <span className="mzn-principle-num">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </div>
-              <span className="mzn-layer-arrow" aria-hidden="true">
-                →
-              </span>
-              <div className="mzn-layer">
-                <span>Coordination</span>
-                <b>application</b>
-                <small>commands · queries · use cases · ports</small>
-              </div>
-              <span className="mzn-layer-arrow" aria-hidden="true">
-                →
-              </span>
-              <div className="mzn-layer">
-                <span>Core rules</span>
-                <b>domain</b>
-                <small>entities · value objects · domain services</small>
-              </div>
-            </div>
-
-            <ul className="mzn-layer-support">
-              <li>
-                <b>infrastructure</b>
-                <span>
-                  database · ingestion · processing · persistence · logging — implements the ports
-                  application defines
-                </span>
-              </li>
-              <li>
-                <b>shared</b>
-                <span>configuration · constants · small utilities</span>
-              </li>
-            </ul>
-
-            <p className="mzn-aside">
-              Dependency rule: <code>interfaces → application → domain</code>. Domain and
-              application code must not depend on FastAPI, Typer, PostgreSQL, or Polars.
-            </p>
-          </div>
-
-          <aside className="mzn-panel mzn-panel--paper mzn-stack-panel">
-            <h3>
-              <Layers3 size={19} aria-hidden="true" />
-              Intended stack
-            </h3>
-            <ul className="mzn-stack">
-              {mizanStack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="mzn-panel-note">
-              ADR-006 (PostgreSQL) and ADR-007 (Python + Polars) remain <b>Proposed</b>. The current
-              repository stops at the database foundation: SQLAlchemy 2.x, Psycopg 3, Alembic, and
-              Docker Compose — with no MIZAN business tables.
-            </p>
-            <a
-              href={mizanReadmeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mzn-inline-link"
-            >
-              Read the repository README
-              <ArrowUpRight size={12} aria-hidden="true" />
-            </a>
-          </aside>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="mzn-section" aria-labelledby="mzn-docs-heading">
+      <section className="mzn-section" aria-labelledby="mzn-caps-heading">
         <SectionHead
-          id="mzn-docs-heading"
-          kicker="Documentation map"
+          id="mzn-caps-heading"
+          kicker="Implemented capabilities"
           title={
             <>
-              Ten folders, <em>one thread.</em>
+              What the repository <em>can do today.</em>
             </>
           }
-          lede="The design moves from business context to domain rules, product scope, architecture, technical design, reliability, testing, decisions, and delivery. Every downstream claim traces back to an upstream requirement or decision."
         />
+        <ul className="mzn-list mzn-list--chalk">
+          {mizanCapabilities.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
 
-        <ol className="mzn-docs">
-          {mizanDocs.map((doc) => (
-            <li className="mzn-doc" key={doc.folder}>
-              <div className="mzn-doc-head">
-                <span className="mzn-doc-num">{doc.number}</span>
-                <span className="mzn-doc-count">{doc.count}</span>
-              </div>
-              <h3>{doc.folder}</h3>
-              <p>{doc.body}</p>
+      <section className="mzn-section" aria-labelledby="mzn-limits-heading">
+        <SectionHead
+          id="mzn-limits-heading"
+          kicker="Limitations"
+          title={
+            <>
+              What is still <em>out of scope.</em>
+            </>
+          }
+        />
+        <ul className="mzn-list mzn-list--chalk">
+          {mizanLimitations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mzn-section" aria-labelledby="mzn-demo-heading">
+        <SectionHead
+          id="mzn-demo-heading"
+          kicker="Demo"
+          title={
+            <>
+              The recorded <em>product walkthrough.</em>
+            </>
+          }
+          lede="This is the selected 60-second kinetic film of the synthetic Northstar week, including the live CLI and Web UI. It is not a live backend session."
+        />
+        <DemoPlayer />
+      </section>
+
+      <section className="mzn-section" aria-labelledby="mzn-shots-heading">
+        <SectionHead
+          id="mzn-shots-heading"
+          kicker="Local Web UI"
+          title={
+            <>
+              Screens captured from <em>the real demo database.</em>
+            </>
+          }
+        />
+        <div className="mzn-shots">
+          {mizanShots.map((shot) => (
+            <figure key={shot.src}>
+              <img src={shot.src} alt={shot.alt} width={1440} height={1046} loading="lazy" decoding="async" />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mzn-section" aria-labelledby="mzn-source-heading">
+        <SectionHead
+          id="mzn-source-heading"
+          kicker="Source code"
+          title={
+            <>
+              Read the implementation, <em>not a summary of it.</em>
+            </>
+          }
+        />
+        <ul className="mzn-source-links">
+          {mizanSourceLinks.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
             </li>
           ))}
-        </ol>
-
-        <p className="mzn-docs-foot">
-          Plus four root documents — index, standards, governance, and status snapshot — for 59
-          Markdown files in total.{' '}
-          <a href={mizanDocsUrl} target="_blank" rel="noopener noreferrer" className="mzn-inline-link">
-            Browse the documentation index
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
-        </p>
+          <li>
+            <a href={mizanDocsUrl} target="_blank" rel="noopener noreferrer">
+              Documentation index
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={mizanDemoGuideUrl} target="_blank" rel="noopener noreferrer">
+              Demonstration guide
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section className="mzn-cta" aria-labelledby="mzn-cta-heading">
         <div>
-          <p className="mzn-kicker">Read the design</p>
+          <p className="mzn-kicker">Inspect the work</p>
           <h2 id="mzn-cta-heading">
-            Inspect the docs, <em>then challenge the design.</em>
+            Run the local demo, <em>then challenge the rules.</em>
           </h2>
           <p>
-            The repository is public from business registers to verification cases. The status on
-            this page reflects the README and design set at commit <code>4e8473f</code> (22 December
-            2026).
+            The repository documents the Northstar scenario, the matching engine, and the remaining
+            owner decisions. This page reflects main at commit <code>{mizanDemoCommit}</code>.
           </p>
         </div>
         <div className="mzn-cta-links">
-          <a
-            href={mizanRepoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="note-btn note-btn--yellow"
-          >
+          <a href={mizanRepoUrl} target="_blank" rel="noopener noreferrer" className="note-btn note-btn--yellow">
             <Github size={15} aria-hidden="true" />
             Repository
-          </a>
-          <a
-            href={mizanDocsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="note-btn note-btn--paper"
-          >
-            <BookOpen size={15} aria-hidden="true" />
-            Documentation index
           </a>
           <Link href="/projects" className="note-btn note-btn--mint">
             <ArrowLeft size={15} aria-hidden="true" />

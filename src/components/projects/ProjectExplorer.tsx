@@ -18,7 +18,7 @@ import { Link } from '@/lib/router';
 const categoryLabels: Record<string, string> = {
   all: 'All',
   'data-engineering': 'Data pipeline',
-  systems: 'Systems design',
+  systems: 'Systems',
   analytics: 'Analytics',
   tools: 'Tool',
   learning: 'Learning lab',
