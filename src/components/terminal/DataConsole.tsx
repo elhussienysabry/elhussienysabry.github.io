@@ -31,8 +31,8 @@ const pageRoutes: Record<string, string> = {
 const projectIds: Record<string, string> = {
   mizan: 'mizan',
   retailflow: 'retailflow-pipeline',
-  spark: 'spark-docker',
   salespulse: 'salespulse',
+  spark: 'spark-docker',
   mergemate: 'mergemate',
   termchat: 'termchat',
 };

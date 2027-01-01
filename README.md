@@ -17,7 +17,7 @@ Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Fram
 ## Highlights
 
 - **Recruiter snapshot** immediately below the hero: name, Junior Data Engineer positioning, concise
-  overview, three featured projects (RetailFlow Pipeline → SalesPulse → Spark-Docker Lab), core
+  overview, four featured projects (MIZAN → RetailFlow Pipeline → SalesPulse → Spark-Docker Lab), core
   skills, education, earned credentials, GitHub/LinkedIn links, and a download-CV action.
 - **Separate pages** for Projects (`/projects`), About (`/about`), Resume (`/resume`), Notes
   (`/notes`), Guestbook (`/guestbook`), the Console (`/console`) and Settings (`/settings`), all in
