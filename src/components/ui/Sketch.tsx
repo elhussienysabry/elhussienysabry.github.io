@@ -121,7 +121,7 @@ const blue = '#4a6c8c';
 export function ProjectSketch({ id }: { id: string }) {
   if (id === 'mizan') {
     return (
-      <svg viewBox="0 0 360 190" role="img" aria-label="Sketch of Orders, Payments, Gateway Settlements and Bank Transactions with three reconciliation outcomes">
+      <svg viewBox="0 0 360 190" role="img" aria-label="Sketch of Orders, Payments, Gateway Settlements and Bank Transactions. Two boundaries are matched; bank matching remains deferred.">
         <g {...ink} opacity="0.85">
           {[
             ['orders', 18, blue],
@@ -147,7 +147,7 @@ export function ProjectSketch({ id }: { id: string }) {
           <path d="M98 42l5 4-5 4M186 42l5 4-5 4M274 42l5 4-5 4" />
           <path d="M24 82h308" strokeDasharray="2 6" />
           <text x="24" y="98" fill="currentColor" stroke="none" fontSize="10.5">
-            3 adjacent boundaries · 1 disposition per unit
+            2 implemented boundaries · bank matching deferred
           </text>
           <rect x="24" y="114" width="92" height="42" rx="4" stroke={green} />
           <text x="70" y="132" textAnchor="middle" fill="currentColor" stroke="none" fontSize="10">

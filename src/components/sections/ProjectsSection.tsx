@@ -17,10 +17,10 @@ export function ProjectsSection() {
       kicker="Selected work"
       title={
         <>
-          Things I built, <em>and studied.</em>
+          Things I built, <em>with the notes left in.</em>
         </>
       }
-      lede="Real projects and design studies with the engineering decisions left in. Pull the clip and the notes open in place."
+      lede="Real projects with the engineering decisions left in. Pull the clip and the notes open in place."
       meta={
         <>
           <b>{String(projects.length).padStart(2, '0')} projects</b>

@@ -298,10 +298,10 @@ const mizanUrl = `${SITE}/${mizanRoute}`;
 const mizanMeta = {
   title: 'MIZAN — Financial Reconciliation & Investigation Engine | Elhussieny Sabry',
   description:
-    'MIZAN is a documentation-first financial reconciliation and investigation engine designed around Northstar Commerce: four stages, three boundaries, Conservative Matching, traceable evidence, and read-only source integrity.',
+    'MIZAN is a local financial reconciliation engine for Northstar Commerce. It ingests synthetic EGP exports, matches Orders to Payments and Payments to Gateway Settlements with exact keys and amounts, and keeps every outcome tied to source evidence.',
   url: mizanUrl,
   image: `${mizanUrl}-og.png`,
-  imageAlt: 'MIZAN — financial reconciliation and investigation engine project overview',
+  imageAlt: 'MIZAN financial reconciliation engine case study covering ingestion, matching, and evidence',
   imageWidth: 1200,
   imageHeight: 630,
   type: 'website',
@@ -318,7 +318,7 @@ const mizanJsonLd = {
       description: mizanMeta.description,
       url: mizanUrl,
       codeRepository: 'https://github.com/elhussienysabry/Mizan',
-      programmingLanguage: ['Python'],
+      programmingLanguage: ['Python', 'TypeScript'],
       author: {
         '@type': 'Person',
         name: 'Elhussieny Sabry',
