@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUpRight, Download, FileText, MapPin } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/Components';
 import { siteConfig } from '@/data/portfolio';
+import { useNearViewport } from '@/three/field/useField';
 
 const Artifact = React.lazy(() =>
   import('@/three/artifact/Artifact').then((module) => ({ default: module.Artifact })),
@@ -13,6 +14,9 @@ const Artifact = React.lazy(() =>
  * so the type and the object share one composition.
  */
 export function ContactSection() {
+  const artifactSlot = useRef<HTMLDivElement>(null);
+  const artifactNear = useNearViewport(artifactSlot);
+
   return (
     <section id="contact" className="sec sec-contact">
       <div className="shell">
@@ -39,9 +43,13 @@ export function ContactSection() {
 
       <div className="contact-band">
         <div className="shell contact-band-inner">
-          <React.Suspense fallback={<div className="contact-object" aria-hidden="true" />}>
-            <Artifact kind="signal" className="contact-object" />
-          </React.Suspense>
+          <div ref={artifactSlot} className="contact-object" aria-hidden="true">
+            {artifactNear ? (
+              <React.Suspense fallback={null}>
+                <Artifact kind="signal" />
+              </React.Suspense>
+            ) : null}
+          </div>
 
           <div className="contact-copy">
             <div className="contact-top">

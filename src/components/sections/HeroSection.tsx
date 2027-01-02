@@ -53,18 +53,16 @@ export function HeroSection() {
 
           <motion.h1
             className="hero-title"
-            initial={reduced ? false : { opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.05, ease }}
           >
             Hello <span>World!</span>
           </motion.h1>
 
           <motion.p
             className="hero-lede"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.24, ease }}
           >
             I&apos;m <strong>Elhussieny Sabry</strong>, a junior data engineer who cares about what
             happens beneath the query. I build pipelines with schema checks, idempotent loads and

@@ -16,6 +16,11 @@
 
 export type SkillStatus = 'hands-on' | 'learning' | 'exploring';
 
+export interface ToolkitEvidence {
+  label: string;
+  href: string;
+}
+
 export interface ToolkitTech {
   name: string;
   status: SkillStatus;
@@ -25,6 +30,13 @@ export interface ToolkitTech {
   useCase?: string;
   /** Technologies it usually works with. */
   related?: string[];
+}
+
+export interface ToolkitLink {
+  from: string;
+  to: string;
+  /** Short relationship label. Not a required pipeline order. */
+  label: string;
 }
 
 export interface ToolkitGroup {
@@ -354,6 +366,149 @@ export const statusLabels: Record<SkillStatus, string> = {
   exploring: 'Exploring',
 };
 
+/**
+ * Architectural relationships between layers.
+ * These are connections in a data ecosystem, not a required pipeline order.
+ */
+export const toolkitLinks: ToolkitLink[] = [
+  { from: 'ingestion', to: 'storage', label: 'lands records' },
+  { from: 'ingestion', to: 'processing', label: 'feeds batch jobs' },
+  { from: 'streaming', to: 'processing', label: 'feeds event jobs' },
+  { from: 'streaming', to: 'orchestration', label: 'can be scheduled' },
+  { from: 'processing', to: 'storage', label: 'writes curated files' },
+  { from: 'orchestration', to: 'ingestion', label: 'starts loads' },
+  { from: 'orchestration', to: 'transformation', label: 'starts models' },
+  { from: 'storage', to: 'transformation', label: 'supplies models' },
+  { from: 'transformation', to: 'lakehouse', label: 'publishes tables' },
+  { from: 'cloud', to: 'storage', label: 'hosts files' },
+  { from: 'cloud', to: 'lakehouse', label: 'hosts platforms' },
+  { from: 'infrastructure', to: 'orchestration', label: 'runs workflows' },
+  { from: 'infrastructure', to: 'processing', label: 'packages clusters' },
+  { from: 'infrastructure', to: 'ingestion', label: 'keeps runs visible' },
+];
+
+/**
+ * Project evidence for technologies that already appear in public work.
+ * A missing entry means no project link is claimed.
+ */
+export const toolkitEvidence: Record<string, ToolkitEvidence[]> = {
+  Python: [
+    { label: 'RetailFlow source', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/src' },
+  ],
+  SQL: [
+    { label: 'SalesPulse project', href: 'https://elhussieny.site/projects/salespulse' },
+  ],
+  'ETL / ELT': [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  'Data Pipelines': [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  'Batch Ingestion': [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  'Data Quality': [
+    { label: 'RetailFlow dbt tests', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/dbt/tests' },
+  ],
+  'Data Validation': [
+    { label: 'RetailFlow source', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/src' },
+  ],
+  'Apache Spark': [
+    { label: 'Spark-Docker lab', href: 'https://elhussieny.site/projects/spark-docker' },
+    { label: 'Sample Spark job', href: 'https://github.com/elhussienysabry/Spark-Docker/blob/main/apps/sales_report.py' },
+  ],
+  PySpark: [
+    { label: 'Spark-Docker notebooks', href: 'https://github.com/elhussienysabry/Spark-Docker/tree/main/notebooks' },
+  ],
+  DataFrames: [
+    { label: 'Spark-Docker notebooks', href: 'https://github.com/elhussienysabry/Spark-Docker/tree/main/notebooks' },
+  ],
+  'Spark SQL': [
+    { label: 'Spark-Docker notebooks', href: 'https://github.com/elhussienysabry/Spark-Docker/tree/main/notebooks' },
+  ],
+  RDD: [
+    { label: 'Spark-Docker notebooks', href: 'https://github.com/elhussienysabry/Spark-Docker/tree/main/notebooks' },
+  ],
+  'Apache Airflow': [
+    { label: 'rf-dbt local DAG', href: 'https://github.com/elhussienysabry/rf-dbt/blob/main/airflow/dags/retailflow_dag.py' },
+  ],
+  DAGs: [
+    { label: 'rf-dbt local DAG', href: 'https://github.com/elhussienysabry/rf-dbt/blob/main/airflow/dags/retailflow_dag.py' },
+  ],
+  PostgreSQL: [
+    { label: 'RetailFlow SQL schemas', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/sql/schema' },
+    { label: 'MIZAN database layer', href: 'https://github.com/elhussienysabry/Mizan/tree/main/src/mizan/infrastructure/database' },
+  ],
+  DuckDB: [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  SQLite: [
+    { label: 'SalesPulse source', href: 'https://github.com/elhussienysabry/SalesPulse/tree/main/salespulse' },
+  ],
+  Parquet: [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  'Columnar Storage': [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  'Relational Databases': [
+    { label: 'RetailFlow SQL schemas', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/sql/schema' },
+  ],
+  CSV: [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  JSON: [
+    { label: 'RetailFlow pipeline', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+  ],
+  dbt: [
+    { label: 'RetailFlow dbt models', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/dbt/models' },
+  ],
+  Pandas: [
+    { label: 'MergeMate', href: 'https://github.com/elhussienysabry/MergeMate' },
+  ],
+  'SQL Modeling': [
+    { label: 'RetailFlow dbt models', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/dbt/models' },
+  ],
+  'Dimensional Modeling': [
+    { label: 'RetailFlow dbt models', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/dbt/models' },
+  ],
+  'Fact & Dimension Tables': [
+    { label: 'RetailFlow dbt models', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/dbt/models' },
+  ],
+  Streamlit: [
+    { label: 'RetailFlow dashboard', href: 'https://elhussieny.site/projects/retailflow-pipeline' },
+    { label: 'SalesPulse dashboard', href: 'https://elhussieny.site/projects/salespulse' },
+  ],
+  Plotly: [
+    { label: 'SalesPulse project', href: 'https://elhussieny.site/projects/salespulse' },
+  ],
+  Docker: [
+    { label: 'Spark-Docker Compose', href: 'https://github.com/elhussienysabry/Spark-Docker/blob/main/docker-compose.yml' },
+    { label: 'RetailFlow Compose', href: 'https://github.com/elhussienysabry/retailflow-pipeline/blob/main/docker-compose.yml' },
+  ],
+  Git: [
+    { label: 'GitHub profile', href: 'https://github.com/elhussienysabry' },
+  ],
+  GitHub: [
+    { label: 'GitHub profile', href: 'https://github.com/elhussienysabry' },
+  ],
+  'GitHub Actions': [
+    { label: 'RetailFlow repository', href: 'https://github.com/elhussienysabry/retailflow-pipeline' },
+  ],
+  'CI/CD': [
+    { label: 'RetailFlow repository', href: 'https://github.com/elhussienysabry/retailflow-pipeline' },
+  ],
+  'Automated Testing': [
+    { label: 'RetailFlow dbt tests', href: 'https://github.com/elhussienysabry/retailflow-pipeline/tree/main/dbt/tests' },
+  ],
+  'Environment Management': [
+    { label: 'Spark-Docker Compose', href: 'https://github.com/elhussienysabry/Spark-Docker/blob/main/docker-compose.yml' },
+  ],
+  'Deployment Automation': [
+    { label: 'Portfolio site', href: 'https://elhussieny.site' },
+  ],
+};
+
 /** Layer technologies as one flat list, in configuration order. */
 export function layerTechs(layer: ToolkitLayer): ToolkitTech[] {
   return layer.groups.flatMap((group) => group.techs);
@@ -361,4 +516,12 @@ export function layerTechs(layer: ToolkitLayer): ToolkitTech[] {
 
 export function layerTechCount(layer: ToolkitLayer): number {
   return layerTechs(layer).length;
+}
+
+export function layerById(id: string): ToolkitLayer | undefined {
+  return toolkitLayers.find((layer) => layer.id === id);
+}
+
+export function linksForLayer(id: string): ToolkitLink[] {
+  return toolkitLinks.filter((link) => link.from === id || link.to === id);
 }

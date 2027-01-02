@@ -165,7 +165,7 @@ export function AboutPage() {
               <div className="principle" key={item.n}>
                 <span className="p-n">{item.n}</span>
                 <div>
-                  <h4>{item.title}</h4>
+                  <h2>{item.title}</h2>
                   <p>{item.body}</p>
                 </div>
               </div>

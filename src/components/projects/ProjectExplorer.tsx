@@ -141,6 +141,7 @@ export function ProjectExplorer({ initialFilter = 'all' }: { initialFilter?: str
                     aria-label={`Read more about ${project.title}`}
                   >
                     Read More
+                    <span className="sr-only"> about {project.title}</span>
                     <ArrowUpRight size={12} aria-hidden="true" />
                   </Link>
                   <a

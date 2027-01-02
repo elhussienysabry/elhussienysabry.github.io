@@ -19,8 +19,22 @@ const OWNER_KEY = 'es-guestbook-owner';
 const MAX_NOTES = 80;
 
 // The wall API can live on another host (Vercel) while the pages are static.
-// Set VITE_GUESTBOOK_API to its full URL at build time.
-const API_BASE = (import.meta.env.VITE_GUESTBOOK_API || '/api/guestbook').replace(/\/$/, '');
+// Set VITE_GUESTBOOK_API to its full URL at build time. GitHub Pages and local
+// preview have no /api/guestbook route, so those hosts skip the request.
+function resolveApiBase() {
+  const configured = (import.meta.env.VITE_GUESTBOOK_API || '').replace(/\/$/, '');
+  if (configured) return configured;
+  if (typeof window === 'undefined') return '/api/guestbook';
+  const host = window.location.hostname;
+  const staticHost =
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === 'elhussieny.site' ||
+    host.endsWith('.github.io');
+  return staticHost ? '' : '/api/guestbook';
+}
+
+const API_BASE = resolveApiBase();
 
 const welcomeNote: GuestNote = {
   id: 'welcome',
@@ -82,9 +96,12 @@ export function signOutOwner(): void {
   saveOwnerPassword('');
 }
 
+const NOT_RUNNING = 'The note wall is not connected here yet. No API answers /api/guestbook.';
+
 async function ownerRequest(init: RequestInit, query = ''): Promise<Response> {
   const password = ownerPassword();
   if (!password) throw new Error('Sign in on /login first.');
+  if (!API_BASE) throw new Error(NOT_RUNNING);
   return fetch(`${API_BASE}${query}`, {
     ...init,
     headers: {
@@ -99,8 +116,6 @@ function isJson(response: Response): boolean {
   return (response.headers.get('content-type') || '').includes('application/json');
 }
 
-const NOT_RUNNING = 'The note wall is not connected here yet. No API answers /api/guestbook.';
-
 async function errorText(response: Response, fallback: string): Promise<string> {
   if (!isJson(response)) return NOT_RUNNING;
   const data = (await readJson(response)) as { error?: string } | null;
@@ -110,7 +125,7 @@ async function errorText(response: Response, fallback: string): Promise<string> 
 /** True when the stored password is still accepted by the API. */
 export async function verifyOwner(): Promise<boolean> {
   const password = ownerPassword();
-  if (!password) return false;
+  if (!password || !API_BASE) return false;
   try {
     const response = await fetch(`${API_BASE}?admin=1`, {
       headers: { accept: 'application/json', 'x-guestbook-admin': password },
@@ -123,6 +138,7 @@ export async function verifyOwner(): Promise<boolean> {
 
 /** Check the owner password, then keep it for this browser tab session. */
 export async function signInOwner(password: string): Promise<void> {
+  if (!API_BASE) throw new Error(NOT_RUNNING);
   let response: Response;
   try {
     response = await fetch(`${API_BASE}?admin=1`, {
@@ -186,6 +202,7 @@ function isNote(value: unknown): value is GuestNote {
 }
 
 export async function loadNotes(): Promise<NotesResult> {
+  if (!API_BASE) return { notes: readLocal(), shared: false };
   try {
     const response = await fetch(API_BASE, {
       headers: { accept: 'application/json' },
@@ -212,6 +229,17 @@ export type AddNoteResult = {
 };
 
 export async function addNote(input: AddNoteInput): Promise<AddNoteResult> {
+  if (!API_BASE) {
+    const note: GuestNote = {
+      id: `local-${Date.now().toString(36)}`,
+      name: input.name.trim(),
+      message: input.message.trim(),
+      createdAt: new Date().toISOString(),
+    };
+    const notes = [note, ...readLocal()];
+    writeLocal(notes);
+    return { note, shared: false };
+  }
   try {
     const response = await fetch(API_BASE, {
       method: 'POST',

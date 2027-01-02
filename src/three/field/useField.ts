@@ -19,7 +19,7 @@ export function hasWebGL() {
  */
 export function useField(ref: React.RefObject<HTMLElement | null>) {
   const [live, setLive] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
@@ -33,7 +33,11 @@ export function useField(ref: React.RefObject<HTMLElement | null>) {
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || typeof IntersectionObserver === 'undefined') return;
+    if (!element) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
       rootMargin: '220px 0px',
     });
@@ -42,6 +46,38 @@ export function useField(ref: React.RefObject<HTMLElement | null>) {
   }, [ref]);
 
   return { live, inView, compact };
+}
+
+/**
+ * True once an element has come near the viewport. Used to delay loading
+ * heavy scenes until the visitor is about to reach them.
+ */
+export function useNearViewport(
+  ref: React.RefObject<HTMLElement | null>,
+  rootMargin = '280px 0px',
+) {
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref, rootMargin]);
+
+  return near;
 }
 
 /**

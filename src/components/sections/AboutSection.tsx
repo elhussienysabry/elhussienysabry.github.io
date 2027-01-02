@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Section, FadeInView } from '@/components/ui/Components';
 import { siteConfig } from '@/data/portfolio';
+import { useNearViewport } from '@/three/field/useField';
 
 const Sculpture = React.lazy(() =>
   import('@/three/sculpture/Sculpture').then((module) => ({ default: module.Sculpture })),
@@ -49,6 +50,9 @@ const facts = [
 ];
 
 export function AboutSection() {
+  const sculptureSlot = useRef<HTMLDivElement>(null);
+  const sculptureNear = useNearViewport(sculptureSlot);
+
   return (
     <Section
       id="about"
@@ -97,9 +101,13 @@ export function AboutSection() {
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
 
-          <React.Suspense fallback={<div className="about-sculpture" aria-hidden="true" />}>
-            <Sculpture kind="engine" className="about-sculpture" />
-          </React.Suspense>
+          <div ref={sculptureSlot} className="about-sculpture">
+            {sculptureNear ? (
+              <React.Suspense fallback={null}>
+                <Sculpture kind="engine" />
+              </React.Suspense>
+            ) : null}
+          </div>
         </aside>
 
         <div>
@@ -141,7 +149,7 @@ export function AboutSection() {
                 <div className="principle" key={item.n}>
                   <span className="p-n">{item.n}</span>
                   <div>
-                    <h4>{item.title}</h4>
+                    <h3>{item.title}</h3>
                     <p>{item.body}</p>
                   </div>
                 </div>

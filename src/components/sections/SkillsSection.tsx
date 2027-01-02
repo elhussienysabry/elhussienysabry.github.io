@@ -10,14 +10,14 @@ export function SkillsSection() {
   return (
     <Section
       id="skills"
-      index="03"
+      index="02"
       kicker="Toolkit"
       title={
         <>
           Tools I use, <em>and why.</em>
         </>
       }
-      lede="Nine layers of one data ecosystem, from ingestion to serving. Scroll to travel the stack, then hover or click a technology on the model to read its role."
+      lede="Nine connected layers of one data ecosystem. Hover a layer to see its relationships, click to inspect the tools, and follow the paths between ingestion, processing, storage, and serving."
       meta={
         <>
           {String(toolkitLayers.length).padStart(2, '0')} layers

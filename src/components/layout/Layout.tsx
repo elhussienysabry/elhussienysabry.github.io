@@ -94,7 +94,6 @@ export function Navbar() {
             }
             window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
           }}
-          aria-label="Elhussieny Sabry — back to top"
         >
           <span className="sn-mark" aria-hidden="true">
             ES
@@ -103,6 +102,7 @@ export function Navbar() {
             <b data-brand-name>Elhussieny Sabry</b>
             <i>junior data engineer</i>
           </span>
+          <span className="sr-only">Back to top</span>
         </button>
 
         <nav className="sn-tabs" aria-label="Main navigation">
