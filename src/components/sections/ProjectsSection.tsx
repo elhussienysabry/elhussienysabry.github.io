@@ -20,7 +20,7 @@ export function ProjectsSection() {
           Things I built, <em>with the notes left in.</em>
         </>
       }
-      lede="Real projects with the engineering decisions left in. Pull the clip and the notes open in place."
+      lede="Each card has two actions: Read More opens the project page, and Source Code opens the GitHub repository."
       meta={
         <>
           <b>{String(projects.length).padStart(2, '0')} projects</b>

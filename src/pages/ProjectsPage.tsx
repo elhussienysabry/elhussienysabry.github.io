@@ -16,7 +16,7 @@ export function ProjectsPage() {
             Every project, <em>with the notes.</em>
           </>
         }
-        lede="Six projects with the decisions, documentation and trade-offs left in. Open a card to read the project notes — sourced from the repository."
+        lede="Six projects with the decisions, documentation and trade-offs left in. Read More opens the project page. Source Code opens the GitHub repository."
         meta={
           <>
             <b>{String(projects.length).padStart(2, '0')} projects</b>

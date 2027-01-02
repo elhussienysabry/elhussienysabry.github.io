@@ -43,6 +43,10 @@ const MizanPage = React.lazy(() =>
   import('@/pages/MizanPage').then((module) => ({ default: module.MizanPage })),
 );
 
+const ProjectDetailPage = React.lazy(() =>
+  import('@/pages/ProjectDetailPage').then((module) => ({ default: module.ProjectDetailPage })),
+);
+
 export default function App() {
   const { pathname, hash } = useLocation();
   usePageTone(pathname);
@@ -136,6 +140,20 @@ export default function App() {
         }
       >
         <MizanPage />
+      </React.Suspense>
+    );
+  }
+  if (pathname.startsWith('/projects/')) {
+    const projectId = pathname.slice('/projects/'.length);
+    return (
+      <React.Suspense
+        fallback={
+          <div className="min-h-screen bg-paper px-6 pt-32 text-sm text-muted" aria-live="polite">
+            Loading project…
+          </div>
+        }
+      >
+        <ProjectDetailPage projectId={projectId} />
       </React.Suspense>
     );
   }

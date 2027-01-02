@@ -16,6 +16,9 @@ dist-ssr
 *.log
 npm-debug.log*
 
+# Local GitHub presence drafts; not part of the live portfolio.
+github-presence/
+
 # Editor / OS
 .vscode/*
 !.vscode/extensions.json

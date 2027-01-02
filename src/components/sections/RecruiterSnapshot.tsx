@@ -62,7 +62,7 @@ export function RecruiterSnapshot() {
           <div className="snapshot-projects">
             <h3>Featured projects</h3>
             {featuredProjects.map((project) => (
-              <a className="snapshot-project" href={`#${project.id}`} key={project.id}>
+              <Link className="snapshot-project" href={project.overviewUrl ?? `/projects/${project.id}`} key={project.id}>
                 <span className="snapshot-project-top">
                   <span className="snapshot-project-kicker">
                     {projectLabel[project.category] ?? 'Project'} · {project.subtitle}
@@ -72,7 +72,7 @@ export function RecruiterSnapshot() {
                 <b className="snapshot-project-title">{project.title}</b>
                 <span className="snapshot-project-value">{project.value ?? project.description}</span>
                 <span className="snapshot-project-tech">{project.tech.slice(0, 5).join(' · ')}</span>
-              </a>
+              </Link>
             ))}
           </div>
 
