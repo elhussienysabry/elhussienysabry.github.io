@@ -10,6 +10,7 @@
     { "source": "/blog", "destination": "/index.html" },
     { "source": "/blog/(.*)", "destination": "/index.html" },
     { "source": "/projects", "destination": "/index.html" },
+    { "source": "/projects/(.*)", "destination": "/index.html" },
     { "source": "/about", "destination": "/index.html" },
     { "source": "/resume", "destination": "/index.html" },
     { "source": "/guestbook", "destination": "/index.html" },

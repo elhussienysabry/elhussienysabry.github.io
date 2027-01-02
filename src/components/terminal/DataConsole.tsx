@@ -292,8 +292,8 @@ export function DataConsole({ variant = 'hero' }: { variant?: 'hero' | 'page' })
           const short = arg.replace('project', '').trim();
           const id = projectIds[short];
           if (id) {
-            navigate(`/projects#${id}`);
-            push({ kind: 'ok', text: `Opening ${id} on the projects page…` });
+            navigate(id === 'mizan' ? '/projects/mizan' : `/projects/${id}`);
+            push({ kind: 'ok', text: `Opening ${id} project page…` });
           } else {
             push({ kind: 'warn', text: 'open project: mizan, retailflow, spark, salespulse, mergemate or termchat' });
           }

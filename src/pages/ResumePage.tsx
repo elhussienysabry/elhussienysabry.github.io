@@ -23,9 +23,7 @@ export function ResumePage() {
         lede="Education, selected projects and the hands-on tools I can defend in a code review. The PDF mirrors this page in a one-page, ATS-friendly format."
         meta={
           <>
-            <b>{siteConfig.location}</b>
-            <br />
-            Open to junior roles
+            <b>Open to junior roles</b>
             <br />
             Remote or on-site
           </>
@@ -63,7 +61,6 @@ export function ResumePage() {
             <a href="https://elhussieny.site" target="_blank" rel="noopener noreferrer">
               elhussieny.site
             </a>
-            <span>{siteConfig.location}</span>
             <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">
               github.com/elhussienysabry
             </a>

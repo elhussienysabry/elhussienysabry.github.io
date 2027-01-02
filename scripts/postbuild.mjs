@@ -366,6 +366,11 @@ const portfolioRoutes = [
   'login',
   mostafaRoute,
   mizanRoute,
+  'projects/retailflow-pipeline',
+  'projects/salespulse',
+  'projects/spark-docker',
+  'projects/mergemate',
+  'projects/termchat',
 ];
 const allRoutes = [...docsRoutes, ...blogRoutes, ...portfolioRoutes];
 const template = readFileSync('dist/index.html', 'utf8');

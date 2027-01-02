@@ -5260,7 +5260,8 @@ a.contact-cell:hover {
 }
 
 .pcard-links a,
-.pcard-more {
+.pcard-more,
+.pcard-action {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -5275,9 +5276,23 @@ a.contact-cell:hover {
   cursor: pointer;
 }
 
-.pcard-links a:hover,
-.pcard-more:hover {
+.pcard-action--primary {
+  font-weight: 600;
+  border-bottom-style: solid;
+  border-bottom-color: #7a2f1b;
   color: #7a2f1b;
+}
+
+.pcard-links a:hover,
+.pcard-more:hover,
+.pcard-action:hover {
+  color: #7a2f1b;
+}
+
+.pcard-links a:focus-visible,
+.pcard-action:focus-visible {
+  outline: 2px solid #7a2f1b;
+  outline-offset: 3px;
 }
 
 .pcard .work-body {
@@ -5645,6 +5660,67 @@ a.contact-cell:hover {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.5;
+}
+
+.project-detail {
+  display: grid;
+  gap: 22px;
+  color: var(--chalk);
+}
+
+.project-detail .work-block h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-script);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--chalk-yellow);
+  border-bottom: 1px dotted var(--chalk-line);
+}
+
+.project-detail .work-block p,
+.project-detail .work-block li {
+  color: var(--chalk);
+  font-size: 15px;
+}
+
+.project-detail .work-brief-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-left-color: var(--chalk-line);
+  background: rgba(244, 240, 228, 0.06);
+}
+
+.project-detail .work-brief-item span {
+  color: var(--chalk-dim);
+}
+
+.project-detail .work-brief-item p {
+  color: var(--chalk);
+  font-size: 14.5px;
+}
+
+.project-detail .pcard-tags li {
+  color: var(--chalk);
+  border-color: var(--chalk-line);
+}
+
+.project-detail .work-links {
+  border-top-color: var(--chalk-line);
+}
+
+.project-detail .work-links a {
+  color: var(--chalk);
+  border-bottom-color: var(--chalk-line);
+}
+
+.project-detail .work-links a:hover,
+.project-detail .work-links a:focus-visible {
+  color: var(--chalk-yellow);
+}
+
+@media (max-width: 680px) {
+  .project-detail .work-brief-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Credential links */
